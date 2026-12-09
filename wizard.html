@@ -1,0 +1,2166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Product wizard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #fff;
+      --line: #e3e6eb;
+      --text: #1d2330;
+      --muted: #6b7385;
+      --accent: #2563eb;
+      --ok: #15803d;
+      --warn: #b45309;
+      --bad: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    header .pill {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #374151;
+    }
+
+    header .pill.ok {
+      background: #14532d;
+    }
+
+    header .pill.bad {
+      background: #7f1d1d;
+    }
+
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 16px 20px 60px;
+      display: grid;
+      gap: 14px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    section>h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    section>h2 .n {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=password],
+    textarea,
+    select {
+      font: inherit;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+    }
+
+    button {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: #b8c0cc;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .grid-imgs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    #genGrid {
+      grid-template-columns: repeat(auto-fill, minmax(210px, 240px));
+    }
+
+    .imgcard {
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      background: #fff;
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+      align-content: start;
+    }
+
+    .imgcard>* {
+      min-width: 0;
+    }
+
+    .imgcard input[type=text] {
+      width: 100%;
+      padding: 4px 6px;
+    }
+
+    .imgcard .row {
+      gap: 4px;
+    }
+
+    .imgcard.sel {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px #bfdbfe;
+    }
+
+    .imgcard img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .imgcard .src {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .imgcard .btns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .simrow {
+      border-top: 1px solid var(--line);
+      padding: 6px 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .simrow .thumbs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .simrow figure {
+      margin: 0;
+      width: 92px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .simrow figure img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      display: block;
+    }
+
+    .simrow figure:hover img {
+      border-color: var(--accent);
+    }
+
+    .imgcard .btns button {
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: #eef2f7;
+      display: inline-block;
+    }
+
+    .badge.ok {
+      background: #dcfce7;
+      color: var(--ok);
+    }
+
+    .badge.warn {
+      background: #fef3c7;
+      color: var(--warn);
+    }
+
+    .badge.bad {
+      background: #fee2e2;
+      color: var(--bad);
+    }
+
+    .drop {
+      border: 2px dashed #b8c0cc;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      background: #fafbfc;
+      outline: none;
+    }
+
+    .drop.over,
+    .drop:focus {
+      border-color: var(--accent);
+      background: #eff6ff;
+      color: var(--text);
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: minmax(380px, 1fr) 820px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 1300px) {
+      .two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #code {
+      font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      min-height: 520px;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    svg#preview {
+      width: 800px;
+      height: 600px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: block;
+      user-select: none;
+    }
+
+    .views {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .views button.sel {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12.5px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+
+    .log {
+      font: 12px ui-monospace, Menlo, monospace;
+      background: #0b1020;
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      max-height: 160px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .warnbox {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .warnbox:empty {
+      display: none;
+    }
+
+    ul.tight {
+      margin: 4px 0;
+      padding-left: 18px;
+    }
+
+    .spin {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #cbd5e1;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: s 0.8s linear infinite;
+      vertical-align: -2px;
+    }
+
+    @keyframes s {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Run-all overlay */
+    #dsOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.6);
+      display: grid;
+      place-items: center;
+    }
+
+    #dsOverlay .box {
+      background: #fff;
+      width: 96vw;
+      height: 92vh;
+      border-radius: 10px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      overflow: hidden;
+    }
+
+    #dsOverlay .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #dsOverlay .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #dsOverlay .tabs button.on {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    #dsOverlay .frames {
+      display: grid;
+      gap: 8px;
+      padding: 8px;
+      overflow: auto;
+    }
+
+    #dsOverlay .frames.grid {
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      grid-auto-rows: 80vh;
+    }
+
+    #dsOverlay iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    #dsOverlay .cap {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    #runOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: grid;
+      place-items: center;
+    }
+
+    #runOverlay .card {
+      width: min(560px, 92vw);
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+      padding: 22px 24px;
+    }
+
+    #runOverlay h3 {
+      margin: 0 0 2px;
+      font-size: 18px;
+    }
+
+    #runOverlay .total {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    #runOverlay .bar {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    #runOverlay .bar>div {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width .4s ease;
+    }
+
+    #runOverlay ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    #runOverlay li {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    #runOverlay li .ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    #runOverlay li.running {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    #runOverlay li.running .ico {
+      background: transparent;
+      font-size: 0;
+    }
+
+    #runOverlay li.running .ico::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border: 3px solid #bfdbfe;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: s .8s linear infinite;
+    }
+
+    #runOverlay li.done .ico {
+      background: #dcfce7;
+      color: var(--ok);
+    }
+
+    #runOverlay li.failed {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    #runOverlay li.failed .ico {
+      background: #fee2e2;
+      color: var(--bad);
+    }
+
+    #runOverlay li .t {
+      font-weight: 600;
+    }
+
+    #runOverlay li .d {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    #runOverlay li .time {
+      font: 12px ui-monospace, Menlo, monospace;
+      color: var(--muted);
+    }
+
+    #runOverlay .thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    #runOverlay .thumbs figure {
+      margin: 0;
+      width: 76px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    #runOverlay .thumbs img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fafafa;
+      display: block;
+    }
+
+    #runOverlay .msg {
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+
+    #runOverlay .msg.bad {
+      color: var(--bad);
+    }
+
+    #runOverlay .msg.ok {
+      color: var(--ok);
+    }
+
+    #runOverlay .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Product wizard</h1>
+    <span class="pill" id="pillClaude">Claude CLI …</span>
+    <span class="pill" id="pillCodex">Codex …</span>
+    <span class="pill" id="pillApi">API …</span>
+    <span class="muted" style="color:#9ca3af">Standalone tool · nothing is written to dp-backend / FE · constants are
+      copy-paste only</span>
+  </header>
+
+  <main>
+    <!-- Batch run -->
+    <section id="secBatch">
+      <details id="batchBox">
+        <summary><b>Batch run</b> <span class="muted">— Run all on many products, one at a time, with pauses · saves to
+            <code>output/testing-2d-automation-constant.ts</code></span></summary>
+        <div class="two" style="grid-template-columns: 1fr 1.3fr; margin-top:8px">
+          <div>
+            <label class="muted">Product IDs (comma / space / new line)</label>
+            <textarea id="bIds" rows="5"></textarea>
+            <div class="row" style="margin-top:6px; gap:10px">
+              <label>First batch <input type="number" id="bFirst" value="5" min="1" style="width:56px" /></label>
+              <label>Then batches of <input type="number" id="bSize" value="10" min="1" style="width:56px" /></label>
+              <label>Pause between products <input type="number" id="bPauseP" value="20" min="0" style="width:60px" />
+                s</label>
+              <label>Pause between batches <input type="number" id="bPauseB" value="5" min="0" style="width:56px" />
+                min</label>
+              <label>Usage-limit wait <input type="number" id="bLimitWait" value="20" min="1" style="width:56px" />
+                min</label>
+            </div>
+            <div class="row" style="margin-top:6px; gap:10px">
+              <label><input type="checkbox" id="bReview" checked /> Stop after each batch so I can review</label>
+              <label><input type="checkbox" id="bResume" checked /> Skip products already saved OK</label>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="primary" id="btnBatch">▶ Start batch run</button>
+              <button id="btnBatchResume" class="hidden">Resume</button>
+              <button id="btnBatchSkip" class="hidden">Skip wait</button>
+              <button id="btnBatchStop" class="hidden">Stop batch</button>
+              <span id="bStatus" class="muted"></span>
+            </div>
+            <div class="muted" style="margin-top:6px">One product at a time (never two Claude/Codex calls at once).
+              Usage limit → waits and retries the same product. Token expired → pauses until you paste a new JWT and
+              press Resume. Other errors → 1 retry, then marked failed and the batch moves on. Keep this tab open; to
+              stop the Mac sleeping run <code>caffeinate -dis</code> in a Terminal.</div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between"><b>Progress</b><span class="muted" id="bFile"></span>
+            </div>
+            <div id="bTable" style="max-height:260px; overflow:auto; margin-top:4px"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 1. Load -->
+    <section>
+      <h2><span class="n">1</span> Product</h2>
+      <div class="row">
+        <label>JWT <input type="password" id="token" placeholder="shop-owner token" style="width:260px" autocomplete="new-password" data-lpignore="true" name="wizard-jwt-no-autofill" /></label> <button id="btnSaveToken" type="button" title="Save this token in this browser">Save token</button> <span id="tokenInfo" class="muted" style="font-size:12px"></span>
+        <label>Product ID <input type="number" id="productId" style="width:110px" /></label>
+        <label>Region <select id="region">
+            <option>DE</option>
+          </select></label>
+        <button class="primary" id="btnLoad">Load</button>
+        <button id="btnRunAll"
+          title="Load → first photo → Codex images for ticked sides → upload to S3 → Analyze with Claude"
+          style="background:#111827;color:#fff;border-color:#111827">▶ Run all</button>
+        <span id="loadStatus" class="muted"></span>
+      </div>
+      <div id="productInfo" class="hidden" style="margin-top:10px">
+        <div class="row"><strong id="pName"></strong> <span class="badge" id="pFlyer"></span> <span class="badge"
+            id="pType"></span> <a id="pLink" target="_blank" rel="noopener">Flyeralarm page ↗</a></div>
+        <div id="catalogNote" class="muted"></div>
+        <div style="margin-top:8px"><strong>Flyeralarm options</strong> <span class="muted" id="optNote"></span></div>
+        <div id="optList" class="muted">—</div>
+        <div class="row" style="margin-top:8px"><strong>Unique datasheets</strong> <span class="muted"
+            id="dsCount"></span>
+          <button id="btnDsView" disabled>View all datasheets</button><button id="btnDsTabs" disabled>Open all in
+            tabs</button>
+        </div>
+        <div id="dsList"></div>
+      </div>
+    </section>
+
+    <!-- 2. Reference photo + Codex prompt -->
+    <section id="secPhotos" class="hidden">
+      <h2><span class="n">2</span> Pick reference photo + copy prompt → Codex</h2>
+      <div class="two" style="grid-template-columns: 1.4fr 1fr">
+        <div>
+          <div class="muted" style="margin-bottom:8px">First photo is selected automatically — click another to change.
+          </div>
+          <div class="grid-imgs" id="photoGrid"></div>
+        </div>
+        <div>
+          <div class="row" style="justify-content:space-between"><strong>Prompt for Codex</strong>
+            <span class="row"><button class="primary" id="btnCopyPrompt">Copy prompt</button><button
+                id="btnCopyPhoto">Copy selected photo</button></span>
+          </div>
+          <textarea id="prompt" rows="12" style="margin-top:6px"></textarea>
+          <div class="row"
+            style="margin-top:6px; padding:8px; border:1px solid var(--line); border-radius:8px; background:#f8fafc">
+            <strong>Generate with Codex</strong>
+            <label
+              title="Thumbnail (gray, soft render) = views with imageUrl '' and only a thumbnail (flat + custom-size products). Printable-area image (white line art) = background the print box sits on.">Image
+              <select id="imgStyle">
+                <option value="auto">auto</option>
+                <option value="area">printable-area image (white)</option>
+                <option value="thumb">thumbnail (gray)</option>
+              </select></label>
+            <span id="imgStyleNote" class="muted"></span>
+            <label>View <select id="codexView">
+                <option value="">— none (all needed sides) —</option>
+              </select></label>
+            <span class="muted">Needed sides =</span>
+            <span id="codexSides" class="row" style="gap:6px"></span>
+            <div id="sidesNote" class="muted" style="width:100%"></div>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button class="primary" id="btnCodex">Generate selected</button>
+            <button id="btnCodexAll">Generate all sides</button>
+            <button id="btnCodexStop" class="hidden">Stop</button>
+            <span id="codexStatus" class="muted"></span>
+          </div>
+          <div class="muted">Uses Codex from your ChatGPT app (your plan's usage, no API key). Sends only the selected
+            photo + this prompt. One image per click (~1–2 min); it lands in step 3 and uploads to S3. Or do it by hand
+            in Codex and paste.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Paste generated images → S3 -->
+    <section id="secCodex" class="hidden">
+      <h2><span class="n">3</span> Paste generated 2D images → uploaded to S3</h2>
+      <div id="simBox"
+        style="margin-bottom:10px; padding:8px; border:1px solid var(--line); border-radius:8px; background:#f8fafc">
+        <div class="row" style="justify-content:space-between">
+          <strong>Reuse images from similar products</strong>
+          <span class="row"><label><input type="checkbox" id="simAuto" checked /> Run all reuses best match ≥ <input
+                type="number" id="simMin" value="60" min="30" max="100" style="width:56px" />%</label><button
+              id="btnSimRefresh">Refresh</button></span>
+        </div>
+        <div id="simStatus" class="muted" style="margin-top:4px">Load a product first.</div>
+        <div id="simList"></div>
+      </div>
+      <div class="drop" id="drop" tabindex="0" style="padding:34px">
+        <div style="font-size:16px"><b>Click here and press ⌘V</b> to paste the Codex image</div>
+        <div style="margin-top:4px">or drag &amp; drop, or <label style="color:var(--accent);cursor:pointer">choose
+            files<input type="file" id="fileInput" accept="image/*" multiple class="hidden" /></label> · one image per
+          side (front, back, …)</div>
+      </div>
+      <div class="muted" style="margin-top:6px">Each image is made 1024×1024 PNG (white padding, shape kept) and
+        uploaded with <code>POST /files/product-printable-area</code> (productId + region) — same API as the overlay
+        page. Unique file names, nothing is overwritten.</div>
+      <div class="grid-imgs" id="genGrid" style="margin-top:10px"></div>
+    </section>
+
+    <!-- 4. Analyze -->
+    <section id="secAnalyze" class="hidden">
+      <h2><span class="n">4</span> Claude: printable areas + positions (1 call)</h2>
+      <div class="row">
+        <button class="primary" id="btnAnalyze">Analyze with Claude</button>
+        <button id="btnStop" class="hidden">Stop</button>
+        <span id="anStatus" class="muted"></span>
+      </div>
+      <details style="margin-top:8px">
+        <summary class="muted">Notes for Claude (optional)</summary>
+        <textarea id="extraNotes" rows="2" placeholder="e.g. only front and back; sleeves not printable"></textarea>
+      </details>
+      <div class="row" style="margin-top:6px; gap:10px">
+        <span class="muted">House-style examples: constants of up to 2 similar products (≥ 50 % match) are sent automatically.</span>
+        <label title="Off for testing — otherwise Claude just copies the existing answer."><input type="checkbox" id="useOwnConstant" /> also send this product's own existing constant</label>
+      </div>
+      <div class="muted" style="margin-top:6px">Sent to Claude (your Claude Code login, tools disabled): selected
+        datasheet PDFs, your 2D images, product name, <a href="/api/reference" target="_blank">reference file</a>. Not
+        sent: JWT, .env, database data.</div>
+      <div id="anWarnings" class="warnbox" style="margin-top:8px"></div>
+      <div id="anSummary" style="margin-top:8px"></div>
+    </section>
+
+    <!-- 5. Result -->
+    <section id="secResult" class="hidden">
+      <h2><span class="n">5</span> Constant + preview</h2>
+      <div class="two">
+        <div>
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <span class="row"><button class="primary" id="btnCopyCode">Copy code</button><button id="btnApplyCode">Apply
+                code edits → preview</button></span>
+            <span class="row"><button id="btnCompare">Compare with API</button><button id="btnOrder" disabled
+                title="Next phase — not implemented yet">Place test order</button></span>
+          </div>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div id="codeMsg" class="muted"></div>
+        </div>
+        <div>
+          <div class="views" id="viewTabs"></div>
+          <svg id="preview" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="muted" style="margin-top:4px">Drag the area to move it (left/top). Scroll on it to resize (dpi).
+            800×600 canvas, same math as the shop-owner editor.</div>
+          <div id="viewReason" class="muted" style="margin-top:4px"></div>
+        </div>
+      </div>
+      <div id="compareBox" style="margin-top:12px"></div>
+    </section>
+
+    <div class="log" id="log"></div>
+  </main>
+
+  <div id="dsOverlay" class="hidden" role="dialog" aria-modal="true">
+    <div class="box">
+      <div class="head"><strong id="dsoTitle">Datasheets</strong><span class="row"><button id="dsoGrid">Show all side by
+            side</button><button id="dsoClose" class="primary">Close (Esc)</button></span></div>
+      <div class="tabs" id="dsoTabs"></div>
+      <div class="frames" id="dsoFrames"></div>
+    </div>
+  </div>
+  <div id="runOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="roTitle">
+    <div class="card">
+      <h3 id="roTitle">Run all</h3>
+      <div id="roBatch" class="muted" style="font-size:13px"></div>
+      <div class="total" id="roTotal">0s</div>
+      <div class="bar">
+        <div id="roBar"></div>
+      </div>
+      <ol>
+        <li id="roStep1"><span class="ico">1</span>
+          <div>
+            <div class="t">Load product</div>
+            <div class="d">datasheets, Flyeralarm options, photos</div>
+          </div><span class="time"></span>
+        </li>
+        <li id="roStep2"><span class="ico">2</span>
+          <div>
+            <div class="t">2D images (reuse similar or Codex) → S3</div>
+            <div class="d">waiting</div>
+          </div><span class="time"></span>
+        </li>
+        <li id="roStep3"><span class="ico">3</span>
+          <div>
+            <div class="t">Claude: printable areas + positions</div>
+            <div class="d">waiting</div>
+          </div><span class="time"></span>
+        </li>
+      </ol>
+      <div class="thumbs" id="roThumbs"></div>
+      <div class="msg" id="roMsg"></div>
+      <div id="roToken" class="hidden" style="margin-top:10px;padding:10px;border:1px solid #fca5a5;border-radius:8px;background:#fef2f2">
+        <div style="font-size:13px;margin-bottom:6px">Paste a fresh JWT here (shop-owner app → DevTools → Network → a recent request → <b>Authorization</b> header):</div>
+        <input type="password" id="roTokenInput" autocomplete="new-password" data-lpignore="true" name="wizard-jwt-popup" placeholder="new JWT" style="width:70%" />
+        <button id="roTokenSave" class="primary" type="button">Save &amp; Resume</button>
+        <div id="roTokenInfo" style="font-size:12px;margin-top:6px"></div>
+      </div>
+      <div class="actions">
+        <button id="roStop">Stop</button>
+        <button id="roClose" class="hidden">Close</button>
+        <button id="roView" class="primary hidden">View result</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const TOKEN_KEY = 'productWizard.token';
+      const PID_KEY = 'productWizard.productId';
+      const CANVAS_W = 800, CANVAS_H = 600, BG_W = 640, BG_X = 80;
+      const PENDING = 'PENDING_UPLOAD:';
+
+      const state = {
+        product: null, catalog: null, datasheets: [], photos: [], selectedPhoto: 0,
+        images: [],          // generated 2D: {id, label, dataUrl, width, height, colourful, uploadedUrl}
+        analysis: null,      // raw Claude result
+        entries: [],         // constant view objects
+        current: 0,
+      };
+
+      /* ---------------- utils ---------------- */
+      function log(msg) { const el = $('log'); el.textContent += `[${new Date().toLocaleTimeString()}] ${msg}\n`; el.scrollTop = el.scrollHeight; }
+      function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+      function token() { const t = $('token').value.trim(); return t ? (t.startsWith('Bearer ') ? t : 'Bearer ' + t) : ''; }
+      function round2(n) { return Math.round(n * 100) / 100; }
+      function slug(s) { return String(s || 'image').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'image'; }
+      async function nest(path) {
+        const r = await fetch('/api/nest?path=' + encodeURIComponent(path), { headers: { 'X-Nest-Token': token() } });
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok || (typeof body.status === 'number' && body.status >= 400)) {
+          throw new Error(Array.isArray(body.message) ? body.message.join('; ') : (body.message || r.statusText));
+        }
+        return body && body.data !== undefined ? body.data : body;
+      }
+      function proxied(url) {
+        if (!url) return '';
+        if (url.startsWith('data:')) return url;
+        return '/api/image?url=' + encodeURIComponent(url);
+      }
+      function loadImage(src) {
+        return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image load failed')); i.src = src; });
+      }
+      async function copyImageToClipboard(src) {
+        const img = await loadImage(src);
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      }
+      function downloadDataUrl(href, name) { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); }
+
+      /* ---------------- status ---------------- */
+      fetch('/api/status').then((r) => r.json()).then((s) => {
+        $('pillClaude').textContent = s.claude ? 'Claude CLI ✓' : 'Claude CLI not found';
+        $('pillClaude').className = 'pill ' + (s.claude ? 'ok' : 'bad');
+        $('pillApi').textContent = s.apiBase;
+        $('pillCodex').textContent = s.codex ? 'Codex ✓' : 'Codex not found';
+        $('pillCodex').className = 'pill ' + (s.codex ? 'ok' : 'bad');
+      }).catch(() => { });
+      $('token').value = localStorage.getItem(TOKEN_KEY) || '';
+      /* Save the token as soon as it is pasted (browser only) and show when it expires (read locally, never sent anywhere). */
+      function tokenInfo() {
+        const el = $('tokenInfo'); const raw = $('token').value.trim().replace(/^Bearer\s+/, '');
+        if (!raw) { el.textContent = ''; return; }
+        try {
+          const p = JSON.parse(atob(raw.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          const extra = `${p.typ ? ' · type ' + p.typ : ''}${p.iat ? ' · issued ' + new Date(p.iat * 1000).toLocaleString() : ''}${p.typ && p.typ !== 'access' ? ' — this is NOT an access token, copy the access token' : ''}`;
+          if (p.typ && p.typ !== 'access') { el.textContent = 'saved' + extra; el.style.color = '#b91c1c'; return; }
+          if (!p.exp) { el.textContent = 'saved · no expiry in token' + extra; el.style.color = ''; return; }
+          const left = p.exp * 1000 - Date.now();
+          const at = new Date(p.exp * 1000).toLocaleString();
+          if (left <= 0) { el.textContent = `saved · EXPIRED at ${at}${extra} — paste a new one`; el.style.color = '#b91c1c'; }
+          else { const m = Math.round(left / 60000); el.textContent = `saved · expires ${at} (${m >= 120 ? Math.round(m / 60) + ' h' : m + ' min'} left)${extra}`; el.style.color = left < 30 * 60000 ? '#b45309' : ''; }
+        } catch { el.textContent = 'saved'; el.style.color = ''; }
+      }
+      $('token').addEventListener('input', () => { localStorage.setItem(TOKEN_KEY, $('token').value.trim()); tokenInfo(); });
+      tokenInfo(); setInterval(tokenInfo, 60000);
+      /* ms until the token expires (read locally); null = unknown, <= 0 = expired. */
+      function tokenLeftMs(raw) {
+        try {
+          const t = String(raw || '').trim().replace(/^Bearer\s+/, '');
+          const p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          return p.exp ? p.exp * 1000 - Date.now() : null;
+        } catch { return null; }
+      }
+      $('roTokenSave').onclick = () => {
+        const t = $('roTokenInput').value.trim();
+        const info = $('roTokenInfo');
+        if (!t) { info.textContent = 'Paste a token first.'; info.style.color = '#b91c1c'; return; }
+        const left = tokenLeftMs(t);
+        if (left !== null && left <= 0) { info.textContent = `This token is also EXPIRED (${new Date(Date.now() + left).toLocaleString()}). Copy a newer one.`; info.style.color = '#b91c1c'; return; }
+        $('token').value = t; localStorage.setItem(TOKEN_KEY, t); tokenInfo();
+        $('roTokenInput').value = ''; info.textContent = '';
+        $('roToken').classList.add('hidden');
+        batch.wake?.();
+      };
+      $('btnSaveToken').onclick = () => {
+        const t = $('token').value.trim();
+        if (!t) { $('tokenInfo').textContent = 'Paste a token first.'; $('tokenInfo').style.color = '#b91c1c'; return; }
+        localStorage.setItem(TOKEN_KEY, t);
+        tokenInfo();
+        const b = $('btnSaveToken'); b.textContent = 'Saved ✓'; setTimeout(() => { b.textContent = 'Save token'; }, 1500);
+        $('loadStatus').textContent = $('btnBatchResume').classList.contains('hidden') ? '' : 'Token saved — press Resume in Batch run to continue.';
+      };
+      $('productId').value = localStorage.getItem(PID_KEY) || '';
+
+      /* ---------------- 1. load ---------------- */
+      $('btnLoad').onclick = loadProduct;
+      $('productId').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadProduct(); });
+
+      async function loadProduct() {
+        const pid = Number($('productId').value);
+        const region = $('region').value;
+        if (!token()) { $('loadStatus').textContent = 'Paste a JWT first.'; return false; }
+        if (!pid) { $('loadStatus').textContent = 'Enter a product ID.'; return false; }
+        localStorage.setItem(TOKEN_KEY, $('token').value.trim());
+        localStorage.setItem(PID_KEY, String(pid));
+        $('loadStatus').innerHTML = '<span class="spin"></span> Loading…';
+        Object.assign(state, { product: null, catalog: null, datasheets: [], photos: [], selectedPhoto: 0, images: [], analysis: null, entries: [], current: 0, flyerOptions: [], flyerFacts: [], variantCount: 0, similar: null, sentDatasheets: [] });
+        $('simList').innerHTML = ''; $('simStatus').textContent = '';
+        $('optList').innerHTML = '—'; $('optNote').textContent = ''; renderGenerated(); $('codexStatus').textContent = ''; $('anStatus').textContent = '';
+        $('secResult').classList.add('hidden'); $('anSummary').innerHTML = ''; $('anWarnings').innerHTML = '';
+        try {
+          const [product, sheets] = await Promise.all([
+            nest(`/products/${pid}?region=${region}`),
+            nest(`/ai-image-generation/variant-datasheets?productId=${pid}&region=${region}`),
+          ]);
+          state.product = product;
+          state.datasheets = (sheets.datasheets || []).map((d) => ({
+            url: (d.data_sheet && String(d.data_sheet).trim()) || d.datasheet, variantId: d.variantId, wl: !d.data_sheet, use: true,
+          })).filter((d) => d.url);
+          const flyerId = String(product.flyer_product_id || product.flyerProductId || '').trim();
+          $('pName').textContent = `${pid} · ${product.name || '(no name)'}`;
+          $('pFlyer').textContent = flyerId ? 'Flyeralarm ID ' + flyerId : 'no flyer_product_id';
+          $('productInfo').classList.remove('hidden');
+          renderDatasheets();
+          log(`Loaded product ${pid}: ${state.datasheets.length} unique datasheet(s).`);
+
+          // catalog lookup
+          let pageUrl = product.url && /flyeralarm\.com/i.test(product.url) ? product.url : '';
+          try {
+            const cat = await fetch(`/api/catalog?flyerProductId=${encodeURIComponent(flyerId)}&name=${encodeURIComponent(product.name || '')}`).then((r) => r.json());
+            const row = (cat.exact && cat.exact[0]) || null;
+            state.catalog = row;
+            if (row) {
+              $('pType').textContent = 'type: ' + (row.type || '?');
+              $('catalogNote').textContent = `Catalog: ${row.name} · ${row.category} · orderable ${row.orderable}`;
+              if (!pageUrl && row.link) pageUrl = row.link;
+            } else {
+              $('pType').textContent = 'type: ?';
+              const alt = (cat.byName || []).map((r) => `${r.groupId} ${r.name}`).join(' | ');
+              $('catalogNote').textContent = cat.message ? 'Catalog: ' + cat.message : `Not found by Flyeralarm ID in catalog (${cat.count || 0} rows).${alt ? ' Name matches: ' + alt : ''}`;
+              if (!pageUrl && cat.byName && cat.byName[0]) pageUrl = cat.byName[0].link;
+            }
+          } catch (e) { $('catalogNote').textContent = 'Catalog lookup failed: ' + e.message; }
+          $('pLink').href = pageUrl || '#'; $('pLink').classList.toggle('hidden', !pageUrl);
+
+          // photos
+          const add = (url, src) => { if (url && !state.photos.some((p) => p.url === url)) state.photos.push({ url, src }); };
+          add(product.imageUrl, 'catalog image');
+          add(product.productWhiteLabelImage, 'white-label');
+          const html = product.descriptionHtml || product.description_html || '';
+          for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) add(m[1], 'description');
+          if (pageUrl) {
+            try {
+              const r = await fetch('/api/flyeralarm-images?url=' + encodeURIComponent(pageUrl)).then((x) => x.json());
+              (r.urls || []).forEach((u) => add(u, 'Flyeralarm page'));
+              state.flyerOptions = r.options || [];
+              state.flyerFacts = r.facts || [];
+              renderOptions(r.namesMissing);
+              if (r.message) log('Flyeralarm page: ' + r.message);
+            } catch (e) { log('Flyeralarm page images failed: ' + e.message); }
+          }
+          // Options from our own variants (works for every Flyeralarm page type), merged with page options.
+          try {
+            const variants = await nest(`/products/${pid}/product-variants?region=${region}`);
+            const dbOpts = optionsFromVariants(Array.isArray(variants) ? variants : (variants?.variants || []));
+            state.variantCount = Array.isArray(variants) ? variants.length : 0;
+            state.flyerOptions = mergeOptions(dbOpts, state.flyerOptions || []);
+            log(`Variants: ${state.variantCount}, ${dbOpts.length} attribute(s).`);
+          } catch (e) { log('Variant attributes failed: ' + e.message); }
+          renderOptions(false);
+          renderPhotos();
+          await loadSimilar(false);
+          $('prompt').value = codexPrompt(product.name); styleNote(); renderSides();
+          ['secPhotos', 'secCodex', 'secAnalyze'].forEach((id) => $(id).classList.remove('hidden'));
+          $('loadStatus').textContent = `${state.photos.length} photo(s), ${state.datasheets.length} datasheet(s).`;
+          return true;
+        } catch (e) {
+          $('loadStatus').textContent = e.message;
+          log('Load failed: ' + e.message);
+          return false;
+        }
+      }
+
+      // variant.attributes = [{ attribute_name, attribute_value, ... }]
+      function optionsFromVariants(variants) {
+        const map = new Map();
+        for (const v of variants || []) {
+          for (const a of (Array.isArray(v?.attributes) ? v.attributes : [])) {
+            const name = String(a?.attribute_name || '').trim();
+            const val = a?.attribute_value;
+            if (!name || a?.is_custom_size) continue;
+            if (typeof val !== 'string' && typeof val !== 'number') continue;
+            const s = String(val).trim(); if (!s) continue;
+            if (!map.has(name)) map.set(name, new Set());
+            map.get(name).add(s);
+          }
+        }
+        return [...map.entries()].map(([name, set]) => ({ name, values: [...set].slice(0, 40), source: 'variants' }));
+      }
+      function mergeOptions(primary, secondary) {
+        const norm = (s) => String(s || '').toLowerCase().trim();
+        const out = primary.map((o) => ({ ...o, values: [...o.values] }));
+        for (const o of secondary) {
+          const hit = out.find((x) => norm(x.name) === norm(o.name));
+          if (!hit) { out.push({ ...o, source: o.source || 'Flyeralarm page' }); continue; }
+          for (const v of o.values) if (!hit.values.some((x) => norm(x) === norm(v))) hit.values.push(v);
+          if (o.values.length) hit.source = `${hit.source} + page`;
+        }
+        return out;
+      }
+      function renderOptions(namesMissing) {
+        const opts = state.flyerOptions || [];
+        $('optNote').textContent = opts.length
+          ? `(${opts.length}${state.variantCount ? ` · from ${state.variantCount} variant(s) + Flyeralarm page` : ''}${namesMissing ? ' — page only lists option types' : ''})`
+          : '';
+        $('optList').innerHTML = opts.length
+          ? '<table><tr><th>Option</th><th>Values</th><th>Source</th></tr>' + opts.map((o) => `<tr><td>${esc(o.name)}</td><td>${o.values.length ? o.values.map((v) => `<span class="badge">${esc(v)}</span>`).join(' ') : '<span class="muted">not listed</span>'}</td><td class="muted">${esc(o.source || 'Flyeralarm page')}</td></tr>`).join('') + '</table>'
+          + ((state.flyerFacts || []).length ? `<details style="margin-top:4px"><summary class="muted">Product facts (${state.flyerFacts.length})</summary><ul class="tight">${state.flyerFacts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details>` : '')
+          : '<span class="muted">No options found on the Flyeralarm page.</span>';
+      }
+
+      // Link for a datasheet index as Claude saw it (index into the datasheets sent with Analyze).
+      function dsLink(i) {
+        const d = (state.sentDatasheets || [])[i];
+        if (!d) return `#${esc(i)}`;
+        return `<a href="${esc(d.url)}" target="_blank" rel="noopener" title="${esc(d.url)}">#${esc(i)} ${esc(d.url.split('/').pop())} ↗</a>`;
+      }
+      function renderDatasheets() {
+        $('dsCount').textContent = `(${state.datasheets.length} — all sent to Claude; untick to leave one out)`;
+        $('dsList').innerHTML = state.datasheets.length ? state.datasheets.map((d, i) => `
+      <div class="row" style="font-size:13px"><label><input type="checkbox" data-ds="${i}" ${d.use ? 'checked' : ''}/> #${i} variant ${esc(d.variantId)}</label>
+      ${d.wl ? '<span class="badge warn">WL</span>' : ''}<a href="${esc(d.url)}" target="_blank" rel="noopener" class="muted">${esc(d.url.split('/').pop())} ↗</a></div>`).join('')
+          : '<div class="muted">No datasheets found.</div>';
+        $('dsList').querySelectorAll('[data-ds]').forEach((cb) => cb.onchange = () => { state.datasheets[cb.dataset.ds].use = cb.checked; });
+        $('btnDsView').disabled = $('btnDsTabs').disabled = !state.datasheets.length;
+      }
+
+      /* View all datasheets: one-at-a-time tabs, or all side by side (PDFs open straight from their URL). */
+      let dsoMode = 'tabs', dsoCurrent = 0;
+      function dsFrame(d, i) {
+        return `<div style="display:grid;grid-template-rows:auto 1fr;gap:4px;min-height:0">
+      <div class="cap"><span>#${i} · variant ${esc(d.variantId)}${d.wl ? ' · WL' : ''} · ${esc(d.url.split('/').pop())}</span><a href="${esc(d.url)}" target="_blank" rel="noopener">Open in new tab ↗</a></div>
+      <iframe src="/api/pdf?url=${encodeURIComponent(d.url)}" title="Datasheet ${i}" loading="lazy"></iframe></div>`;
+      }
+      function renderDso() {
+        const list = state.datasheets;
+        $('dsoTitle').textContent = `Datasheets (${list.length}) — product ${$('productId').value} ${state.product?.name || ''}`;
+        $('dsoGrid').textContent = dsoMode === 'grid' ? 'Show one at a time' : 'Show all side by side';
+        $('dsoTabs').classList.toggle('hidden', dsoMode === 'grid');
+        $('dsoTabs').innerHTML = list.map((d, i) => `<button data-dso="${i}" class="${i === dsoCurrent ? 'on' : ''}">#${i} ${esc(d.url.split('/').pop())}</button>`).join('');
+        $('dsoTabs').querySelectorAll('[data-dso]').forEach((b) => b.onclick = () => { dsoCurrent = Number(b.dataset.dso); renderDso(); });
+        $('dsoFrames').className = 'frames' + (dsoMode === 'grid' ? ' grid' : '');
+        $('dsoFrames').style.gridTemplateRows = dsoMode === 'grid' ? '' : '1fr';
+        $('dsoFrames').innerHTML = dsoMode === 'grid' ? list.map(dsFrame).join('') : (list[dsoCurrent] ? dsFrame(list[dsoCurrent], dsoCurrent) : '');
+      }
+      $('btnDsView').onclick = () => { dsoCurrent = 0; renderDso(); $('dsOverlay').classList.remove('hidden'); };
+      $('dsoGrid').onclick = () => { dsoMode = dsoMode === 'grid' ? 'tabs' : 'grid'; renderDso(); };
+      $('dsoClose').onclick = () => { $('dsOverlay').classList.add('hidden'); $('dsoFrames').innerHTML = ''; };
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('dsOverlay').classList.contains('hidden')) $('dsoClose').onclick(); });
+      $('btnDsTabs').onclick = () => {
+        // Same as clicking each ↗ link: a normal new tab (window.open with a features string can open a pop-up window instead).
+        state.datasheets.forEach((d) => {
+          const a = document.createElement('a');
+          a.href = d.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+        log(`Opened ${state.datasheets.length} datasheet tab(s). If only one opened, allow pop-ups for localhost:9097.`);
+      }
+
+      /* ---------------- 2. photos ---------------- */
+      function renderPhotos() {
+        $('photoGrid').innerHTML = state.photos.length ? state.photos.map((p, i) => `
+      <div class="imgcard ${i === state.selectedPhoto ? 'sel' : ''}">
+        <img src="${esc(proxied(p.url))}" data-sel="${i}" loading="lazy" />
+        <div class="src">${esc(p.src)}</div>
+        <div class="btns"><button data-copy="${i}">Copy image</button><a href="${esc(p.url)}" target="_blank" rel="noopener"><button>Open</button></a></div>
+      </div>`).join('') : '<div class="muted">No photos found. Open the Flyeralarm page and copy one manually.</div>';
+        $('photoGrid').querySelectorAll('[data-sel]').forEach((el) => el.onclick = () => { state.selectedPhoto = Number(el.dataset.sel); renderPhotos(); });
+        $('photoGrid').querySelectorAll('[data-copy]').forEach((el) => el.onclick = () => copyPhoto(Number(el.dataset.copy)));
+      }
+      async function copyPhoto(i) {
+        const p = state.photos[i]; if (!p) return;
+        try { await copyImageToClipboard(proxied(p.url)); log('Photo copied — paste it into Codex.'); }
+        catch (e) { log('Copy failed (' + e.message + '). Use Open and copy from the browser.'); }
+      }
+
+      /* ---------------- 3. codex ---------------- */
+      function imgStyle() {
+        const v = $('imgStyle').value;
+        if (v !== 'auto') return v;
+        // After Analyze we know: no view sits on an image (all flat / custom_size → imageUrl '') = thumbnail.
+        const views = state.analysis?.result?.views || [];
+        if (views.length) return views.some(onImage) ? 'area' : 'thumb';
+        if (/custom/i.test(state.catalog?.type || '')) return 'thumb';
+        const best = (state.similar?.matches || [])[0];
+        if (best && best.score >= 0.6 && best.views.length) return best.views.every((x) => !x.imageUrl && x.thumbnail) ? 'thumb' : 'area';
+        return 'area';
+      }
+      function styleNote() {
+        const st = imgStyle();
+        $('imgStyleNote').textContent = $('imgStyle').value === 'auto' ? `→ ${st === 'thumb' ? 'thumbnail (gray)' : 'printable-area image (white)'}` : '';
+      }
+      function codexPrompt(name) {
+        const forName = name ? ` ("${name}")` : '';
+        const common = [
+          '• No text, labels, or branding.',
+          '• Do not use any Flyeralarm text, logo, or branding. If text or letters are mandatory (e.g. the product itself is lettering), use generic, neutral letters instead.',
+          "• Preserve the product's actual shape, proportions, and structure.",
+          '• Keep the background plain white.',
+          '• Image dimensions must be exactly 1024 × 1024 pixels.',
+        ];
+        if (imgStyle() === 'thumb') {
+          return [
+            `Generate a clean product THUMBNAIL of the provided product reference${forName}.`,
+            '',
+            '• Style: soft, neutral studio render in light GRAY tones (about #D9D9D9–#F2F2F2), like a plain white/gray product photo — soft shading and a light shadow for volume.',
+            '• No black line-art outlines, no bright colors, no patterns or printed designs on the product.',
+            ...common,
+            '• Show the whole product, centered, at a natural three-quarter or straight-on view.',
+          ].join('\n');
+        }
+        return [
+          `Generate a clean 2D line art image of the provided product reference${forName}.`,
+          '',
+          '• This is a printable-area image: black outlines with WHITE fills only (no gray shading, no bright colors), so print designs can sit on top of it.',
+          ...common,
+          '• Use clear, clean outlines with minimal details.',
+          '• Show the product straight-on so printable areas can be placed on it.',
+        ].join('\n');
+      }
+      $('imgStyle').onchange = () => { $('prompt').value = codexPrompt(state.product?.name || ''); styleNote(); log(`Image style: ${imgStyle() === 'thumb' ? 'thumbnail (gray)' : 'printable-area (white)'} — prompt updated.`); };
+      $('btnCopyPrompt').onclick = async () => { await navigator.clipboard.writeText($('prompt').value); log('Prompt copied.'); };
+      $('btnCopyPhoto').onclick = () => copyPhoto(state.selectedPhoto);
+
+      let codexTick = null;
+      let codexCancelled = false;
+
+      /* Sides to draw come from the data, not a fixed list:
+         - after Analyze: one image per side of the views that sit ON the image (datasheet printable areas);
+           if every view is flat / strip / custom size → only one thumbnail (front);
+         - before Analyze: front, + back when the variants have 4/4 (two-sided) print. */
+      const EXTRA_SIDES = ['front', 'back', 'inside', 'left side', 'right side', 'top', 'bottom'];
+      function sideOf(v) {
+        const t = `${v.displayName || ''} ${v.name || ''}`.toLowerCase();
+        if (/back|r(ü|ue)ck|hinten/.test(t)) return 'back';
+        if (/inside|inner|innen/.test(t)) return 'inside';
+        if (/\bleft\b|links/.test(t)) return 'left side';
+        if (/\bright\b|rechts/.test(t)) return 'right side';
+        if (/\btop\b|oben|deckel|\blid\b/.test(t)) return 'top';
+        if (/bottom|unten|boden/.test(t)) return 'bottom';
+        return 'front';
+      }
+      function twoSidedVariants() {
+        return (state.flyerOptions || []).some((o) => (o.values || []).some((v) => /4\s*\/\s*4|beidseitig|2-seitig|zweiseitig/i.test(String(v))));
+      }
+      function neededSides() {
+        const views = state.analysis?.result?.views || [];
+        const out = new Map();
+        if (views.length) {
+          const onImg = views.filter(onImage);
+          if (!onImg.length) out.set('front', 'one thumbnail — all datasheet areas are flat / strip / custom size');
+          onImg.forEach((v) => { const sd = sideOf(v); out.set(sd, (out.get(sd) ? out.get(sd) + ', ' : 'datasheet area: ') + (v.displayName || v.name)); });
+        } else {
+          out.set('front', 'default (datasheet areas known after Analyze)');
+          if (twoSidedVariants()) out.set('back', 'variants have 4/4 (two-sided) print');
+        }
+        return [...out.entries()].map(([side, why]) => ({ side, why }));
+      }
+      function hasImageFor(side) { return state.images.some((im) => im.label.split(/[ -]/)[0] === side.split(' ')[0]); }
+      function missingSides() { return neededSides().map((x) => x.side).filter((sd) => !hasImageFor(sd)); }
+      function renderSides() {
+        const need = neededSides();
+        const needSet = new Set(need.map((x) => x.side));
+        const extras = EXTRA_SIDES.filter((sd) => !needSet.has(sd));
+        $('codexSides').innerHTML = need.map((x) => `<label title="${esc(x.why)}"><input type="checkbox" value="${esc(x.side)}" checked /> <b>${esc(x.side)}</b></label>`).join('')
+          + (extras.length ? `<span class="muted" style="margin-left:6px">extra:</span>` + extras.map((sd) => `<label class="muted"><input type="checkbox" value="${esc(sd)}" /> ${esc(sd)}</label>`).join('') : '');
+        const cur = $('codexView').value;
+        $('codexView').innerHTML = `<option value="">— none (all needed sides) —</option>` + [...need.map((x) => x.side), ...extras].map((sd) => `<option ${sd === cur ? 'selected' : ''}>${esc(sd)}</option>`).join('');
+        const miss = state.analysis ? missingSides() : [];
+        $('sidesNote').innerHTML = need.map((x) => `<b>${esc(x.side)}</b>: ${esc(x.why)}`).join(' · ')
+          + (miss.length ? ` · <span class="badge warn">missing image: ${esc(miss.join(', '))}</span> — Generate, then Analyze again` : '');
+      }
+      function allSides() {
+        return [...$('codexSides').querySelectorAll('input:checked')].map((cb) => cb.value);
+      }
+
+      async function generateOne(view, photo, n, total) {
+        const label = view.split(' ')[0];
+        const started = Date.now();
+        const prefix = total > 1 ? `${n}/${total} · ` : '';
+        codexTick = setInterval(() => { $('codexStatus').innerHTML = `<span class="spin"></span> ${prefix}Codex is drawing the ${esc(view)} view… ${Math.round((Date.now() - started) / 1000)}s`; }, 500);
+        log(`Codex: generating "${view}" (${prefix || '1/1 · '}from ${photo.src} photo).`);
+        try {
+          const r = await fetch('/api/codex-image', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ photoUrl: photo.url, prompt: $('prompt').value, view }),
+          });
+          const body = await r.json();
+          if (!r.ok) throw new Error(body.message || r.statusText);
+          if (body.message) log('Codex: ' + body.message);
+          const existing = state.images.filter((im) => im.label === label || im.label.startsWith(label + '-')).length;
+          await addGenerated(body.dataUrl, existing ? `${label}-${existing + 1}` : label);
+          const last = state.images[state.images.length - 1]; if (last) last.style = imgStyle();
+          return true;
+        } catch (e) {
+          log(`Codex "${view}" failed: ${e.message}`);
+          $('codexStatus').textContent = `Failed (${view}): ${e.message}`;
+          return false;
+        } finally {
+          clearInterval(codexTick);
+        }
+      }
+
+      async function runCodex(views) {
+        const photo = state.photos[state.selectedPhoto];
+        if (!photo) { $('codexStatus').textContent = 'Select a reference photo first.'; return 0; }
+        if (!views.length) { $('codexStatus').textContent = 'Tick at least one side under "All sides".'; return 0; }
+        codexCancelled = false;
+        $('btnCodex').disabled = true; $('btnCodexAll').disabled = true; $('btnCodexStop').classList.remove('hidden');
+        const started = Date.now();
+        let ok = 0;
+        for (const [i, view] of views.entries()) {
+          if (codexCancelled) break;
+          if (await generateOne(view, photo, i + 1, views.length)) ok += 1;
+        }
+        const secs = Math.round((Date.now() - started) / 1000);
+        $('codexStatus').textContent = codexCancelled
+          ? `Stopped. ${ok} of ${views.length} image(s) made.`
+          : `Done: ${ok} of ${views.length} image(s) in ${secs}s.`;
+        $('btnCodex').disabled = false; $('btnCodexAll').disabled = false; $('btnCodexStop').classList.add('hidden');
+        return ok;
+      }
+
+      // Selected view → one image. No view selected → all ticked sides.
+      $('btnCodex').onclick = () => {
+        const view = $('codexView').value;
+        runCodex(view ? [view] : allSides());
+      };
+      $('btnCodexAll').onclick = () => runCodex(allSides());
+      $('btnCodexStop').onclick = () => { codexCancelled = true; fetch('/api/codex-stop', { method: 'POST' }); };
+
+      /* ---------------- similar products (reuse existing 2D images) ---------------- */
+      async function loadSimilar(refresh) {
+        const pid = Number($('productId').value);
+        if (!pid || !token()) return null;
+        $('simStatus').innerHTML = '<span class="spin"></span> Looking for similar products with images (constants + S3)…';
+        try {
+          const r = await fetch(`/api/similar?productId=${pid}&region=${$('region').value}${refresh ? '&refresh=1' : ''}`, { headers: { 'X-Nest-Token': token() } });
+          const body = await r.json();
+          if (!r.ok) throw new Error(body.message || r.statusText);
+          state.similar = body;
+          renderSimilar();
+          log(`Similar: ${body.matches.length} match(es)${body.matches[0] ? `, best #${body.matches[0].id} ${Math.round(body.matches[0].score * 100)}%` : ''}.`);
+          return body;
+        } catch (e) {
+          $('simStatus').textContent = 'Similar lookup failed: ' + e.message;
+          log('Similar lookup failed: ' + e.message);
+          return null;
+        }
+      }
+      // Images of a match, in constant order (front, back…), then other S3 files.
+      function matchImages(m) {
+        const out = []; const seen = new Set();
+        const push = (url, label, from) => { if (url && !seen.has(url)) { seen.add(url); out.push({ url, label, from }); } };
+        m.views.forEach((v, i) => push(v.imageUrl || v.thumbnail, slug(v.displayName || v.name || (i ? 'back' : 'front')).replace(/^print-area-?/, '') || (i ? 'back' : 'front'), 'constant'));
+        if (!out.length) (m.s3 || []).forEach((u, i) => push(u, ['front', 'back', 'left', 'right'][i] || 'image-' + i, 'S3'));
+        return out;
+      }
+      function renderSimilar() {
+        const sim = state.similar; if (!sim) return;
+        const own = sim.own || { views: [], s3: [] };
+        const ownNote = own.views.length ? ` This product already has a constant (${own.views.length} view(s)).` : own.s3.length ? ` This product already has ${own.s3.length} image(s) in S3.` : '';
+        $('simStatus').textContent = (sim.matches.length ? `${sim.matches.length} similar product(s) with images. Click a picture to add one, or "Use these" for all.` : 'No similar product with images found.') + ownNote + (sim.note ? ' ' + sim.note : '');
+        const rows = [];
+        if (own.views.length || own.s3.length) rows.push({ id: sim.target?.id, name: '(this product) ' + (sim.target?.name || ''), score: 1, views: own.views, s3: own.s3, own: true });
+        rows.push(...sim.matches);
+        $('simList').innerHTML = rows.map((m, ri) => {
+          const imgs = matchImages(m);
+          const kind = m.views.length ? (m.views.every((v) => !v.imageUrl && v.thumbnail) ? 'thumbnail' : 'printable-area') : 'S3 only';
+          return `<div class="simrow">
+        <div class="row" style="justify-content:space-between">
+          <span><b>#${m.id}</b> ${esc(m.name)} <span class="badge ${m.score >= 0.6 ? 'ok' : ''}">${Math.round(m.score * 100)}%</span> <span class="muted">${m.views.length} view(s) · ${kind} · ${(m.s3 || []).length} in S3</span></span>
+          <button data-simuse="${ri}" ${imgs.length ? '' : 'disabled'}>Use these (${imgs.length})</button>
+        </div>
+        <div class="thumbs">${imgs.concat((m.s3 || []).filter((u) => !imgs.some((x) => x.url === u)).slice(0, 6).map((u) => ({ url: u, label: 'extra', from: 'S3' })))
+              .map((x) => `<figure data-simimg="${esc(x.url)}" data-simlabel="${esc(x.label === 'extra' ? '' : x.label)}" title="${esc(x.url)}"><img src="${esc(x.url)}" loading="lazy" alt="" /><figcaption>${esc(x.label)} · ${x.from}</figcaption></figure>`).join('')}</div>
+      </div>`;
+        }).join('');
+        $('simList').querySelectorAll('[data-simuse]').forEach((el) => el.onclick = () => reuseMatch(rows[el.dataset.simuse]));
+        $('simList').querySelectorAll('[data-simimg]').forEach((el) => el.onclick = () => reuseImage(el.dataset.simimg, el.dataset.simlabel));
+        styleNote();
+      }
+      async function reuseImage(url, label) {
+        try {
+          const blob = await fetch(proxied(url)).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); });
+          const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+          const lab = label || ['front', 'back', 'left', 'right'][state.images.length] || 'image-' + state.images.length;
+          await addGenerated(dataUrl, lab, url);
+          return true;
+        } catch (e) { log(`Reuse failed (${url}): ${e.message}`); return false; }
+      }
+      async function reuseMatch(m) {
+        let ok = 0;
+        for (const x of matchImages(m)) {
+          if (state.images.some((im) => im.uploadedUrl === x.url)) continue;
+          if (await reuseImage(x.url, x.label)) ok += 1;
+        }
+        log(`Reused ${ok} image(s) from #${m.id}.`);
+        return ok;
+      }
+      $('btnSimRefresh').onclick = () => loadSimilar(true);
+
+      const drop = $('drop');
+      drop.addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') drop.focus(); });
+      drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+      drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
+      $('fileInput').onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
+      document.addEventListener('paste', (e) => {
+        if (['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName)) return;
+        const files = [...(e.clipboardData?.items || [])].filter((i) => i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);
+        if (files.length) { e.preventDefault(); addFiles(files); }
+      });
+
+      async function addFiles(fileList) {
+        for (const f of [...fileList]) {
+          if (!f.type.startsWith('image/')) continue;
+          const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+          await addGenerated(dataUrl);
+        }
+      }
+      async function addGenerated(dataUrl, label, existingUrl) {
+        if (!Number($('productId').value) || !state.product) { log('Load a product first (step 1).'); return; }
+        let img = await loadImage(dataUrl);
+        const origSize = `${img.naturalWidth}×${img.naturalHeight}`;
+        // Reused S3 image: keep its own pixels (box maths must match the URL we point to) and skip upload.
+        if (!existingUrl && (img.naturalWidth !== 1024 || img.naturalHeight !== 1024 || !dataUrl.startsWith('data:image/png'))) {
+          dataUrl = to1024Png(img);
+          img = await loadImage(dataUrl);
+        }
+        const n = state.images.length;
+        const defaultLabels = ['front', 'back', 'left', 'right', 'side', 'detail'];
+        const im = {
+          id: 'img' + Date.now() + n, label: label || defaultLabels[n] || 'image-' + n, dataUrl, origSize,
+          width: img.naturalWidth, height: img.naturalHeight, colourful: colourScore(img) > 0.02, uploadedUrl: existingUrl || '', reused: Boolean(existingUrl), uploading: false, uploadError: '',
+        };
+        state.images.push(im);
+        renderGenerated(); if (state.analysis) renderSides();
+        if (existingUrl) { log(`Reused image #${n} "${im.label}" (${origSize}) → ${existingUrl}`); return; }
+        log(`Added 2D image #${n} "${im.label}" (${origSize}${origSize !== '1024×1024' ? ' → 1024×1024' : ''}).`);
+        await uploadImage(im);
+      }
+      function to1024Png(img) {
+        const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1024, 1024);
+        const s = Math.min(1024 / img.naturalWidth, 1024 / img.naturalHeight);
+        const w = img.naturalWidth * s, h = img.naturalHeight * s;
+        ctx.drawImage(img, (1024 - w) / 2, (1024 - h) / 2, w, h);
+        return c.toDataURL('image/png');
+      }
+      async function uploadImage(im) {
+        const pid = Number($('productId').value);
+        im.uploading = true; im.uploadError = ''; renderGenerated();
+        try {
+          const r = await fetch('/api/upload', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Nest-Token': token() },
+            body: JSON.stringify({ productId: pid, region: $('region').value, label: im.label, dataUrl: im.dataUrl }),
+          });
+          const body = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(body.message || r.statusText);
+          const before = PENDING + im.label;
+          im.uploadedUrl = body.url;
+          state.entries.forEach((e) => { if (e.imageUrl === before) e.imageUrl = body.url; if (e.thumbnail === before) e.thumbnail = body.url; });
+          if (state.entries.length) syncCode();
+          log(`Uploaded "${im.label}" → ${body.url}`);
+        } catch (e) {
+          im.uploadError = e.message; log(`Upload "${im.label}" failed: ${e.message}`);
+        } finally {
+          im.uploading = false; renderGenerated();
+        }
+      }
+      function colourScore(img) {
+        const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 64, 64);
+        const d = ctx.getImageData(0, 0, 64, 64).data; let coloured = 0;
+        for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx - mn > 40) coloured++; }
+        return coloured / (64 * 64);
+      }
+      function renderGenerated() {
+        $('genGrid').innerHTML = state.images.map((im, i) => {
+          const status = im.uploading ? '<span class="badge"><span class="spin"></span> uploading</span>'
+            : im.reused ? '<span class="badge ok">reused from S3</span>'
+              : im.uploadedUrl ? '<span class="badge ok">on S3 ✓</span>'
+                : im.uploadError ? `<span class="badge bad" title="${esc(im.uploadError)}">upload failed</span>` : '';
+          return `<div class="imgcard">
+        <img src="${im.dataUrl}" />
+        <input type="text" value="${esc(im.label)}" data-label="${i}" title="label (front, back…)" ${im.uploadedUrl ? 'disabled' : ''} />
+        <div class="row" style="gap:4px">
+          <span class="badge">#${i}</span>
+          <span class="badge ok" title="original ${esc(im.origSize)}">1024×1024</span>
+          <span class="badge ${im.colourful ? 'warn' : 'ok'}">${im.colourful ? 'has colour' : 'B/W'}</span>
+          ${status}
+        </div>
+        ${im.uploadedUrl ? `<div class="src" title="${esc(im.uploadedUrl)}">${esc(im.uploadedUrl.split('/').pop())}</div>` : ''}
+        <div class="btns">
+          ${im.uploadedUrl ? `<button data-cpurl="${i}">Copy URL</button>` : ''}
+          ${!im.uploadedUrl && !im.uploading ? `<button data-up="${i}">${im.uploadError ? 'Retry upload' : 'Upload'}</button>` : ''}
+          <button data-dl="${i}">Download</button><button data-rm="${i}">Remove</button></div>
+      </div>`;
+        }).join('');
+        $('genGrid').querySelectorAll('[data-label]').forEach((el) => el.onchange = () => { state.images[el.dataset.label].label = el.value.trim() || 'image'; rebuildFromAnalysis(); });
+        $('genGrid').querySelectorAll('[data-up]').forEach((el) => el.onclick = () => uploadImage(state.images[el.dataset.up]));
+        $('genGrid').querySelectorAll('[data-cpurl]').forEach((el) => el.onclick = async () => { await navigator.clipboard.writeText(state.images[el.dataset.cpurl].uploadedUrl); log('S3 URL copied.'); });
+        $('genGrid').querySelectorAll('[data-dl]').forEach((el) => el.onclick = () => { const im = state.images[el.dataset.dl]; downloadDataUrl(im.dataUrl, `${$('productId').value}-${slug(im.label)}.png`); });
+        $('genGrid').querySelectorAll('[data-rm]').forEach((el) => el.onclick = () => { state.images.splice(Number(el.dataset.rm), 1); renderGenerated(); });
+      }
+
+      /* ---------------- 4. analyze ---------------- */
+      let tick = null;
+      $('btnAnalyze').onclick = () => analyze();
+      // Fix 3: constants of similar products (≥ 50 % name match, max 2) as house-style examples.
+      // This product's own constant only when ticked (keep off when testing, or Claude just copies it).
+      function referenceIds() {
+        const pid = Number($('productId').value);
+        const ids = (state.similar?.matches || []).filter((m) => m.score >= 0.5 && m.views?.length && m.id !== pid).slice(0, 2).map((m) => m.id);
+        if ($('useOwnConstant')?.checked && state.similar?.own?.views?.length) ids.unshift(pid);
+        return ids;
+      }
+      async function analyze() {
+        if (!state.product) return false;
+        if (!state.images.length) { $('anStatus').textContent = 'Paste at least one 2D image first.'; return false; }
+        const datasheets = state.datasheets.filter((d) => d.use).map((d) => ({ url: d.url, variantId: String(d.variantId ?? '') }));
+        state.sentDatasheets = datasheets; // Claude's datasheetIndex refers to this list
+        const started = Date.now();
+        $('btnAnalyze').disabled = true; $('btnStop').classList.remove('hidden');
+        tick = setInterval(() => { $('anStatus').innerHTML = `<span class="spin"></span> Claude is reading ${datasheets.length} datasheet(s) + ${state.images.length} image(s)… ${Math.round((Date.now() - started) / 1000)}s`; }, 500);
+        log(`Analyze: ${datasheets.length} datasheet(s), ${state.images.length} image(s).`);
+        try {
+          const r = await fetch('/api/analyze', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              productId: Number($('productId').value), productName: state.product.name || '',
+              flyerType: state.catalog?.type || '', datasheets, extraNotes: $('extraNotes').value.trim(),
+              flyerOptions: state.flyerOptions || [], flyerFacts: state.flyerFacts || [],
+              referenceProductIds: referenceIds(),
+              images: state.images.map((im) => ({ label: im.label, dataUrl: im.dataUrl, width: im.width, height: im.height })),
+            }),
+          });
+          const body = await r.json();
+          if (!r.ok) throw new Error(body.message || r.statusText);
+          state.analysis = body;
+          $('anStatus').textContent = `Done in ${Math.round((Date.now() - started) / 1000)}s${body.costUsd ? ` · ≈$${body.costUsd.toFixed(3)} of plan usage` : ''}.`;
+          log(`Claude returned ${body.result.views.length} view(s).`);
+          renderAnalysis();
+          rebuildFromAnalysis();
+          renderSides();
+          $('secResult').classList.remove('hidden');
+          return true;
+        } catch (e) {
+          $('anStatus').textContent = 'Failed: ' + e.message; log('Analyze failed: ' + e.message);
+          return false;
+        } finally {
+          clearInterval(tick); $('btnAnalyze').disabled = false; $('btnStop').classList.add('hidden');
+        }
+      }
+      $('btnStop').onclick = () => fetch('/api/stop', { method: 'POST' });
+
+      /* ---------------- run all (with full-page overlay) ---------------- */
+      let runAllCancelled = false;
+      const ro = {
+        timer: null, started: 0, stepStart: 0, current: 0,
+        result: null,
+        open(title) {
+          this.result = null;
+          $('roTitle').textContent = title;
+          $('roThumbs').innerHTML = ''; $('roMsg').textContent = ''; $('roMsg').className = 'msg';
+          [1, 2, 3].forEach((i) => { const li = $('roStep' + i); li.className = ''; li.querySelector('.time').textContent = ''; li.querySelector('.ico').textContent = i; });
+          $('roStep2').querySelector('.d').textContent = 'waiting'; $('roStep3').querySelector('.d').textContent = 'waiting';
+          $('roBar').style.width = '0%';
+          $('roStop').classList.remove('hidden'); $('roClose').classList.add('hidden'); $('roView').classList.add('hidden');
+          $('runOverlay').classList.remove('hidden');
+          this.started = Date.now(); this.current = 0;
+          clearInterval(this.timer);
+          this.timer = setInterval(() => this.tick(), 400);
+        },
+        fmt(ms) { const s = Math.round(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`; },
+        tick() {
+          $('roTotal').textContent = `Total ${this.fmt(Date.now() - this.started)}`;
+          if (!this.current) return;
+          const li = $('roStep' + this.current);
+          li.querySelector('.time').textContent = this.fmt(Date.now() - this.stepStart);
+          // live detail from the step's own status line
+          const src = { 1: 'loadStatus', 2: 'codexStatus', 3: 'anStatus' }[this.current];
+          const txt = ($(src).textContent || '').replace(/^Run all · /, '').trim();
+          if (txt && this.current !== 1) li.querySelector('.d').textContent = txt;
+          this.thumbs();
+        },
+        start(i, detail) {
+          this.current = i; this.stepStart = Date.now();
+          const li = $('roStep' + i); li.className = 'running';
+          if (detail) li.querySelector('.d').textContent = detail;
+          $('roBar').style.width = `${((i - 1) / 3) * 100 + 8}%`;
+        },
+        finish(i, detail) {
+          const li = $('roStep' + i); li.className = 'done'; li.querySelector('.ico').textContent = '✓';
+          li.querySelector('.time').textContent = this.fmt(Date.now() - this.stepStart);
+          if (detail) li.querySelector('.d').textContent = detail;
+          $('roBar').style.width = `${(i / 3) * 100}%`;
+          this.current = 0; this.thumbs();
+        },
+        fail(i, detail) {
+          if (i) {
+            const li = $('roStep' + i); li.className = 'failed'; li.querySelector('.ico').textContent = '✕';
+            li.querySelector('.time').textContent = this.fmt(Date.now() - this.stepStart);
+          }
+          this.end(detail, false);
+        },
+        end(msg, ok) {
+          this.result = { ok: Boolean(ok), msg: String(msg || '') };
+          clearInterval(this.timer); this.tick(); this.current = 0;
+          $('roMsg').textContent = msg; $('roMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
+          $('roStop').classList.add('hidden'); $('roClose').classList.remove('hidden');
+          $('roView').classList.toggle('hidden', !ok);
+          $('roTotal').textContent = `Total ${this.fmt(Date.now() - this.started)}`;
+        },
+        thumbs() {
+          $('roThumbs').innerHTML = state.images.map((im) => `<figure><img src="${im.dataUrl}" alt="" /><figcaption>${esc(im.label)} ${im.uploadedUrl ? '✓ S3' : im.uploading ? '…' : im.uploadError ? '✕' : ''}</figcaption></figure>`).join('');
+        },
+        close() { clearInterval(this.timer); $('runOverlay').classList.add('hidden'); },
+      };
+      $('roClose').onclick = () => ro.close();
+      $('roView').onclick = () => { ro.close(); $('secResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+      async function runAll() {
+        runAllCancelled = false;
+        const pid = $('productId').value;
+        $('btnRunAll').disabled = true; $('btnLoad').disabled = true;
+        ro.open(`Run all — product ${pid || '?'}`);
+        log('Run all: started.');
+        try {
+          ro.start(1, 'datasheets, Flyeralarm options, photos');
+          if (!(await loadProduct())) return ro.fail(1, 'Load failed: ' + $('loadStatus').textContent);
+          $('roTitle').textContent = `Run all — ${pid} · ${state.product?.name || ''}`;
+          ro.finish(1, `${state.datasheets.length} datasheet(s), ${state.photos.length} photo(s), ${(state.flyerOptions || []).length} option(s)`);
+          if (runAllCancelled) return ro.end('Stopped.', false);
+
+          const best = (state.similar?.matches || [])[0];
+          const minScore = Number($('simMin').value || 60) / 100;
+          let made = 0;
+          if ($('simAuto').checked && best && best.score >= minScore && matchImages(best).length) {
+            ro.start(2, `reusing images of #${best.id} ${best.name} (${Math.round(best.score * 100)}% match) — no Codex`);
+            made = await reuseMatch(best);
+            if (!made) return ro.fail(2, 'Could not load the similar product images. Untick "Run all reuses…" in step 3 to use Codex.');
+            ro.finish(2, `${made} image(s) reused from #${best.id} (already on S3)`);
+          } else {
+            if (!state.photos.length) return ro.fail(2, 'No Flyeralarm photo and no similar product — paste the 2D images by hand in step 3, then click Analyze.');
+            const sides = allSides();
+            state.selectedPhoto = 0; renderPhotos();
+            ro.start(2, `${sides.join(', ')} · about 1 min each${best ? ` (best similar #${best.id} only ${Math.round(best.score * 100)}%)` : ''}`);
+            made = await runCodex(sides);
+            if (runAllCancelled) return ro.end(`Stopped after ${made} image(s).`, false);
+            if (!made) return ro.fail(2, 'Codex made no image: ' + $('codexStatus').textContent);
+            const onS3 = state.images.filter((im) => im.uploadedUrl).length;
+            ro.finish(2, `${made} image(s) made · ${onS3} on S3${onS3 < made ? ' — use Retry upload in step 3' : ''}`);
+          }
+
+          ro.start(3, `${state.datasheets.filter((d) => d.use).length} datasheet(s) + ${state.images.length} image(s)`);
+          if (!(await analyze())) return ro.fail(3, $('anStatus').textContent || 'Analyze failed.');
+          // Datasheet areas may need more sides than we drew (e.g. a back print area) → draw them, analyze once more.
+          const miss = missingSides();
+          if (miss.length && state.photos.length && !runAllCancelled) {
+            $('roStep3').querySelector('.d').textContent = `datasheet needs ${miss.join(', ')} — drawing with Codex, then analyzing again`;
+            log(`Run all: datasheet areas need extra side(s): ${miss.join(', ')}.`);
+            const extra = await runCodex(miss);
+            made += extra; ro.thumbs();
+            if (runAllCancelled) return ro.end('Stopped.', false);
+            if (extra && !(await analyze())) return ro.fail(3, $('anStatus').textContent || 'Analyze failed.');
+          }
+          ro.finish(3, `${state.entries.length} view(s) · ${$('anStatus').textContent}`);
+          ro.end(`Done. ${made} image(s), ${state.entries.length} view(s). Review the constant and preview.`, true);
+          log('Run all: done.');
+        } catch (e) {
+          ro.fail(ro.current, 'Error: ' + e.message);
+        } finally {
+          $('btnRunAll').disabled = false; $('btnLoad').disabled = false;
+        }
+      }
+      $('btnRunAll').onclick = runAll;
+
+      /* ---------------- batch run ---------------- */
+      const DEFAULT_BATCH_IDS = [3241, 2470, 67, 2322, 1801, 1753, 2026, 39090, 3373, 3608, 2527, 431, 831, 2359, 1437, 699, 1188, 2415, 39182, 2824, 2410, 1067, 797, 1734, 766, 3832, 3142, 2935, 678, 2046, 164, 2560, 1786, 498, 1838, 3192, 56, 319, 142, 1574];
+      const batch = { running: false, stop: false, rows: [], wake: null, saved: {}, label: '' };
+      $('bIds').value = DEFAULT_BATCH_IDS.join(', ');
+      const isLimitError = (m) => /usage limit|limit reached|rate.?limit|\b429\b|too many requests|quota|overloaded|try again later/i.test(m);
+      const isAuthError = (m) => /\b401\b|\b403\b|unauthori[sz]ed|forbidden|jwt|token (is )?(not validated|expired|invalid)|paste a jwt/i.test(m);
+
+      function batchMsg(text) {
+        $('bStatus').textContent = text;
+        $('roBatch').textContent = batch.label ? `${batch.label} · ${text}` : text;
+      }
+      function renderBatch() {
+        const ok = batch.rows.filter((r) => r.status === 'ok').length, bad = batch.rows.filter((r) => r.status === 'failed').length;
+        const badge = { queued: '', running: '<span class="badge"><span class="spin"></span> running</span>', ok: '<span class="badge ok">ok</span>', failed: '<span class="badge bad">failed</span>', saved: '<span class="badge ok">saved earlier</span>', waiting: '<span class="badge warn">waiting</span>' };
+        $('bTable').innerHTML = `<div class="muted">${ok} ok · ${bad} failed · ${batch.rows.length} total</div><table><tr><th>#</th><th>Batch</th><th>ID</th><th>Status</th><th>Views</th><th>Time</th><th>Note</th></tr>`
+          + batch.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.batch ?? ''}</td><td>${r.pid}</td><td>${badge[r.status] || esc(r.status)}</td><td>${r.views ?? ''}</td><td>${r.ms ? Math.round(r.ms / 1000) + 's' : ''}</td><td class="muted" style="max-width:260px">${esc(r.note || '')}</td></tr>`).join('') + '</table>';
+      }
+      // Interruptible wait with countdown (Stop / Skip wait end it early).
+      function sleepUi(ms, label) {
+        return new Promise((resolve) => {
+          const end = Date.now() + ms;
+          $('btnBatchSkip').classList.remove('hidden');
+          const t = setInterval(() => {
+            const left = end - Date.now();
+            if (left <= 0 || batch.stop) return done();
+            batchMsg(`${label} — ${Math.ceil(left / 1000)}s`);
+          }, 500);
+          function done() { clearInterval(t); batch.wake = null; $('btnBatchSkip').classList.add('hidden'); resolve(); }
+          batch.wake = done;
+        });
+      }
+      function waitForUser(label) {
+        return new Promise((resolve) => {
+          batchMsg(label);
+          $('btnBatchResume').classList.remove('hidden');
+          batch.wake = () => { batch.wake = null; $('btnBatchResume').classList.add('hidden'); $('roToken').classList.add('hidden'); resolve(); };
+        });
+      }
+      $('btnBatchResume').onclick = () => batch.wake?.();
+      $('btnBatchSkip').onclick = () => batch.wake?.();
+      $('btnBatchStop').onclick = () => {
+        batch.stop = true; runAllCancelled = true; codexCancelled = true;
+        fetch('/api/codex-stop', { method: 'POST' }); fetch('/api/stop', { method: 'POST' });
+        batch.wake?.(); batchMsg('Stopping…');
+      };
+
+      async function saveBatchResult(row, ok, msg, attempts) {
+        const warns = ok ? [...(state.analysis?.serverWarnings || []), ...(state.analysis?.result?.warnings || [])] : [];
+        const code = $('code').value;
+        if (ok && code.includes(PENDING)) warns.unshift('An image did not upload to S3 (PENDING_UPLOAD in code).');
+        const reused = state.images.filter((im) => im.reused).length, fresh = state.images.length - reused;
+        const body = {
+          productId: row.pid, productName: state.product?.name || '', ok, code: ok ? code : undefined,
+          views: ok ? state.entries.length : undefined, warnings: warns, error: ok ? undefined : msg,
+          images: `${fresh ? fresh + ' new' : ''}${fresh && reused ? ' + ' : ''}${reused ? reused + ' reused' : ''}` || '0',
+          durationMs: row.ms, attempts,
+        };
+        try {
+          const r = await fetch('/api/batch-save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.message || r.statusText);
+          if (j.file) $('bFile').textContent = `${j.count ?? ''} saved → ${j.file.split('/').slice(-3).join('/')}`;
+        } catch (e) { log(`Batch: saving ${row.pid} failed: ${e.message}`); row.note = 'NOT SAVED: ' + e.message; }
+      }
+
+      async function runBatch() {
+        const ids = [...new Set(($('bIds').value.match(/\d+/g) || []).map(Number))];
+        if (!ids.length) return batchMsg('No product IDs.');
+        if (!token()) return batchMsg('Paste a JWT first (step 1).');
+        const left = tokenLeftMs($('token').value);
+        if (left !== null && left <= 0) { tokenInfo(); return batchMsg('The JWT in step 1 is EXPIRED — paste a fresh one, press Save token, then start again.'); }
+        if (left !== null && left < 30 * 60000) log(`Batch: warning — the JWT expires in ${Math.round(left / 60000)} min; the batch will pause for a new one when it does.`);
+        let saved = {};
+        try { saved = (await fetch('/api/batch-results').then((r) => r.json())).results || {}; } catch { /* first run */ }
+        const skip = $('bResume').checked;
+        const first = Math.max(1, Number($('bFirst').value) || 5), size = Math.max(1, Number($('bSize').value) || 10);
+        const todo = ids.filter((pid) => !(skip && saved[pid]?.ok));
+        const chunks = [];
+        if (todo.length) chunks.push(todo.slice(0, first));
+        for (let i = first; i < todo.length; i += size) chunks.push(todo.slice(i, i + size));
+        batch.rows = ids.map((pid) => (skip && saved[pid]?.ok) ? { pid, status: 'saved', views: saved[pid].views, note: 'already in output file' } : { pid, status: 'queued' });
+        chunks.forEach((c, ci) => c.forEach((pid) => { batch.rows.find((r) => r.pid === pid).batch = ci + 1; }));
+        Object.assign(batch, { running: true, stop: false });
+        ['btnBatch', 'btnRunAll', 'btnLoad'].forEach((id) => { $(id).disabled = true; });
+        $('btnBatchStop').classList.remove('hidden');
+        renderBatch();
+        log(`Batch: ${todo.length} product(s) in ${chunks.length} batch(es); ${ids.length - todo.length} skipped (saved earlier).`);
+        try {
+          for (const [ci, chunk] of chunks.entries()) {
+            for (const [pi, pid] of chunk.entries()) {
+              if (batch.stop) break;
+              const row = batch.rows.find((r) => r.pid === pid);
+              batch.label = `Batch ${ci + 1}/${chunks.length} · product ${pi + 1}/${chunk.length} (${pid})`;
+              let attempts = 0, limitWaits = 0, authWaits = 0, res = null;
+              while (!batch.stop) {
+                attempts += 1; row.status = 'running'; row.note = attempts > 1 ? `attempt ${attempts}` : ''; renderBatch();
+                batchMsg('running');
+                $('productId').value = pid;
+                const t0 = Date.now();
+                await runAll();
+                row.ms = Date.now() - t0;
+                res = ro.result || { ok: false, msg: 'No result' };
+                if (batch.stop) break;
+                if (res.ok) break;
+                log(`Batch: ${pid} failed (attempt ${attempts}): ${res.msg}`);
+                if (isLimitError(res.msg) && limitWaits < 4) {
+                  limitWaits += 1; row.status = 'waiting'; row.note = 'usage limit — waiting'; renderBatch();
+                  await sleepUi(Number($('bLimitWait').value || 20) * 60000, `Usage limit hit (${limitWaits}/4) — waiting before retrying ${pid}`);
+                  continue;
+                }
+                if (isAuthError(res.msg) && authWaits < 3) {
+                  authWaits += 1; row.status = 'waiting'; row.note = 'token?'; renderBatch();
+                  $('roToken').classList.remove('hidden'); $('roTokenInfo').textContent = ''; setTimeout(() => $('roTokenInput').focus(), 50);
+                  await waitForUser(`Token problem on ${pid} ("${res.msg.slice(0, 80)}"). Paste a new JWT in step 1, then press Resume.`);
+                  continue;
+                }
+                if (attempts < 2) { await sleepUi(30000, `Retrying ${pid} once`); continue; }
+                break;
+              }
+              if (batch.stop) { row.status = row.status === 'running' ? 'queued' : row.status; break; }
+              row.status = res.ok ? 'ok' : 'failed';
+              row.views = res.ok ? state.entries.length : '';
+              row.note = res.ok ? ($('anStatus').textContent || '') : res.msg;
+              await saveBatchResult(row, res.ok, res.msg, attempts);
+              renderBatch();
+              const lastInChunk = pi === chunk.length - 1;
+              if (!lastInChunk && !batch.stop) await sleepUi(Number($('bPauseP').value || 0) * 1000, 'Pause between products');
+            }
+            if (batch.stop) break;
+            if (ci < chunks.length - 1) {
+              if ($('bReview').checked) await waitForUser(`Batch ${ci + 1} done — review the output file / report, then press Resume for batch ${ci + 2}.`);
+              else await sleepUi(Number($('bPauseB').value || 0) * 60000, `Batch ${ci + 1} done — pause before batch ${ci + 2}`);
+            }
+          }
+          const ok = batch.rows.filter((r) => r.status === 'ok').length, bad = batch.rows.filter((r) => r.status === 'failed').length;
+          batch.label = '';
+          batchMsg(batch.stop ? `Stopped. ${ok} ok, ${bad} failed this run.` : `Finished. ${ok} ok, ${bad} failed. See output/testing-2d-automation-report.md`);
+          log('Batch: ' + $('bStatus').textContent);
+        } finally {
+          Object.assign(batch, { running: false, wake: null });
+          ['btnBatch', 'btnRunAll', 'btnLoad'].forEach((id) => { $(id).disabled = false; });
+          ['btnBatchStop', 'btnBatchResume', 'btnBatchSkip'].forEach((id) => $(id).classList.add('hidden'));
+          renderBatch();
+        }
+      }
+      $('btnBatch').onclick = runBatch;
+      fetch('/api/batch-results').then((r) => r.json()).then((j) => {
+        const n = Object.values(j.results || {}).filter((x) => x.ok).length;
+        if (n) $('bFile').textContent = `${n} saved → output/testing-2d-automation-constant.ts`;
+      }).catch(() => { });
+      $('roStop').onclick = () => {
+        runAllCancelled = true; codexCancelled = true;
+        if (batch.running) { batch.stop = true; batch.wake?.(); }
+        $('roStop').disabled = true; $('roMsg').textContent = 'Stopping…';
+        fetch('/api/codex-stop', { method: 'POST' }); fetch('/api/stop', { method: 'POST' });
+        setTimeout(() => { $('roStop').disabled = false; }, 1500);
+      };
+
+      function renderAnalysis() {
+        const a = state.analysis; if (!a) return;
+        const res = a.result;
+        const warns = [...(a.serverWarnings || []), ...(res.warnings || [])];
+        // Thumbnail check: no view on an image → constant uses imageUrl '' + thumbnail → image should be the gray thumbnail style.
+        const vs = res.views || [];
+        if (vs.length) {
+          const needThumb = !vs.some(onImage);
+          const madeThumb = state.images.filter((im) => !im.reused).some((im) => im.style === 'thumb');
+          const madeArea = state.images.filter((im) => !im.reused).some((im) => im.style === 'area');
+          if (needThumb && madeArea) warns.push('All views are flat / custom size, so the image is only a THUMBNAIL — it should be the gray style. Image style is now auto → thumbnail: click Generate again to redo it in gray.');
+          if (!needThumb && madeThumb) warns.push('A view sits on the image (printable-area image) — it should be white line art, not the gray thumbnail. Image style is now auto → white: click Generate again.');
+        }
+        styleNote(); if (state.product) $('prompt').value = codexPrompt(state.product.name);
+        $('anWarnings').innerHTML = warns.length ? '<b>Check:</b><ul class="tight">' + warns.map((w) => `<li>${esc(w)}</li>`).join('') + '</ul>' : '';
+        const ao = res.areaOptions || [];
+        $('anSummary').innerHTML = `<div>${esc(res.productSummary)}</div>
+      ${ao.length ? `<table style="margin-top:6px"><tr><th>Flyeralarm option</th><th>Changes printable area?</th><th>Why</th></tr>
+      ${ao.map((o) => `<tr><td>${esc(o.option)}</td><td>${o.changesArea ? '<span class="badge warn">yes</span>' : '<span class="badge">no</span>'}</td><td>${esc(o.why)}</td></tr>`).join('')}</table>` : ''}
+      <table style="margin-top:6px"><tr><th>Datasheet</th><th>End format</th><th>Bleed</th><th>Safety</th><th>Notes</th></tr>
+      ${(res.datasheetFindings || []).map((d) => `<tr><td>${dsLink(d.datasheetIndex)}${state.sentDatasheets?.[d.datasheetIndex]?.variantId ? `<div class="muted">variant ${esc(state.sentDatasheets[d.datasheetIndex].variantId)}</div>` : ''}</td><td>${d.endFormatMm ? `${d.endFormatMm.width} × ${d.endFormatMm.height} mm` : '—'}</td><td>${d.bleedMm ?? '—'}</td><td>${d.safetyMm ?? '—'}</td><td>${esc(d.summary)}</td></tr>`).join('')}
+      </table>`;
+      }
+
+      /* ---------------- constant builder ---------------- */
+      function imageRef(i) {
+        const im = state.images[i];
+        if (!im) return '';
+        return im.uploadedUrl || PENDING + im.label;
+      }
+      function clean(o) {
+        if (Array.isArray(o)) return o.map(clean);
+        if (o && typeof o === 'object') {
+          const out = {};
+          for (const [k, v] of Object.entries(o)) if (v !== null && v !== undefined && !(Array.isArray(v) && !v.length)) out[k] = clean(v);
+          return out;
+        }
+        return o;
+      }
+      // Margin key only when a side is > 0. PrintableAreaViewConfig needs all 4 sides, so missing/zero sides stay as 0.
+      function posMargin(m) {
+        if (!m || typeof m !== 'object') return undefined;
+        const out = {};
+        for (const k of ['top', 'bottom', 'left', 'right']) out[k] = Number(m[k]) > 0 ? Number(m[k]) : 0;
+        return Object.values(out).some((v) => v > 0) ? out : undefined;
+      }
+      function plainName(v) {
+        // Drop a trailing "(option value)" from the name — the comment above the view carries it.
+        let name = String(v.name || '').trim();
+        const vals = (v.optionTags || []).flatMap((t) => t.values || []);
+        const m = name.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+        if (m && vals.some((x) => m[2].toLowerCase().includes(String(x).toLowerCase().replace(/-farbig$/, '')))) name = m[1].trim();
+        return name;
+      }
+      // Ribbon / lanyard / strap: long narrow strip → drawn straight, no background image (like 1578).
+      const STRIP_RATIO = 6;
+      // Only real ribbons: product is a lanyard/band/ribbon, or the strip itself is ≥ 300 mm long.
+      // Small narrow areas on objects (pen shaft, powerbank edge, jacket-back text line) stay on the image.
+      const STRIP_PRODUCT = /lanyard|schl(ü|ue)sselb(a|ä)nd|b(a|ä|ae)nd(er)?\b|ribbon|tape|gurt|kofferb(a|ä)nd|absperrb(a|ä)nd|satinb(a|ä)nd/i;
+      function isStripView(v) {
+        const w = Number(v?.widthMm), h = Number(v?.heightMm);
+        if (!(w > 0 && h > 0) || Math.max(w, h) / Math.min(w, h) < STRIP_RATIO) return false;
+        return Math.max(w, h) >= 300 || STRIP_PRODUCT.test(state.product?.name || '');
+      }
+      function onImage(v) { return v?.placement === 'on_image' && !isStripView(v); }
+      function viewToEntry(rawView) {
+        const v = { ...rawView, name: plainName(rawView) };
+        const idx = Number.isInteger(v.imageIndex) && state.images[v.imageIndex] ? v.imageIndex : 0;
+        const ref = imageRef(idx);
+        const guides = { blueLineArea: v.blueLineArea, redLineArea: v.redLineArea, blackLineArea: v.blackLineArea, whiteLineArea: v.whiteLineArea, overlayImage: v.overlayImage };
+        if (v.placement === 'custom_size') {
+          return clean({ name: v.name, displayName: v.displayName, backgroundColor: '#FAFAFA', backgroundStrokeColor: '#000000', margin: posMargin(v.margin), imageUrl: '', thumbnail: ref });
+        }
+        const w = Number(v.widthMm), h = Number(v.heightMm);
+        if (isStripView(v)) {
+          // Straight strip, fills ~650 px wide (830 mm → dpi 20, as in 1578), max 500 px tall. Image = thumbnail only.
+          return clean({
+            name: v.name, displayName: v.displayName, imageUrl: '', thumbnail: ref,
+            width: w, height: h, dpi: round2(Math.min(650 * 25.4 / Math.max(w, h), 500 * 25.4 / Math.min(w, h))),
+            rotation: v.rotation || null, path: v.path, margin: posMargin(v.margin), ...guides,
+          });
+        }
+        if (v.placement === 'on_image' && v.imageBox && w > 0 && h > 0) {
+          const im = state.images[idx]; const iw = im?.width || 1024, ih = im?.height || 1024;
+          const b = v.imageBox;
+          const bw = b.w * BG_W / iw, bh = b.h * CANVAS_H / ih;
+          const dpi = round2(Math.min(bw * 25.4 / w, bh * 25.4 / h));
+          return clean({
+            name: v.name, displayName: v.displayName, imageUrl: ref, thumbnail: ref,
+            left: Math.round(BG_X + (b.x + b.w / 2) * BG_W / iw), top: Math.round((b.y + b.h / 2) * CANVAS_H / ih),
+            width: w, height: h, dpi, rotation: v.rotation || null, rounded: v.rounded || null, borderRadius: v.borderRadius,
+            path: v.path, margin: posMargin(v.margin), ...guides,
+          });
+        }
+        // flat
+        const longest = Math.max(w || 0, h || 0) || 100;
+        return clean({
+          name: v.name, displayName: v.displayName, imageUrl: '', thumbnail: ref,
+          backgroundColor: 'transparent', backgroundStrokeColor: '#000000',
+          width: w || null, height: h || null, dpi: round2(500 * 25.4 / longest),
+          rotation: v.rotation || null, rounded: v.rounded || null, borderRadius: v.borderRadius,
+          path: v.path, margin: posMargin(v.margin), ...guides,
+        });
+      }
+      function rebuildFromAnalysis() {
+        if (!state.analysis) return;
+        state.entries = state.analysis.result.views.map(viewToEntry);
+        state.current = Math.min(state.current, Math.max(0, state.entries.length - 1));
+        syncCode(); renderTabs(); renderPreview();
+      }
+
+      /* TS formatting (unquoted keys, single quotes) */
+      function ts(v, ind = 0) {
+        const p = '  '.repeat(ind);
+        if (Array.isArray(v)) {
+          if (!v.length) return '[]';
+          if (v.every((x) => typeof x === 'number')) return '[' + v.join(', ') + ']';
+          return '[\n' + v.map((x) => `${p}  ${ts(x, ind + 1)},`).join('\n') + `\n${p}]`;
+        }
+        if (v && typeof v === 'object') {
+          const keys = Object.keys(v); if (!keys.length) return '{}';
+          return '{\n' + keys.map((k) => `${p}  ${/^[A-Za-z_]\w*$/.test(k) ? k : JSON.stringify(k)}: ${ts(v[k], ind + 1)},`).join('\n') + `\n${p}}`;
+        }
+        if (typeof v === 'string') return "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ') + "'";
+        return String(v);
+      }
+      function tagText(i) {
+        const tags = state.analysis?.result?.views?.[i]?.optionTags || [];
+        const norm = (s) => String(s || '').toLowerCase().trim();
+        // Skip tags that cover every value of the option (= applies to all variants).
+        const restricting = tags.filter((t) => {
+          if (!t.values || !t.values.length) return false;
+          const opt = (state.flyerOptions || []).find((o) => norm(o.name) === norm(t.option));
+          if (!opt || !opt.values.length) return true;
+          return !opt.values.every((v) => t.values.some((x) => norm(x) === norm(v)));
+        });
+        return restricting.map((t) => `${t.option} = ${t.values.join(' / ')}`).join('; ');
+      }
+      function syncCode() {
+        const pid = $('productId').value || '0';
+        const body = state.entries.map((e, i) => {
+          const c = tagText(i);
+          return (c ? `  // only for: ${c}\n` : '') + `  ${ts(e, 1)},`;
+        }).join('\n');
+        $('code').value = state.entries.length ? `${pid}: [\n${body}\n],` : `${pid}: [],`;
+        const pending = state.images.some((im) => !im.uploadedUrl) && $('code').value.includes(PENDING);
+        $('codeMsg').textContent = pending ? `"${PENDING}<label>" = image not uploaded yet. Upload it in step 3 (Retry upload) to get the real URL.` : '';
+      }
+      $('btnCopyCode').onclick = async () => { await navigator.clipboard.writeText($('code').value); log('Constant copied.'); };
+      $('btnApplyCode').onclick = () => {
+        try {
+          const src = $('code').value.trim().replace(/^\s*\d+\s*:\s*/, '').replace(/,\s*$/, '');
+          // Your own edited text, evaluated locally in this tab only.
+          const parsed = new Function('return (' + src + ');')();
+          if (!Array.isArray(parsed)) throw new Error('Expected an array of views');
+          state.entries = parsed; state.current = Math.min(state.current, parsed.length - 1);
+          renderTabs(); renderPreview(); $('codeMsg').textContent = 'Applied.';
+        } catch (e) { $('codeMsg').textContent = 'Could not parse: ' + e.message; }
+      };
+
+      /* ---------------- 5. preview ---------------- */
+      function renderTabs() {
+        const views = state.analysis?.result?.views || [];
+        $('viewTabs').innerHTML = state.entries.map((e, i) => `<button data-v="${i}" class="${i === state.current ? 'sel' : ''}">${esc(e.displayName || e.name)}</button>`).join('');
+        $('viewTabs').querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { state.current = Number(b.dataset.v); renderTabs(); renderPreview(); });
+        const v = views[state.current];
+        const tags = tagText(state.current);
+        const src = (v?.sourceDatasheets || []).map(dsLink).join(', ');
+        $('viewReason').innerHTML = v ? `${esc(v.placement)} · image #${esc(v.imageIndex ?? '-')}${tags ? ' · only for: ' + esc(tags) : ' · all variants'} · ${esc(v.reason)}${src ? ` · datasheet: ${src}` : ''}` : '';
+      }
+      function resolveImg(url) {
+        if (!url) return '';
+        if (url.startsWith(PENDING)) { const im = state.images.find((x) => x.label === url.slice(PENDING.length)); return im ? im.dataUrl : ''; }
+        const im = state.images.find((x) => x.uploadedUrl === url); if (im) return im.dataUrl;
+        return proxied(url);
+      }
+      const NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v !== undefined && v !== null) n.setAttribute(k, v); if (parent) parent.appendChild(n); return n; }
+      function pathBBox(d) {
+        const svg = $('preview'); const p = el('path', { d }, svg);
+        let b; try { b = p.getBBox(); } catch { b = { x: 0, y: 0, width: 1, height: 1 }; }
+        p.remove(); return b;
+      }
+      function fitPath(d, x, y, w, h, attrs, parent) {
+        const b = pathBBox(d); if (!b.width || !b.height) return;
+        el('path', { d, transform: `translate(${x} ${y}) scale(${w / b.width} ${h / b.height}) translate(${-b.x} ${-b.y})`, 'vector-effect': 'non-scaling-stroke', ...attrs }, parent);
+      }
+      const GUIDE_STYLES = {
+        blackLineArea: { stroke: '#46444C', 'stroke-dasharray': null, fill: 'none' },
+        blueLineArea: { stroke: '#38bdf8', 'stroke-dasharray': '4 3', fill: 'none' },
+        redLineArea: { stroke: '#EF4444', 'stroke-dasharray': '4 3', fill: 'none' },
+        whiteLineArea: { stroke: '#9ca3af', 'stroke-dasharray': '4 3', fill: 'none' },
+      };
+      function drawGuides(e, box, g) {
+        const sx = box.w / (e.pathWidth || e.width), sy = box.h / (e.pathHeight || e.height);
+        for (const [key, style] of Object.entries(GUIDE_STYLES)) {
+          const raw = e[key]; if (!raw) continue;
+          for (const it of (Array.isArray(raw) ? raw : [raw])) {
+            if (!it || typeof it !== 'object') continue;
+            const st = { ...style, stroke: it.color || style.stroke, 'stroke-width': 1.2 };
+            if (Array.isArray(it.strokeDashArray)) st['stroke-dasharray'] = it.strokeDashArray.length ? it.strokeDashArray.join(' ') : null;
+            const hasSize = it.width > 0 && it.height > 0;
+            if (it.path && /[mzlhvcsqta]/i.test(it.path)) {
+              const tw = hasSize ? it.width * sx : box.w, th = hasSize ? it.height * sy : box.h;
+              fitPath(it.path, box.x + (box.w - tw) / 2, box.y + (box.h - th) / 2, tw, th, st, g);
+            } else if (hasSize) {
+              const w = Math.max(it.width * sx, 1), h = Math.max(it.height * sy, 1);
+              const x = it.left !== undefined ? box.x + it.left * sx : box.x + (box.w - w) / 2;
+              const y = it.top !== undefined ? box.y + it.top * sy : box.y + (box.h - h) / 2;
+              el('rect', { x, y, width: w, height: h, ...st }, g);
+            }
+          }
+        }
+        for (const it of (Array.isArray(e.overlayImage) ? e.overlayImage : e.overlayImage ? [e.overlayImage] : [])) {
+          if (!(it.width > 0 && it.height > 0)) continue;
+          const x = box.x + (it.left || 0) * sx, y = box.y + (it.top || 0) * sy, w = it.width * sx, h = it.height * sy;
+          if (it.path) fitPath(it.path, x, y, w, h, { fill: it.color || '#CBCBCB', stroke: 'none' }, g);
+          else el('rect', { x, y, width: w, height: h, fill: it.color || '#CBCBCB' }, g);
+        }
+      }
+      function areaBox(e) {
+        const dpi = e.dpi || 12;
+        const w = Math.round((e.pathWidth || e.width) * dpi / 25.4), h = Math.round((e.pathHeight || e.height) * dpi / 25.4);
+        const cx = e.left ?? CANVAS_W / 2, cy = e.top ?? CANVAS_H / 2;
+        return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy, dpi };
+      }
+      function renderPreview() {
+        const svg = $('preview'); svg.innerHTML = '';
+        const e = state.entries[state.current]; if (!e) return;
+        el('rect', { x: 0, y: 0, width: CANVAS_W, height: CANVAS_H, fill: '#fafafa' }, svg);
+        if (e.imageUrl) el('image', { href: resolveImg(e.imageUrl), x: BG_X, y: 0, width: BG_W, height: CANVAS_H, preserveAspectRatio: 'none' }, svg);
+        if (!(e.width > 0 && e.height > 0) && !(e.pathWidth > 0)) {
+          // custom size: FE supplies size; show illustrative sheet with margin
+          const W = 520, H = 360, x = (CANVAS_W - W) / 2, y = (CANVAS_H - H) / 2;
+          el('rect', { x, y, width: W, height: H, fill: e.backgroundColor || '#fff', stroke: e.backgroundStrokeColor || '#000' }, svg);
+          const m = e.margin || {}; const k = 3;
+          if (Object.keys(m).length) el('rect', { x: x + (m.left || 0) * k, y: y + (m.top || 0) * k, width: W - ((m.left || 0) + (m.right || 0)) * k, height: H - ((m.top || 0) + (m.bottom || 0)) * k, fill: 'none', stroke: '#EF4444', 'stroke-dasharray': '4 3' }, svg);
+          const t = el('text', { x: CANVAS_W / 2, y: y + H + 24, 'text-anchor': 'middle', 'font-size': 13, fill: '#6b7385' }, svg);
+          t.textContent = `Custom size — FE supplies width/height. Margin ${JSON.stringify(e.margin || {})} mm (drawn ×3).`;
+          return;
+        }
+        const box = areaBox(e);
+        const g = el('g', { transform: e.rotation ? `rotate(${e.rotation} ${box.cx} ${box.cy})` : null }, svg);
+        if (!e.imageUrl && e.backgroundColor) el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: e.backgroundColor === 'transparent' ? '#fff' : e.backgroundColor, stroke: e.backgroundStrokeColor || 'none' }, g);
+        const m = e.margin;
+        if (m) {
+          const s = box.dpi / 25.4;
+          el('rect', { x: box.x - (m.left || 0) * s, y: box.y - (m.top || 0) * s, width: box.w + ((m.left || 0) + (m.right || 0)) * s, height: box.h + ((m.top || 0) + (m.bottom || 0)) * s, fill: 'none', stroke: '#f59e0b', 'stroke-dasharray': '2 3' }, g);
+        }
+        const paStyle = { fill: 'rgba(37,99,235,0.10)', stroke: '#1d4ed8', 'stroke-width': 1.5, 'stroke-dasharray': '5 3', class: 'pa', cursor: 'move' };
+        if (e.path && /[mzlhvcsqta]/i.test(e.path)) fitPath(e.path, box.x, box.y, box.w, box.h, paStyle, g);
+        else if (e.rounded) el('ellipse', { cx: box.cx, cy: box.cy, rx: box.w / 2, ry: box.h / 2, ...paStyle }, g);
+        else el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, rx: e.borderRadius ? e.borderRadius * box.dpi / 25.4 : null, ...paStyle }, g);
+        drawGuides(e, box, g);
+        const label = el('text', { x: 8, y: 18, 'font-size': 12, fill: '#374151' }, svg);
+        label.textContent = `${e.name} · ${e.width}×${e.height} mm · dpi ${e.dpi} · left ${e.left ?? 'auto'} top ${e.top ?? 'auto'} · ${box.w}×${box.h}px`;
+        // hit area for drag / wheel
+        const hit = el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: 'transparent', cursor: 'move', transform: e.rotation ? `rotate(${e.rotation} ${box.cx} ${box.cy})` : null }, svg);
+        hit.addEventListener('pointerdown', startDrag);
+        hit.addEventListener('wheel', (ev) => {
+          ev.preventDefault();
+          e.dpi = round2((e.dpi || 12) * (ev.deltaY < 0 ? 1.03 : 1 / 1.03));
+          syncCode(); renderPreview();
+        }, { passive: false });
+      }
+      function svgPoint(ev) { const r = $('preview').getBoundingClientRect(); return { x: (ev.clientX - r.left) * CANVAS_W / r.width, y: (ev.clientY - r.top) * CANVAS_H / r.height }; }
+      function startDrag(ev) {
+        const e = state.entries[state.current]; const box = areaBox(e); const p0 = svgPoint(ev);
+        const off = { x: box.cx - p0.x, y: box.cy - p0.y };
+        const move = (mv) => { const p = svgPoint(mv); e.left = Math.round(p.x + off.x); e.top = Math.round(p.y + off.y); renderPreview(); };
+        const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); syncCode(); renderPreview(); };
+        window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+      }
+
+      /* ---------------- compare ---------------- */
+      $('btnCompare').onclick = async () => {
+        const pid = Number($('productId').value);
+        $('compareBox').innerHTML = '<span class="spin"></span> Loading printable-areas-by-product…';
+        try {
+          const data = await nest(`/ai-image-generation/printable-areas-by-product?productId=${pid}`);
+          const api = data.printableAreas || [];
+          const fmt = (a) => a ? `${a.width ?? '—'}×${a.height ?? '—'} mm · dpi ${a.dpi ?? '—'} · ${a.left ?? '—'}/${a.top ?? '—'}${a.margin ? ' · margin ' + [a.margin.top, a.margin.right, a.margin.bottom, a.margin.left].join('/') : ''}` : '—';
+          const n = Math.max(api.length, state.entries.length);
+          let rows = '';
+          for (let i = 0; i < n; i++) {
+            const a = state.entries[i], b = api[i];
+            const same = a && b && a.width === b.width && a.height === b.height;
+            rows += `<tr><td>${i}</td><td>${esc(a?.name || '—')}<div class="muted">${fmt(a)}</div></td><td>${esc(b?.name || '—')}<div class="muted">${fmt(b)}</div></td><td>${a && b ? (same ? '<span class="badge ok">same size</span>' : '<span class="badge warn">differs</span>') : '<span class="badge">only one side</span>'}</td></tr>`;
+          }
+          $('compareBox').innerHTML = `<strong>Compare (reference only)</strong> <span class="muted">Claude: ${state.entries.length} · API: ${api.length}</span>
+        <table style="margin-top:6px"><tr><th>#</th><th>Claude (this wizard)</th><th>API printable-areas-by-product</th><th></th></tr>${rows}</table>`;
+        } catch (e) { $('compareBox').innerHTML = `<div class="warnbox">Compare failed: ${esc(e.message)}</div>`; }
+      };
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+{
+  "2046": "Rubber-edged mats (Fußmatte mit Gummirand / Classic family): the outer 20 mm is covered by the rubber edge. widthMm/heightMm = the visible print area inside the rubber edge (format minus 20 mm on every side, e.g. 600×400 → 560×360), margin = 20 mm on every side (the rubber edge), the safety distance in blueLineArea, no blackLineArea. The half-round mat follows the same rule (visible area + path for the arc). Teppich/Matte family (with 10 mm bleed): Endformat with margin 10, no guide lines.",
+  "319": "Folding display: one view per system size — each datasheet is one size, so make one view for EVERY datasheet (read all of them). Placement on_image on the 2D line-art image (the image is the background of every size even if its aspect ratio differs), panel-cut hairlines in blueLineArea, bleed in margin."
+}

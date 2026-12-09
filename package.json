@@ -1,0 +1,8 @@
+{
+  "name": "2d-images",
+  "private": true,
+  "scripts": {
+    "wizard": "NODE_PATH=../dp-backend/node_modules node ../dp-backend/node_modules/.bin/ts-node --transpile-only --skipProject -O '{\"module\":\"commonjs\",\"esModuleInterop\":true}' wizard-server.ts",
+    "dump-constants": "NODE_PATH=../dp-backend/node_modules node ../dp-backend/node_modules/.bin/ts-node --transpile-only --skipProject -O '{\"module\":\"commonjs\",\"esModuleInterop\":true}' dump-constants.ts"
+  }
+}
