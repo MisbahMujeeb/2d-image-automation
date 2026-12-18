@@ -1,0 +1,10 @@
+{
+  "description": "Caps, hats and beanies. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 74,
+  "productCategory": "^(Caps|Mützen)$",
+  "examples": [
+    1202,
+    1205,
+    1203
+  ]
+}

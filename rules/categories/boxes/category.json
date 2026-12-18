@@ -1,0 +1,10 @@
+{
+  "description": "All boxes and packaging: folding boxes, food packaging, shipping packaging, paper carrier bags. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 80,
+  "productCategory": "^(Verpackungen|Produktverpackungen|Lebensmittelverpackungen|Versandverpackungen|Geschenkverpackungen|Papiertragetaschen)$",
+  "examples": [
+    676,
+    2546,
+    764
+  ]
+}

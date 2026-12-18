@@ -1,0 +1,468 @@
+{
+  "productId": 1486,
+  "input": {
+    "productId": 1486,
+    "productName": "Retouren Versandverpackungen",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Verpackungen",
+    "productCategories": [
+      "Druckprodukte",
+      "Verpackungen",
+      "Versandverpackungen",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/versandverp_ret_logo_s.pdf",
+        "variantId": "475528"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/versandverp_ret_logo_m.pdf",
+        "variantId": "475529"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/aufkleber_a6_mass.pdf",
+        "variantId": "475532"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/aufkleber_a5_mass.pdf",
+        "variantId": "475533"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Format",
+        "values": [
+          "22,7 x 16,6 x 9,4 cm (L x B x H)",
+          "35,2 x 29,1 x 12,9 cm (L x B x H)",
+          "42,7 x 34,1 x 19,4 cm (L x B x H)"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Ausführung",
+        "values": [
+          "bedruckt",
+          "unbedruckt",
+          "Mit Etikett",
+          "partiell bedruckt",
+          "vollflächig bedruckt"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "Retouren Verpackung in 3 verschiedenen Größen",
+      "4/0-farbiger Druck auf Deckel, mit individuellem Etikett oder unbedruckt",
+      "mit doppeltem Haftklebestreifen",
+      "robustes 130 g Kraftliner-Material",
+      "ab 1 Stück erhältlich",
+      "Material: 130 g Kraftliner weiß, ungestrichen (matter Farbeindruck) auf B-Welle (Feinwelle), Innendecke (braun), 4/0-farbig",
+      "Lieferung: offen in Paketen, zum Zusammenstecken"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "layout",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "top",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 1486 is a standard return shipping box. The four datasheets document two centered lid print areas and two separate portrait label formats. The unprinted configuration has no printable area.",
+    "areaOptions": [
+      {
+        "option": "Format",
+        "changesArea": true,
+        "why": "The box format changes the documented dimensions of the lid print area."
+      },
+      {
+        "option": "Ausführung",
+        "changesArea": true,
+        "why": "The finish determines whether the artwork is printed on the lid, printed on a separate label, or omitted."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 475528 shows one centered 213 × 151 mm print area on the lid of the 227 × 166 × 94 mm box.",
+        "endFormatMm": {
+          "width": 213,
+          "height": 151
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 475529 shows one centered 338 × 276 mm print area on the lid of the 352 × 291 × 129 mm box.",
+        "endFormatMm": {
+          "width": 338,
+          "height": 276
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 2,
+        "summary": "Variant 475532 includes a general orientation page and a portrait A6 label drawing with a 107 × 150 mm data format and a 105 × 148 mm finished format.",
+        "endFormatMm": {
+          "width": 105,
+          "height": 148
+        },
+        "bleedMm": 1,
+        "safetyMm": 3
+      },
+      {
+        "datasheetIndex": 3,
+        "summary": "Variant 475533 includes a general orientation page and a portrait A5 label drawing with a 150 × 212 mm data format and a 148 × 210 mm finished format.",
+        "endFormatMm": {
+          "width": 148,
+          "height": 210
+        },
+        "bleedMm": 1,
+        "safetyMm": 3
+      }
+    ],
+    "views": [
+      {
+        "name": "lid 213 x 151 mm",
+        "displayName": "Lid",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "widthMm": 213,
+        "heightMm": 151,
+        "imageBox": {
+          "x": 117.95,
+          "y": 187.15,
+          "w": 788.1,
+          "h": 558.7
+        },
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "grayZones": null,
+        "sheet": null,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "22,7 x 16,6 x 9,4 cm (L x B x H)"
+            ]
+          },
+          {
+            "option": "Ausführung",
+            "values": [
+              "bedruckt",
+              "partiell bedruckt"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 shows a centered print area inset from the lid edges, so image 1 supplies the layout and front image 0 supplies the thumbnail."
+      },
+      {
+        "name": "lid 338 x 276 mm",
+        "displayName": "Lid",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "widthMm": 338,
+        "heightMm": 276,
+        "imageBox": {
+          "x": 155.41,
+          "y": 175.32,
+          "w": 713.18,
+          "h": 582.36
+        },
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "grayZones": null,
+        "sheet": null,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "35,2 x 29,1 x 12,9 cm (L x B x H)"
+            ]
+          },
+          {
+            "option": "Ausführung",
+            "values": [
+              "bedruckt",
+              "partiell bedruckt"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 shows a centered print area inset from the lid edges, so image 1 supplies the layout and front image 0 supplies the thumbnail."
+      },
+      {
+        "name": "Return shipping packaging DIN A6, label 105 x 148 mm",
+        "displayName": "Label",
+        "placement": "flat",
+        "imageIndex": 0,
+        "widthMm": 105,
+        "heightMm": 148,
+        "imageBox": null,
+        "layoutImage": false,
+        "sheetFill": true,
+        "margin": {
+          "top": 1,
+          "bottom": 1,
+          "left": 1,
+          "right": 1
+        },
+        "blueLineArea": {
+          "width": 99,
+          "height": 142
+        },
+        "sheet": {
+          "widthMm": 107,
+          "heightMm": 150,
+          "printArea": {
+            "left": 1,
+            "top": 1,
+            "width": 105,
+            "height": 148
+          },
+          "printPath": null,
+          "bleedMm": 1,
+          "safetyMm": 3,
+          "fills": [],
+          "lines": [
+            {
+              "color": "blue",
+              "path": "M 4 4 H 103 V 146 H 4 Z",
+              "dashed": true,
+              "meaning": "safe"
+            }
+          ]
+        },
+        "sourceDatasheets": [
+          2
+        ],
+        "optionTags": [
+          {
+            "option": "Ausführung",
+            "values": [
+              "Mit Etikett"
+            ]
+          }
+        ],
+        "reason": "Datasheet 2 shows a standalone portrait A6 label, with front image 0 serving as the product thumbnail for the flat view."
+      },
+      {
+        "name": "Return shipping packaging DIN A5, label 148 x 210 mm",
+        "displayName": "Label",
+        "placement": "flat",
+        "imageIndex": 0,
+        "widthMm": 148,
+        "heightMm": 210,
+        "imageBox": null,
+        "layoutImage": false,
+        "sheetFill": true,
+        "margin": {
+          "top": 1,
+          "bottom": 1,
+          "left": 1,
+          "right": 1
+        },
+        "blueLineArea": {
+          "width": 142,
+          "height": 204
+        },
+        "sheet": {
+          "widthMm": 150,
+          "heightMm": 212,
+          "printArea": {
+            "left": 1,
+            "top": 1,
+            "width": 148,
+            "height": 210
+          },
+          "printPath": null,
+          "bleedMm": 1,
+          "safetyMm": 3,
+          "fills": [],
+          "lines": [
+            {
+              "color": "blue",
+              "path": "M 4 4 H 146 V 208 H 4 Z",
+              "dashed": true,
+              "meaning": "safe"
+            }
+          ]
+        },
+        "sourceDatasheets": [
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Ausführung",
+            "values": [
+              "Mit Etikett"
+            ]
+          }
+        ],
+        "reason": "Datasheet 3 shows a standalone portrait A5 label, with front image 0 serving as the product thumbnail for the flat view."
+      }
+    ],
+    "warnings": [
+      "The label datasheets identify paper sizes but give no box dimensions. Check the box Format values for variants 475532 and 475533 before using Format to filter the two label views.",
+      "The lid views use bedruckt and partiell bedruckt for the documented inset areas. Check those option values against variants 475528 and 475529.",
+      "The supplied sheets give no directly printed lid dimensions for the 42,7 x 34,1 x 19,4 cm box and no distinct template for vollflächig bedruckt. Check whether those catalog choices reuse a documented template or require another datasheet.",
+      "The lid image boxes are centered estimates fitted to the shared layout drawing using the documented box and print dimensions. Check their alignment in the configurator preview."
+    ]
+  },
+  "expected": {
+    "category": "boxes",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "21. If the datasheet draws the product with the printable area on it: set layoutImage true and placement on_image. imageUrl is the image labeled layout: that background is the front face, so the printable area can be placed on it. imageBox is that area on the front face. When the print is on a box lid, that face is the lid seen from above; imageBox has the same width : height ratio as widthMm : heightMm and leaves the lid's flap and edges outside. The thumbnail is the clear front picture of the product (the image labeled front), not this front-face drawing, and no extra thumbnail image is made (rule 28). The background image has no gray fill. Copy the handle count from the datasheet. Add a second handle only when that image itself shows two handles. Do not set layoutImage when the sheet is only a measured rectangle and has no product drawing.",
+      "22. Folding boxes (Klappdeckelschachtel, Faltschachtel, folding box): one view per format. name \"folding box {width} x {height} mm\", displayName \"Folding box\". imageUrl \"\". sheetFill false. Same thumbnail on every view: one finished closed box, not the unfolded net. backgroundColor must be \"#939598\" (darker gray). Do not set backgroundStrokeColor: that draws a rectangle. The black outline is the path itself, following the cut, not a square around it. path = the black cut outline. Do not fill the big print panels (lid, front, back, bottom — the areas marked layout on the datasheet). Those stay white, inside path only. backgroundPath is REQUIRED and is only the DARK gray glue flaps and tuck tabs, backgroundColor \"#939598\". panelPath is REQUIRED: the big print panels only (lid, front, back, bottom and side walls that carry layout), as closed rectangles in the same mm coordinates and with the same path start. Partly visible or hidden parts stay OUT of panelPath even when they are rectangles, so they are painted light gray: the closing flap at the outer edge of the lid and the outermost fold-in side walls (the strips that end up inside the box), plus every part the datasheet shades gray. Do NOT trace the light gray flaps and do not set backgroundPaths: code paints everything inside the cut outline that is not a panel in light gray. A folding box with the whole net filled gray is wrong. redLineArea and blueLineArea are { path } for the fold lines and the safe lines. Each path starts with \"M 0 0 L 0 0 M {width} {height} L {width} {height}\". Never use backgroundColor \"#FAFAFA\" for these. A separate foil size (Heißfolie / Folienprägung as its own area, not a box on the dieline) is an extra view: displayName \"Foil embossing\", imageUrl \"\", same thumbnail, backgroundColor \"transparent\", width and height of that foil, no path.",
+      "23. Datasheet drawing (\"sheet\"), for every product type except folding boxes (rule 22): when a flat view's datasheet is a dimensioned drawing (packaging net, mailer, label, sticker, card, calendar, folder, sign …), also fill sheet. Code builds the constant from it, so give only what is on the sheet, in mm, origin = top-left corner of the whole drawing:",
+      "   - widthMm/heightMm = the whole drawing (the full net / Datenformat sheet the datasheet shows, bleed included), not only the print window.",
+      "   - printArea = the finished print window (Endformat) as { left, top, width, height } on that drawing. For a label, sticker or card give it too: Datenformat 109 x 152 with Endformat 105 x 148 → widthMm 109, heightMm 152, printArea { left: 2, top: 2, width: 105, height: 148 }, bleedMm 2. Null only when the drawing has no bleed or outer part. printPath only when the window is not a rectangle.",
+      "   - bleedMm = Beschnitt around the print window; safetyMm = Sicherheitsabstand. Numbers from the datasheet text, null if not stated.",
+      "   - lines = every coloured line drawn on the sheet (fold, cut, perforation, safe line, glue edge, product outline), as an SVG path in drawing mm, with the SAME colour as on the sheet (green inner edges → black). Do not repeat the outer drawing edge or the print window outline: code adds those. meaning = one word (fold, cut, safe, glue, outline).",
+      "   - fills = EVERY gray or shaded marking on the drawing (glue flaps, tuck tabs, side walls, hidden or non-printed parts, marked fields), one closed SVG path each in drawing mm, following the real outline (curves and slanted edges too). shade dark for the darker gray (glue flaps, tabs), light for the lighter gray. Do not include the white print panels, the layout placeholder text, dimension arrows, or the bleed tint around a label.",
+      "   - name = \"<product in English> <format from the datasheet>, <what is printed> <w> x <h> mm\" (e.g. \"Return book packaging 245 x 165 x 70 mm, front print 120 x 281 mm\", \"Shipping label DIN A6, 105 x 148 mm finished\"). Code adds \", variant <id>\".",
+      "   - One view per datasheet drawing that differs (size or print window). Still set the view widthMm/heightMm = printArea (Endformat) size (or the drawing size when printArea is null).",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "29. Gray zones on a view that sits on an image (on_image, also with layoutImage): when the datasheet marks gray or shaded parts inside the print area, such as partly visible or wrapped-around side parts (the \"D\" zones next to the visible field \"C\" in A / B / C / D sheets), hidden edges or glue zones, list each one in grayZones as { shade, path }. path = a closed SVG path in mm, origin at the top-left of the view's widthMm x heightMm box, following the marked shape. shade \"dark\" for the darker gray, \"light\" for the lighter one. Do not list the visible print field, the \"layout\" filler text, dimension arrows or letters. Example: a 1725 x 840 print with 200 mm side parts: left \"M 0 0 H 200 V 840 H 0 Z\", right \"M 1525 0 H 1725 V 840 H 1525 Z\". Flat views use sheet.fills (rule 23) instead.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside.",
+      "32. Packaging whose datasheet is ONE unfolded production template (a flat net with all panels drawn together: front, back, side gussets, bottom, turn-ins or flaps, with fold, cut and safe lines; paper carrier bags, mailers, boxes that are not folding boxes under rule 22): make exactly ONE flat view per format for the whole template, not one view per panel. Do not split front, back, gusset, bottom or turn-in into separate views and do not use on_image for them. name \"front {w} x {h} mm\", displayName \"Front\". The thumbnail is the product photo (the front image). Fill sheet (rule 23) for that view: widthMm/heightMm = the whole template, printArea = the same template without the bleed ring (Endformat), bleedMm and safetyMm from the sheet. printPath is REQUIRED: the outer outline of the whole template exactly as drawn, including the bottom flap notches, the angled gusset corners and the turn-in edge; it is not a plain rectangle. fills = the gray areas drawn on the datasheet (turn-ins, glue flaps, bottom flaps, gusset panels), as in rule 23. lines = every line drawn on the template with its own colour: red = ALL fold lines (the vertical fold of every panel and gusset edge, the top turn-in line, the bottom fold line; never blue for a fold), blue = the safe box of every print panel and every gusset, black = the cut details (the gusset diamonds / triangles and the bottom flap folds, dashed). Only when the datasheet gives separate templates (different files or sizes) make one view per template."
+    ],
+    "constant": [
+      "1486: [",
+      "  // only for: Format = 22,7 x 16,6 x 9,4 cm (L x B x H); Ausführung = bedruckt / partiell bedruckt",
+      "  {",
+      "    name: 'lid 213 x 151 mm',",
+      "    displayName: 'Lid',",
+      "    imageUrl: 'PENDING_UPLOAD:layout',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 273,",
+      "    width: 213,",
+      "    height: 151,",
+      "    dpi: 55.07,",
+      "  },",
+      "  // only for: Format = 35,2 x 29,1 x 12,9 cm (L x B x H); Ausführung = bedruckt / partiell bedruckt",
+      "  {",
+      "    name: 'lid 338 x 276 mm',",
+      "    displayName: 'Lid',",
+      "    imageUrl: 'PENDING_UPLOAD:layout',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 273,",
+      "    width: 338,",
+      "    height: 276,",
+      "    dpi: 31.4,",
+      "  },",
+      "  // only for: Ausführung = Mit Etikett",
+      "  {",
+      "    name: 'Return shipping packaging DIN A6, label 105 x 148 mm, variant 475532',",
+      "    displayName: 'Label',",
+      "    imageUrl: '',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    width: 105,",
+      "    height: 148,",
+      "    dpi: 82,",
+      "    margin: {",
+      "      top: 1,",
+      "      bottom: 1,",
+      "      left: 1,",
+      "      right: 1,",
+      "    },",
+      "    backgroundColor: 'transparent',",
+      "    backgroundStrokeColor: '#000000',",
+      "    backgroundStrokeWidth: 1,",
+      "    blackLineArea: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 105 148 L 105 148 M 0 0 H 105 V 148 H 0 Z',",
+      "        strokeDashArray: [],",
+      "        strokeWidth: 0.2,",
+      "      },",
+      "    ],",
+      "    blueLineArea: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 105 148 L 105 148 M 3 3 H 102 V 145 H 3 Z',",
+      "      },",
+      "    ],",
+      "  },",
+      "  // only for: Ausführung = Mit Etikett",
+      "  {",
+      "    name: 'Return shipping packaging DIN A5, label 148 x 210 mm, variant 475533',",
+      "    displayName: 'Label',",
+      "    imageUrl: '',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    width: 148,",
+      "    height: 210,",
+      "    dpi: 58,",
+      "    margin: {",
+      "      top: 1,",
+      "      bottom: 1,",
+      "      left: 1,",
+      "      right: 1,",
+      "    },",
+      "    backgroundColor: 'transparent',",
+      "    backgroundStrokeColor: '#000000',",
+      "    backgroundStrokeWidth: 1,",
+      "    blackLineArea: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 148 210 L 148 210 M 0 0 H 148 V 210 H 0 Z',",
+      "        strokeDashArray: [],",
+      "        strokeWidth: 0.2,",
+      "      },",
+      "    ],",
+      "    blueLineArea: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 148 210 L 148 210 M 3 3 H 145 V 207 H 3 Z',",
+      "      },",
+      "    ],",
+      "  },",
+      "],"
+    ]
+  }
+}

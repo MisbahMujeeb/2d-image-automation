@@ -1,0 +1,13 @@
+{
+  "description": "All shirt-type textiles: shirts, polos, hoodies, sweatshirts, jackets, blouses, workwear, sportswear, aprons, towels. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 75,
+  "productCategory": "^(Kleidung & Textilien|Textilien|Promotionkleidung|T-Shirts|Poloshirts|Hoodies|Sweatshirts|Jacken|Hemden|Blusen|Hosen|Workwear|Schürzen|Handtücher|Sportbekleidung|Kasacks.*|Warnwest.*)$",
+  "families": [
+    "garment"
+  ],
+  "examples": [
+    431,
+    432,
+    1523
+  ]
+}

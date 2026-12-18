@@ -1,0 +1,5 @@
+{
+  "description": "Other flat print products that only carry the generic parent category Druckprodukte (paper, cards, bookmarks, tapes). Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 95,
+  "productCategory": "^Druckprodukte$"
+}

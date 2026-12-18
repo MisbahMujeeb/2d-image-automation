@@ -1,0 +1,10 @@
+{
+  "description": "Stickers, labels, stamps. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 85,
+  "productCategory": "^(Aufkleber|Etiketten|Stempel und Zubehör)$",
+  "examples": [
+    762,
+    815,
+    11
+  ]
+}

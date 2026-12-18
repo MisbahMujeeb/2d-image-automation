@@ -1,0 +1,679 @@
+{
+  "productId": 1005,
+  "input": {
+    "productId": 1005,
+    "productName": "Mikrofaser Handtücher",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Textilien",
+    "productCategories": [
+      "Kleidung & Textilien",
+      "Textilien",
+      "Handtücher",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/2f730d3b17e4bfca.pdf",
+        "variantId": "385874"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/b983b07e02ec4171.pdf",
+        "variantId": "385875"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/751a7bcfba924919.pdf",
+        "variantId": "385876"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/d22f034289d934c2.pdf",
+        "variantId": "385877"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/5d95e50682574c95.pdf",
+        "variantId": "385878"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/cef103a9d5d4e52b.pdf",
+        "variantId": "385884"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Format",
+        "values": [
+          "30 x 50 cm",
+          "50 x 100 cm",
+          "70 x 140 cm",
+          "70 x 180 cm",
+          "30 x 60 cm"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Grundfarbe",
+        "values": [
+          "weiß",
+          "schwarz",
+          "anthrazit",
+          "blau",
+          "light rosa"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Veredelung",
+        "values": [
+          "Digitaldruck",
+          "Siebdruck"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Farbigkeit",
+        "values": [
+          "4/0-farbig",
+          "1-farbig",
+          "2-farbig",
+          "3-farbig",
+          "4-farbig"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Ausführung",
+        "values": [
+          "100 % Mikrofaser (200 g/m²)",
+          "100% rPET Mikrofaser (190 g/m²)"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "Gäste-Handtuch (30 x 50 cm), Handtuch (50 x 100 cm), Duschtuch (70 x 140 cm) oder Badetuch (70 x 180 cm)",
+      "vollflächig bedruckbar, nur bei weiß möglich",
+      "fotorealistischer Digitaldruck (CMYK) oder 1-farbiger Siebdruck",
+      "Grundfarben: Weiß, Blau, Anthrazit oder Schwarz",
+      "100 % Mikrofaser (200 g/m²) oder 100% rPET Mikrofaser (190 g/m²)",
+      "bei 40° C waschbar",
+      "schnelltrocknend",
+      "ab 1 Stück erhältlich",
+      "100% Mikrofaser (200g/m²)",
+      "80% Rpet / 20 % Polyamid (190g/m²)"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 1005, Mikrofaser Handtücher, is a Standard product with seven documented front views: four full-surface digital print formats and three centered screen-print placements.",
+    "areaOptions": [
+      {
+        "option": "Format",
+        "changesArea": true,
+        "why": "Format sets the full-surface print dimensions and determines how much of the towel front a centered screen-print motif covers."
+      },
+      {
+        "option": "Grundfarbe",
+        "changesArea": false,
+        "why": "Base colour does not change placement or dimensions within a print method. Full-surface digital printing is available on weiß."
+      },
+      {
+        "option": "Veredelung",
+        "changesArea": true,
+        "why": "Digitaldruck covers the full front and Siebdruck uses a centered motif area."
+      },
+      {
+        "option": "Farbigkeit",
+        "changesArea": false,
+        "why": "The listed values specify ink coverage or ink count, with no second printed side documented."
+      },
+      {
+        "option": "Ausführung",
+        "changesArea": false,
+        "why": "The material and weight options share the documented print geometry."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 385874 shows a full-surface front with a 330 × 530 mm Datenformat, 15 mm bleed per side, and a 10 mm safety inset.",
+        "endFormatMm": {
+          "width": 300,
+          "height": 500
+        },
+        "bleedMm": 15,
+        "safetyMm": 10
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 385875 shows a full-surface front with a 530 × 1030 mm Datenformat, 15 mm bleed per side, and a 10 mm safety inset.",
+        "endFormatMm": {
+          "width": 500,
+          "height": 1000
+        },
+        "bleedMm": 15,
+        "safetyMm": 10
+      },
+      {
+        "datasheetIndex": 2,
+        "summary": "Variant 385876 shows a full-surface front with a 730 × 1430 mm Datenformat, 15 mm bleed per side, and a 10 mm safety inset.",
+        "endFormatMm": {
+          "width": 700,
+          "height": 1400
+        },
+        "bleedMm": 15,
+        "safetyMm": 10
+      },
+      {
+        "datasheetIndex": 3,
+        "summary": "Variant 385877 shows a full-surface front with a 730 × 1830 mm Datenformat, 15 mm bleed per side, and a 10 mm safety inset.",
+        "endFormatMm": {
+          "width": 700,
+          "height": 1800
+        },
+        "bleedMm": 15,
+        "safetyMm": 10
+      },
+      {
+        "datasheetIndex": 4,
+        "summary": "Variant 385878 gives screen-print artwork requirements on page 1. Page 2 shows the same 300 × 500 mm centered motif on the 500 × 1000 mm and 700 × 1400 mm towels. Datenformat and Endformat are identical, and no safety distance is specified.",
+        "endFormatMm": {
+          "width": 300,
+          "height": 500
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 5,
+        "summary": "Variant 385884 gives screen-print artwork requirements on page 1. Page 2 shows a 200 × 250 mm centered motif on the 300 × 500 mm towel. Datenformat and Endformat are identical, and no safety distance is specified.",
+        "endFormatMm": {
+          "width": 200,
+          "height": 250
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      }
+    ],
+    "views": [
+      {
+        "name": "Front full surface 300 x 500 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 300,
+        "heightMm": 500,
+        "imageBox": {
+          "x": 73,
+          "y": 73,
+          "w": 878,
+          "h": 878
+        },
+        "sheetFill": true,
+        "margin": {
+          "top": 15,
+          "bottom": 15,
+          "left": 15,
+          "right": 15
+        },
+        "blueLineArea": {
+          "width": 280,
+          "height": 480
+        },
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "30 x 50 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaldruck"
+            ]
+          },
+          {
+            "option": "Grundfarbe",
+            "values": [
+              "weiß"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 shows full-front printing, and image 0 doubles as the thumbnail."
+      },
+      {
+        "name": "Front full surface 500 x 1000 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 500,
+        "heightMm": 1000,
+        "imageBox": {
+          "x": 73,
+          "y": 73,
+          "w": 878,
+          "h": 878
+        },
+        "sheetFill": true,
+        "margin": {
+          "top": 15,
+          "bottom": 15,
+          "left": 15,
+          "right": 15
+        },
+        "blueLineArea": {
+          "width": 480,
+          "height": 980
+        },
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "50 x 100 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaldruck"
+            ]
+          },
+          {
+            "option": "Grundfarbe",
+            "values": [
+              "weiß"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 shows full-front printing, and image 0 doubles as the thumbnail."
+      },
+      {
+        "name": "Front full surface 700 x 1400 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 700,
+        "heightMm": 1400,
+        "imageBox": {
+          "x": 73,
+          "y": 73,
+          "w": 878,
+          "h": 878
+        },
+        "sheetFill": true,
+        "margin": {
+          "top": 15,
+          "bottom": 15,
+          "left": 15,
+          "right": 15
+        },
+        "blueLineArea": {
+          "width": 680,
+          "height": 1380
+        },
+        "sourceDatasheets": [
+          2
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "70 x 140 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaldruck"
+            ]
+          },
+          {
+            "option": "Grundfarbe",
+            "values": [
+              "weiß"
+            ]
+          }
+        ],
+        "reason": "Datasheet 2 shows full-front printing, and image 0 doubles as the thumbnail."
+      },
+      {
+        "name": "Front full surface 700 x 1800 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 700,
+        "heightMm": 1800,
+        "imageBox": {
+          "x": 73,
+          "y": 73,
+          "w": 878,
+          "h": 878
+        },
+        "sheetFill": true,
+        "margin": {
+          "top": 15,
+          "bottom": 15,
+          "left": 15,
+          "right": 15
+        },
+        "blueLineArea": {
+          "width": 680,
+          "height": 1780
+        },
+        "sourceDatasheets": [
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "70 x 180 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaldruck"
+            ]
+          },
+          {
+            "option": "Grundfarbe",
+            "values": [
+              "weiß"
+            ]
+          }
+        ],
+        "reason": "Datasheet 3 shows full-front printing, and image 0 doubles as the thumbnail."
+      },
+      {
+        "name": "Front motif 300 x 500 mm on 500 x 1000 mm towel",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 300,
+        "heightMm": 500,
+        "imageBox": {
+          "x": 249,
+          "y": 293,
+          "w": 526,
+          "h": 439
+        },
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          4
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "50 x 100 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Siebdruck"
+            ]
+          }
+        ],
+        "reason": "Datasheet 4 centers the motif on the smaller of the two towels shown, and image 0 doubles as the thumbnail."
+      },
+      {
+        "name": "Front motif 300 x 500 mm on 700 x 1400 mm towel",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 300,
+        "heightMm": 500,
+        "imageBox": {
+          "x": 324,
+          "y": 355,
+          "w": 376,
+          "h": 314
+        },
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          4
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "70 x 140 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Siebdruck"
+            ]
+          }
+        ],
+        "reason": "Datasheet 4 centers the same motif on the larger towel, where it covers less of the front, and image 0 doubles as the thumbnail."
+      },
+      {
+        "name": "Front motif 200 x 250 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 200,
+        "heightMm": 250,
+        "imageBox": {
+          "x": 219,
+          "y": 293,
+          "w": 586,
+          "h": 439
+        },
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          5
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "30 x 50 cm"
+            ]
+          },
+          {
+            "option": "Veredelung",
+            "values": [
+              "Siebdruck"
+            ]
+          }
+        ],
+        "reason": "Datasheet 5 centers the motif on the guest towel, and image 0 doubles as the thumbnail."
+      }
+    ],
+    "warnings": [
+      "The 30 x 60 cm format appears in the option list without an attached print template. Confirm its print method, dimensions, and placement before adding a view.",
+      "The 70 x 180 cm format is documented for full-surface printing. If it is sold with Siebdruck, confirm the motif size and placement.",
+      "Image 0 has a square towel outline. The image boxes use the outer edge for full-surface views and scale the centered screen-print motifs by their documented share of towel width and height. Check the preview proportions against the rectangular formats.",
+      "Datasheets 4 and 5 specify one screen-print colour per motif. Confirm how the listed 2-farbig, 3-farbig, and 4-farbig values map to variants."
+    ]
+  },
+  "expected": {
+    "category": "textile",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "13. Placement options: if an option lists print positions (e.g. Platzierung / Druckposition / Veredelungsbereich: Vorderseite, Rückseite, linke Brust, rechte Brust, Ärmel links, Ärmel rechts, Nacken, Manschette links/rechts, …), make ONE view per position value the datasheet supports — left and right are separate views even when they have the same size. Also make one view per distinct size the datasheets give for a position.",
+      "   - Every garment position (sleeve, collar, chest, back, hood, leg, pocket) is placement on_image with an imageBox. Left and right sleeve boxes go on the \"left\" / \"right\" side images. Left/right are the wearer's sides unless the datasheet says otherwise.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "24. Rotated spots (sleeve lengthwise, collar, anything the datasheet draws at an angle): rotation = degrees, clockwise positive, that turn the datasheet width × height rectangle into the drawn spot (0 = width runs left-right on the image, 90 = width runs top-bottom). imageBox = the area the rotated spot covers on the image: its axis-aligned bounding rectangle as drawn, measured on the image. A strip running down a sleeve is a tall narrow box covering the whole strip, from where it starts to where it ends. Never give the unrotated box; the code works out the scale from your box.",
+      "25. Collar (Collar, Kragen, collar leaf): the 2D images may include zoomed close-ups of one collar leaf, labeled \"collar-left\" and \"collar-right\" (the wearer's left and right collar). Put every left collar view on \"collar-left\" and every right collar view on \"collar-right\" (imageIndex) and give imageBox on that close-up, so the small collar spot is placed on a large collar instead of on the whole garment. Rotation and imageBox follow rule 24. A collar view with no side goes on \"collar-left\". If the needed collar image is missing, use the front image and add a warning that a zoomed collar image is missing.",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "27. Cuff (Manschette, cuff): the 2D images may include zoomed close-ups of one cuff, labeled \"cuff-left\" and \"cuff-right\" (the wearer's left and right sleeve). Put every left cuff view on \"cuff-left\" and every right cuff view on \"cuff-right\" (imageIndex) and give imageBox on that close-up. The cuff print spot is the narrow rectangle on the cuff band, usually below the buttons and clear of the button row and the cuff edge. Rotation follows rule 24 (usually 0). A cuff view with no side goes on \"cuff-left\". If the needed cuff image is missing, use the front image and add a warning that a zoomed cuff image is missing.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside."
+    ],
+    "constant": [
+      "1005: [",
+      "  // only for: Format = 30 x 50 cm; Veredelung = Digitaldruck; Grundfarbe = weiß",
+      "  {",
+      "    name: 'Front full surface 300 x 500 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 300,",
+      "    height: 500,",
+      "    dpi: 26.13,",
+      "    margin: {",
+      "      top: 15,",
+      "      bottom: 15,",
+      "      left: 15,",
+      "      right: 15,",
+      "    },",
+      "    blueLineArea: {",
+      "      width: 280,",
+      "      height: 480,",
+      "    },",
+      "  },",
+      "  // only for: Format = 50 x 100 cm; Veredelung = Digitaldruck; Grundfarbe = weiß",
+      "  {",
+      "    name: 'Front full surface 500 x 1000 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 500,",
+      "    height: 1000,",
+      "    dpi: 13.07,",
+      "    margin: {",
+      "      top: 15,",
+      "      bottom: 15,",
+      "      left: 15,",
+      "      right: 15,",
+      "    },",
+      "    blueLineArea: {",
+      "      width: 480,",
+      "      height: 980,",
+      "    },",
+      "  },",
+      "  // only for: Format = 70 x 140 cm; Veredelung = Digitaldruck; Grundfarbe = weiß",
+      "  {",
+      "    name: 'Front full surface 700 x 1400 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 700,",
+      "    height: 1400,",
+      "    dpi: 9.33,",
+      "    margin: {",
+      "      top: 15,",
+      "      bottom: 15,",
+      "      left: 15,",
+      "      right: 15,",
+      "    },",
+      "    blueLineArea: {",
+      "      width: 680,",
+      "      height: 1380,",
+      "    },",
+      "  },",
+      "  // only for: Format = 70 x 180 cm; Veredelung = Digitaldruck; Grundfarbe = weiß",
+      "  {",
+      "    name: 'Front full surface 700 x 1800 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 700,",
+      "    height: 1800,",
+      "    dpi: 7.26,",
+      "    margin: {",
+      "      top: 15,",
+      "      bottom: 15,",
+      "      left: 15,",
+      "      right: 15,",
+      "    },",
+      "    blueLineArea: {",
+      "      width: 680,",
+      "      height: 1780,",
+      "    },",
+      "  },",
+      "  // only for: Format = 50 x 100 cm; Veredelung = Siebdruck",
+      "  {",
+      "    name: 'Front motif 300 x 500 mm on 500 x 1000 mm towel',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 300,",
+      "    height: 500,",
+      "    dpi: 13.07,",
+      "  },",
+      "  // only for: Format = 70 x 140 cm; Veredelung = Siebdruck",
+      "  {",
+      "    name: 'Front motif 300 x 500 mm on 700 x 1400 mm towel',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 300,",
+      "    height: 500,",
+      "    dpi: 9.35,",
+      "  },",
+      "  // only for: Format = 30 x 50 cm; Veredelung = Siebdruck",
+      "  {",
+      "    name: 'Front motif 200 x 250 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 300,",
+      "    width: 200,",
+      "    height: 250,",
+      "    dpi: 26.13,",
+      "  },",
+      "],"
+    ]
+  }
+}

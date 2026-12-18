@@ -1,0 +1,33 @@
+{
+  "_help": "Product families. A rule file lists the families it is for (families: garment, bag). A product belongs to a family when its name, Flyeralarm type or option names/values match. To add a product to a family, extend its regex here (or give the rule file a products: line). Regexes are case-insensitive.",
+  "garment": {
+    "match": "shirt|hemd|bluse|hoodie|sweat|polo|jacke|jacket|weste|pullover|pulli|schürze|schuerze|apron|kittel|mütze|muetze|cap\\b|textil|trikot|hose\\b|kleidung|fleece|parka|kapuzen|tank",
+    "options": "platzierung|druckposition|veredelungsbereich|kragen|collar|manschette|cuff",
+    "description": "Clothing and textiles worn on the body: shirts, hoodies, polos, blouses, jackets, aprons, caps. Print positions such as chest, sleeve, collar, cuff, back."
+  },
+  "drinkware": {
+    "match": "tasse|becher|\\bmug\\b|\\bcup\\b|kaffee|trink|flasche|bottle|glas\\b|gläser|glaeser|thermo|krug|karaffe|isolier",
+    "description": "Cups, mugs, bottles, glasses, thermos: round drinking containers printed around or on the side."
+  },
+  "bag": {
+    "match": "tasche|beutel|\\bbag\\b|rucksack|\\btote|jute",
+    "description": "Bags and pouches: tote bags, paper or cotton bags, backpacks, fanny packs, with handles."
+  },
+  "flat": {
+    "match": "karte|flyer|poster|plakat|aufkleber|sticker|etikett|label|schild|kalender|folder|brosch|prospekt|brief|block\\b|notiz|mappe|einladung|tischset|untersetzer|stempel|banner|fahne|flag",
+    "description": "Flat printed sheets and labels: cards, flyers, posters, stickers, labels, signs, calendars, folders, stamps, banners, flags."
+  },
+  "packaging": {
+    "match": "schachtel|karton|verpackung|versand|\\bbox\\b|mailer|buchverpackung",
+    "description": "Boxes and packaging: folding boxes, cartons, mailers, book packaging, shipping packaging with an unfolded net."
+  },
+  "display": {
+    "match": "theke|counter|messe|display|roll-?up|bannerwall|pop-?up|werbewand|aufsteller",
+    "description": "Exhibition and promotion displays: counters, roll-ups, pop-up walls, stands, banner walls."
+  },
+  "foil": {
+    "match": "folie|foil|pr(ä|ae)gung",
+    "options": "folie|foil|pr(ä|ae)gung",
+    "description": "Products with foil stamping or embossing (Heißfolie, Folienprägung)."
+  }
+}

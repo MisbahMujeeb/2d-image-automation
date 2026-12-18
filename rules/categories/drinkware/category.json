@@ -1,0 +1,10 @@
+{
+  "description": "Mugs, bottles, cups, cans. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 40,
+  "productCategory": "^(Tassen|Becher|Thermobecher|Thermosflaschen|Trinkflaschen|Flaschen und Getränkedosen|Gläser)$",
+  "examples": [
+    500,
+    1038,
+    1173
+  ]
+}

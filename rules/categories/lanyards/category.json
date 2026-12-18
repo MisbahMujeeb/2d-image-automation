@@ -1,0 +1,10 @@
+{
+  "description": "Rules for lanyards. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 91,
+  "productCategory": "^Lanyards$",
+  "examples": [
+    1574,
+    2465,
+    918
+  ]
+}

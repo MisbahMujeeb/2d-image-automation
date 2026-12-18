@@ -1,0 +1,507 @@
+{
+  "productId": 2546,
+  "input": {
+    "productId": 2546,
+    "productName": "Faltschachteln aus Wellpappe",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Verpackungen",
+    "productCategories": [
+      "Druckprodukte",
+      "Verpackungen",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/verp_faltsch_wllp_150x150x150.pdf",
+        "variantId": "608205"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/verp_faltsch_wllp_200x200x200.pdf",
+        "variantId": "608207"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/verp_faltsch_wllp_250x250x250.pdf",
+        "variantId": "608209"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/verp_faltsch_wllp_100x100x100.pdf",
+        "variantId": "608211"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Material",
+        "values": [
+          "E-Welle Weiß",
+          "E-Welle Braun"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Format",
+        "values": [
+          "15,0 x 15,0 x 15,0 cm (L x B x H)",
+          "20,0 x 20,0 x 20,0 cm (L x B x H)",
+          "25,0 x 25,0 x 25,0 cm (L x B x H)",
+          "10,0 x 10,0 x 10,0 cm (L x B x H)"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "perfekt als Versand- und Geschenkschachtel",
+      "verschiedene Größen (10 x 10 x 10 cm, 15 x 15 x 15 cm, 20 x 20 x 20 cm und 25 x 25 x 25cm)",
+      "vollflächiger Digitaldruck, 4/0-farbig",
+      "weiße oder braune Wellpappe",
+      "ab 1 Stück erhältlich"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 2546 is a Standard corrugated folding box with full-coverage 4/0 exterior printing. Each of the four formats uses one flat folding-box dieline. Image 0 is the shared closed-box thumbnail.",
+    "areaOptions": [
+      {
+        "option": "Material",
+        "changesArea": false,
+        "why": "E-Welle Weiß and E-Welle Braun use the same dieline for a given format."
+      },
+      {
+        "option": "Format",
+        "changesArea": true,
+        "why": "Each assembled box size has its own finished dieline dimensions and flap geometry."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 608205 shows a 150 × 150 × 150 mm box with a 629.5 × 428 mm data format and a dimensioned exterior production dieline on page 2.",
+        "endFormatMm": {
+          "width": 619.5,
+          "height": 418
+        },
+        "bleedMm": 5,
+        "safetyMm": 5
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 608207 shows a 200 × 200 × 200 mm box with an 829.5 × 558 mm data format and a dimensioned exterior production dieline on page 2.",
+        "endFormatMm": {
+          "width": 819.5,
+          "height": 548
+        },
+        "bleedMm": 5,
+        "safetyMm": 5
+      },
+      {
+        "datasheetIndex": 2,
+        "summary": "Variant 608209 shows a 250 × 250 × 250 mm box with a 1029.5 × 688 mm data format and a dimensioned exterior production dieline on page 2.",
+        "endFormatMm": {
+          "width": 1019.5,
+          "height": 678
+        },
+        "bleedMm": 5,
+        "safetyMm": 5
+      },
+      {
+        "datasheetIndex": 3,
+        "summary": "Variant 608211 shows a 100 × 100 × 100 mm box with a 429.5 × 298 mm data format and a dimensioned exterior production dieline on page 2.",
+        "endFormatMm": {
+          "width": 419.5,
+          "height": 288
+        },
+        "bleedMm": 5,
+        "safetyMm": 5
+      }
+    ],
+    "views": [
+      {
+        "name": "folding box 619.5 x 418 mm",
+        "displayName": "Folding box",
+        "placement": "flat",
+        "imageIndex": 0,
+        "widthMm": 619.5,
+        "heightMm": 418,
+        "imageBox": null,
+        "sheetFill": false,
+        "margin": {
+          "top": 5,
+          "bottom": 5,
+          "left": 5,
+          "right": 5
+        },
+        "backgroundColor": "#939598",
+        "path": "M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 320.1 L 58 395.1 V 408.1 C 58.05 413.61 62.49 418 68 418 H 122 C 127.51 418 131.95 413.61 132 408.1 V 395.1 L 170 320.1 V 379.1 H 245 V 358.1 L 320 320.1 V 418 H 357.5 V 395.1 H 432.5 V 418 H 470 V 320.1 L 545 358.1 V 379.1 H 619.5 V 97.1 H 489 L 473.8 154.1 L 472 155.9 V 170.05 L 470 170.1 H 318 V 155.9 L 316.2 154.1 L 301 97.1 H 170 V 18.4 H 169.5 C 168.91 10.39 164 3.35 156.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 170.1 L 0 175.5 V 314.5 Z",
+        "backgroundPath": "M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 170.1 L 0 175.5 V 314.5 L 20 320.1 Z M 122 418 H 68 C 62.49 418 58.05 413.61 58 408.1 V 395.1 H 132 V 408.1 C 131.95 413.61 127.51 418 122 418 Z M 170 320.1 V 379.1 H 245 V 358.1 Z M 432.5 418 V 395.1 H 432.25 L 470 320.6 V 418 Z M 358 395.1 L 320 320.1 V 418 H 357.5 V 395.1 Z M 619.5 379.1 V 320.1 L 544.75 357.97 L 545 358.1 V 379.1 Z",
+        "panelPath": "M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 20 H 170 V 168.5 H 20 Z M 20 168.5 H 170 V 320.1 H 20 Z M 170 170.1 H 320 V 320.1 H 170 Z M 320 170.1 H 470 V 320.1 H 320 Z M 470 170.1 H 619.5 V 320.1 H 470 Z",
+        "redLineArea": {
+          "path": "M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 35 20 H 155 M 20 168.5 H 170 M 170 170.1 H 318 M 472 170.1 H 619.5 M 20 170.1 V 320.1 M 170 170.1 V 320.1 M 320 170.1 V 320.1 M 470 170.1 V 320.1 M 20 320.1 H 619.5"
+        },
+        "blueLineArea": {
+          "path": "M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 25 173.5 H 165 V 315.1 H 25 Z M 175 175.1 H 315 V 315.1 H 175 Z M 325 175.1 H 465 V 315.1 H 325 Z M 475 175.1 H 614.5 V 315.1 H 475 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 150 V 26.6 H 160 V 23.4 H 165 V 163.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.05 6.8 34.49 5 H 155.51 C 158.95 6.8 161.62 9.71 163.21 13.4 H 150 V 15 H 40 V 13.4 Z M 175 102.1 H 297.16 L 311.71 156.69 L 313 157.97 V 165.1 H 175 Z M 477 165.1 V 157.97 L 478.29 156.69 L 492.84 102.1 H 614.5 V 165.1 Z M 28.14 325.1 H 161.86 L 128.93 390.1 H 61.07 Z M 190.93 325.1 H 299.07 L 245 352.5 Z M 328.14 325.1 H 462.12 L 429.18 390.1 H 361.07 Z M 490.93 325.1 H 598.57 L 544.75 352.37 Z"
+        },
+        "blackLineArea": {
+          "path": "M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20.5 18.4 H 35 V 21.6 M 169.5 18.4 H 155 V 21.6 M 170 97.1 V 170.1",
+          "strokeDashArray": [],
+          "strokeWidth": 0.2
+        },
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "15,0 x 15,0 x 15,0 cm (L x B x H)"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 shows one exterior dieline for this format, with image 0 serving as the thumbnail for the assembled box."
+      },
+      {
+        "name": "folding box 819.5 x 548 mm",
+        "displayName": "Folding box",
+        "placement": "flat",
+        "imageIndex": 0,
+        "widthMm": 819.5,
+        "heightMm": 548,
+        "imageBox": null,
+        "sheetFill": false,
+        "margin": {
+          "top": 5,
+          "bottom": 5,
+          "left": 5,
+          "right": 5
+        },
+        "backgroundColor": "#939598",
+        "path": "M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 420.1 L 70.5 520.1 V 538 C 70.52 543.54 74.96 547.98 80.5 548 H 159.5 C 165.04 547.98 169.48 543.54 169.5 538 V 520.1 L 220 420.1 V 496.6 H 320 V 470.6 L 420 420.1 V 548 H 470 V 520.1 H 570 V 548 H 620 V 420.1 L 720 470.6 V 496.6 H 819.5 V 122.1 H 645.8 L 623.8 204.1 L 622 205.9 V 220.1 H 418 V 205.9 L 416.2 204.1 L 394.2 122.1 H 220 V 18.4 H 219.5 C 218.91 10.39 214 3.35 206.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 220.1 L 0 225.5 V 414.5 Z",
+        "backgroundPath": "M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 220.1 L 0 225.5 V 414.5 L 20 420.1 Z M 159.5 548 H 80.5 C 74.96 547.98 70.52 543.54 70.5 538 V 520.1 H 169.5 V 538 C 169.48 543.54 165.04 547.98 159.5 548 Z M 819.5 496.6 V 420.1 L 719.75 470.47 L 720 470.6 V 496.6 Z M 570 548 V 520.1 H 569.75 L 620 420.6 V 548 Z M 420 420.1 V 548 H 470 V 520.1 H 470.5 Z M 220 420.1 V 496.6 H 320 V 470.6 Z",
+        "panelPath": "M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 20 H 220 V 218.5 H 20 Z M 20 218.5 H 220 V 420.1 H 20 Z M 220 220.1 H 420 V 420.1 H 220 Z M 420 220.1 H 620 V 420.1 H 420 Z M 620 220.1 H 819.5 V 420.1 H 620 Z",
+        "redLineArea": {
+          "path": "M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 35 20 H 205 M 20 218.5 H 220 M 220 220.1 H 418 M 622 220.1 H 819.5 M 20 220.1 V 420.1 M 220 220.1 V 420.1 M 420 220.1 V 420.1 M 620 220.1 V 420.1 M 20 420.1 H 819.5"
+        },
+        "blueLineArea": {
+          "path": "M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 25 223.5 H 215 V 415.1 H 25 Z M 225 225.1 H 415 V 415.1 H 225 Z M 425 225.1 H 615 V 415.1 H 425 Z M 625 225.1 H 814.5 V 415.1 H 625 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 200 V 26.6 H 210 V 23.4 H 215 V 213.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.03 6.8 34.47 5 H 205.53 C 208.97 6.8 211.62 9.71 213.21 13.4 H 200 V 15 H 40 V 13.4 Z M 225 127.1 H 390.36 L 411.72 206.69 L 413 207.97 V 215.1 H 225 Z M 627 215.1 V 207.97 L 628.28 206.69 L 649.64 127.1 H 814.5 V 215.1 Z M 28.13 425.1 H 211.87 L 166.42 515.1 H 73.58 Z M 240.99 425.1 H 399.01 L 320 465 Z M 428.13 425.1 H 612.13 L 566.68 515.1 H 473.58 Z M 640.99 425.1 H 798.51 L 719.75 464.87 Z"
+        },
+        "blackLineArea": {
+          "path": "M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20.5 18.4 H 35 V 21.6 M 219.5 18.4 H 205 V 21.6 M 220 122.1 V 220.1",
+          "strokeDashArray": [],
+          "strokeWidth": 0.2
+        },
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "20,0 x 20,0 x 20,0 cm (L x B x H)"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 shows one exterior dieline for this format, with image 0 serving as the thumbnail for the assembled box."
+      },
+      {
+        "name": "folding box 1019.5 x 678 mm",
+        "displayName": "Folding box",
+        "placement": "flat",
+        "imageIndex": 0,
+        "widthMm": 1019.5,
+        "heightMm": 678,
+        "imageBox": null,
+        "sheetFill": false,
+        "margin": {
+          "top": 5,
+          "bottom": 5,
+          "left": 5,
+          "right": 5
+        },
+        "backgroundColor": "#939598",
+        "path": "M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 520.1 L 83 645.1 V 668 C 83.02 673.54 87.46 677.98 93 678 H 197 C 202.54 677.98 206.98 673.54 207 668 V 645.1 L 270 520.1 V 614.1 H 395 V 583.1 L 520 520.1 V 678 H 582.5 V 645.1 H 707.5 V 678 H 770 V 520.1 L 895 583.1 V 614.1 H 1019.5 V 147.1 H 802.5 L 773.8 254.1 L 772 255.9 V 270.1 H 518 V 255.9 L 516.2 254.1 L 487.5 147.1 H 270 V 18.4 H 269.5 C 268.91 10.39 264 3.35 256.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 270.1 L 0 275.5 V 514.5 Z",
+        "backgroundPath": "M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 270.1 L 0 275.5 V 514.5 L 20 520.1 Z M 197 678 H 93 C 87.46 677.98 83.02 673.54 83 668 V 645.1 H 207 V 668 C 206.98 673.54 202.54 677.98 197 678 Z M 1019.5 614.1 V 520.1 L 894.75 582.98 L 895 583.1 V 614.1 Z M 707.5 678 V 645.1 H 707.25 L 770 520.6 V 678 Z M 520 520.1 V 678 H 582.5 V 645.1 H 583 Z M 270 520.1 V 614.1 H 395 V 583.1 Z",
+        "panelPath": "M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 20 H 270 V 268.5 H 20 Z M 20 268.5 H 270 V 520.1 H 20 Z M 270 270.1 H 520 V 520.1 H 270 Z M 520 270.1 H 770 V 520.1 H 520 Z M 770 270.1 H 1019.5 V 520.1 H 770 Z",
+        "redLineArea": {
+          "path": "M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 35 20 H 255 M 20 268.5 H 270 M 270 270.1 H 518 M 772 270.1 H 1019.5 M 20 270.1 V 520.1 M 270 270.1 V 520.1 M 520 270.1 V 520.1 M 770 270.1 V 520.1 M 20 520.1 H 1019.5"
+        },
+        "blueLineArea": {
+          "path": "M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 25 273.5 H 265 V 515.1 H 25 Z M 275 275.1 H 515 V 515.1 H 275 Z M 525 275.1 H 765 V 515.1 H 525 Z M 775 275.1 H 1014.5 V 515.1 H 775 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 250 V 26.6 H 260 V 23.4 H 265 V 263.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.03 6.8 34.47 5 H 255.53 C 258.97 6.8 261.62 9.71 263.21 13.4 H 250 V 15 H 40 V 13.4 Z M 275 152.1 H 483.66 L 511.72 256.69 L 513 257.97 V 265.1 H 275 Z M 777 265.1 V 257.97 L 778.28 256.69 L 806.33 152.1 H 1014.5 V 265.1 Z M 28.12 525.1 H 261.88 L 203.92 640.1 H 86.08 Z M 291.03 525.1 H 498.97 L 395 577.5 Z M 528.12 525.1 H 762.13 L 704.17 640.1 H 586.08 Z M 791.03 525.1 H 998.47 L 894.75 577.38 Z"
+        },
+        "blackLineArea": {
+          "path": "M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20.5 18.4 H 35 V 21.6 M 269.5 18.4 H 255 V 21.6 M 270 147.1 V 270.1",
+          "strokeDashArray": [],
+          "strokeWidth": 0.2
+        },
+        "sourceDatasheets": [
+          2
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "25,0 x 25,0 x 25,0 cm (L x B x H)"
+            ]
+          }
+        ],
+        "reason": "Datasheet 2 shows one exterior dieline for this format, with image 0 serving as the thumbnail for the assembled box."
+      },
+      {
+        "name": "folding box 419.5 x 288 mm",
+        "displayName": "Folding box",
+        "placement": "flat",
+        "imageIndex": 0,
+        "widthMm": 419.5,
+        "heightMm": 288,
+        "imageBox": null,
+        "sheetFill": false,
+        "margin": {
+          "top": 5,
+          "bottom": 5,
+          "left": 5,
+          "right": 5
+        },
+        "backgroundColor": "#939598",
+        "path": "M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 220.1 L 45.5 270.1 V 280 C 45.51 284.43 49.07 287.99 53.5 288 H 86.5 C 90.93 287.99 94.49 284.43 94.5 280 V 270.1 L 120 220.1 V 261.6 H 170 V 245.6 L 220 220.1 V 288 H 245 V 270.1 H 295 V 288 H 320 V 220.1 L 370 245.6 V 261.6 H 419.5 V 72.1 H 332.4 L 323.8 104.1 L 322 105.9 V 120.1 H 218 V 105.9 L 216.2 104.1 L 207.6 72.1 H 120 V 18.4 H 119.5 C 118.91 10.39 114 3.35 106.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 120.1 L 0 125.5 V 214.5 Z",
+        "backgroundPath": "M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 120.1 L 0 125.5 V 214.5 L 20 220.1 Z M 86.5 288 H 53.5 C 49.07 287.99 45.51 284.43 45.5 280 V 270.1 H 94.5 V 280 C 94.49 284.43 90.93 287.99 86.5 288 Z M 419.5 261.6 V 220.1 L 369.75 245.47 L 370 245.6 V 261.6 Z M 245.5 270.1 H 245 V 288 H 220 V 220.1 Z M 294.75 270.1 H 295 V 288 H 320 V 220.6 Z M 120 220.1 V 261.6 H 170 V 245.6 Z",
+        "panelPath": "M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 20 H 120 V 118.5 H 20 Z M 20 118.5 H 120 V 220.1 H 20 Z M 120 120.1 H 220 V 220.1 H 120 Z M 220 120.1 H 320 V 220.1 H 220 Z M 320 120.1 H 419.5 V 220.1 H 320 Z",
+        "redLineArea": {
+          "path": "M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 35 20 H 105 M 20 118.5 H 120 M 120 120.1 H 218 M 322 120.1 H 419.5 M 20 120.1 V 220.1 M 120 120.1 V 220.1 M 220 120.1 V 220.1 M 320 120.1 V 220.1 M 20 220.1 H 419.5"
+        },
+        "blueLineArea": {
+          "path": "M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 25 123.5 H 115 V 215.1 H 25 Z M 125 125.1 H 215 V 215.1 H 125 Z M 225 125.1 H 315 V 215.1 H 225 Z M 325 125.1 H 414.5 V 215.1 H 325 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 100 V 26.6 H 110 V 23.4 H 115 V 113.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.05 6.8 34.49 5 H 105.51 C 108.95 6.8 111.62 9.71 113.21 13.4 H 100 V 15 H 40 V 13.4 Z M 125 77.1 H 203.77 L 211.72 106.69 L 213 107.97 V 115.1 H 125 Z M 327 115.1 V 107.97 L 328.28 106.69 L 336.23 77.1 H 414.5 V 115.1 Z M 28.16 225.1 H 111.84 L 91.44 265.1 H 48.56 Z M 140.81 225.1 H 199.19 L 170 239.99 Z M 228.16 225.1 H 312.09 L 291.69 265.1 H 248.56 Z M 340.81 225.1 H 398.69 L 369.75 239.86 Z"
+        },
+        "blackLineArea": {
+          "path": "M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20.5 18.4 H 35 V 21.6 M 119.5 18.4 H 105 V 21.6 M 120 72.1 V 120.1",
+          "strokeDashArray": [],
+          "strokeWidth": 0.2
+        },
+        "sourceDatasheets": [
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Format",
+            "values": [
+              "10,0 x 10,0 x 10,0 cm (L x B x H)"
+            ]
+          }
+        ],
+        "reason": "Datasheet 3 shows one exterior dieline for this format, with image 0 serving as the thumbnail for the assembled box."
+      }
+    ],
+    "warnings": [
+      "The curved blue guides on the lid closing flaps were reconstructed from dashed PDF segments. Check these curves against page 2 of the respective datasheet if exact vector matching is required.",
+      "The fold positions follow the page 2 vectors, which put the back-wall height about 0.1 mm above its dimension label in each format. Check the original production template if that tolerance matters."
+    ]
+  },
+  "expected": {
+    "category": "boxes",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "21. If the datasheet draws the product with the printable area on it: set layoutImage true and placement on_image. imageUrl is the image labeled layout: that background is the front face, so the printable area can be placed on it. imageBox is that area on the front face. When the print is on a box lid, that face is the lid seen from above; imageBox has the same width : height ratio as widthMm : heightMm and leaves the lid's flap and edges outside. The thumbnail is the clear front picture of the product (the image labeled front), not this front-face drawing, and no extra thumbnail image is made (rule 28). The background image has no gray fill. Copy the handle count from the datasheet. Add a second handle only when that image itself shows two handles. Do not set layoutImage when the sheet is only a measured rectangle and has no product drawing.",
+      "22. Folding boxes (Klappdeckelschachtel, Faltschachtel, folding box): one view per format. name \"folding box {width} x {height} mm\", displayName \"Folding box\". imageUrl \"\". sheetFill false. Same thumbnail on every view: one finished closed box, not the unfolded net. backgroundColor must be \"#939598\" (darker gray). Do not set backgroundStrokeColor: that draws a rectangle. The black outline is the path itself, following the cut, not a square around it. path = the black cut outline. Do not fill the big print panels (lid, front, back, bottom — the areas marked layout on the datasheet). Those stay white, inside path only. backgroundPath is REQUIRED and is only the DARK gray glue flaps and tuck tabs, backgroundColor \"#939598\". panelPath is REQUIRED: the big print panels only (lid, front, back, bottom and side walls that carry layout), as closed rectangles in the same mm coordinates and with the same path start. Partly visible or hidden parts stay OUT of panelPath even when they are rectangles, so they are painted light gray: the closing flap at the outer edge of the lid and the outermost fold-in side walls (the strips that end up inside the box), plus every part the datasheet shades gray. Do NOT trace the light gray flaps and do not set backgroundPaths: code paints everything inside the cut outline that is not a panel in light gray. A folding box with the whole net filled gray is wrong. redLineArea and blueLineArea are { path } for the fold lines and the safe lines. Each path starts with \"M 0 0 L 0 0 M {width} {height} L {width} {height}\". Never use backgroundColor \"#FAFAFA\" for these. A separate foil size (Heißfolie / Folienprägung as its own area, not a box on the dieline) is an extra view: displayName \"Foil embossing\", imageUrl \"\", same thumbnail, backgroundColor \"transparent\", width and height of that foil, no path.",
+      "23. Datasheet drawing (\"sheet\"), for every product type except folding boxes (rule 22): when a flat view's datasheet is a dimensioned drawing (packaging net, mailer, label, sticker, card, calendar, folder, sign …), also fill sheet. Code builds the constant from it, so give only what is on the sheet, in mm, origin = top-left corner of the whole drawing:",
+      "   - widthMm/heightMm = the whole drawing (the full net / Datenformat sheet the datasheet shows, bleed included), not only the print window.",
+      "   - printArea = the finished print window (Endformat) as { left, top, width, height } on that drawing. For a label, sticker or card give it too: Datenformat 109 x 152 with Endformat 105 x 148 → widthMm 109, heightMm 152, printArea { left: 2, top: 2, width: 105, height: 148 }, bleedMm 2. Null only when the drawing has no bleed or outer part. printPath only when the window is not a rectangle.",
+      "   - bleedMm = Beschnitt around the print window; safetyMm = Sicherheitsabstand. Numbers from the datasheet text, null if not stated.",
+      "   - lines = every coloured line drawn on the sheet (fold, cut, perforation, safe line, glue edge, product outline), as an SVG path in drawing mm, with the SAME colour as on the sheet (green inner edges → black). Do not repeat the outer drawing edge or the print window outline: code adds those. meaning = one word (fold, cut, safe, glue, outline).",
+      "   - fills = EVERY gray or shaded marking on the drawing (glue flaps, tuck tabs, side walls, hidden or non-printed parts, marked fields), one closed SVG path each in drawing mm, following the real outline (curves and slanted edges too). shade dark for the darker gray (glue flaps, tabs), light for the lighter gray. Do not include the white print panels, the layout placeholder text, dimension arrows, or the bleed tint around a label.",
+      "   - name = \"<product in English> <format from the datasheet>, <what is printed> <w> x <h> mm\" (e.g. \"Return book packaging 245 x 165 x 70 mm, front print 120 x 281 mm\", \"Shipping label DIN A6, 105 x 148 mm finished\"). Code adds \", variant <id>\".",
+      "   - One view per datasheet drawing that differs (size or print window). Still set the view widthMm/heightMm = printArea (Endformat) size (or the drawing size when printArea is null).",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "29. Gray zones on a view that sits on an image (on_image, also with layoutImage): when the datasheet marks gray or shaded parts inside the print area, such as partly visible or wrapped-around side parts (the \"D\" zones next to the visible field \"C\" in A / B / C / D sheets), hidden edges or glue zones, list each one in grayZones as { shade, path }. path = a closed SVG path in mm, origin at the top-left of the view's widthMm x heightMm box, following the marked shape. shade \"dark\" for the darker gray, \"light\" for the lighter one. Do not list the visible print field, the \"layout\" filler text, dimension arrows or letters. Example: a 1725 x 840 print with 200 mm side parts: left \"M 0 0 H 200 V 840 H 0 Z\", right \"M 1525 0 H 1725 V 840 H 1525 Z\". Flat views use sheet.fills (rule 23) instead.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside.",
+      "32. Packaging whose datasheet is ONE unfolded production template (a flat net with all panels drawn together: front, back, side gussets, bottom, turn-ins or flaps, with fold, cut and safe lines; paper carrier bags, mailers, boxes that are not folding boxes under rule 22): make exactly ONE flat view per format for the whole template, not one view per panel. Do not split front, back, gusset, bottom or turn-in into separate views and do not use on_image for them. name \"front {w} x {h} mm\", displayName \"Front\". The thumbnail is the product photo (the front image). Fill sheet (rule 23) for that view: widthMm/heightMm = the whole template, printArea = the same template without the bleed ring (Endformat), bleedMm and safetyMm from the sheet. printPath is REQUIRED: the outer outline of the whole template exactly as drawn, including the bottom flap notches, the angled gusset corners and the turn-in edge; it is not a plain rectangle. fills = the gray areas drawn on the datasheet (turn-ins, glue flaps, bottom flaps, gusset panels), as in rule 23. lines = every line drawn on the template with its own colour: red = ALL fold lines (the vertical fold of every panel and gusset edge, the top turn-in line, the bottom fold line; never blue for a fold), blue = the safe box of every print panel and every gusset, black = the cut details (the gusset diamonds / triangles and the bottom flap folds, dashed). Only when the datasheet gives separate templates (different files or sizes) make one view per template."
+    ],
+    "constant": [
+      "2546: [",
+      "  // only for: Format = 15,0 x 15,0 x 15,0 cm (L x B x H)",
+      "  {",
+      "    name: 'folding box 619.5 x 418 mm',",
+      "    displayName: 'Folding box',",
+      "    imageUrl: '',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    backgroundColor: '#939598',",
+      "    backgroundPath: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 170.1 L 0 175.5 V 314.5 L 20 320.1 Z M 122 418 H 68 C 62.49 418 58.05 413.61 58 408.1 V 395.1 H 132 V 408.1 C 131.95 413.61 127.51 418 122 418 Z M 170 320.1 V 379.1 H 245 V 358.1 Z M 432.5 418 V 395.1 H 432.25 L 470 320.6 V 418 Z M 358 395.1 L 320 320.1 V 418 H 357.5 V 395.1 Z M 619.5 379.1 V 320.1 L 544.75 357.97 L 545 358.1 V 379.1 Z',",
+      "    backgroundPaths: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 20 H 170 V 168.5 H 20 Z M 20 168.5 H 170 V 320.1 H 20 Z M 170 170.1 H 320 V 320.1 H 170 Z M 320 170.1 H 470 V 320.1 H 320 Z M 470 170.1 H 619.5 V 320.1 H 470 Z',",
+      "        color: '#FFFFFF',",
+      "      },",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 320.1 L 58 395.1 V 408.1 C 58.05 413.61 62.49 418 68 418 H 122 C 127.51 418 131.95 413.61 132 408.1 V 395.1 L 170 320.1 V 379.1 H 245 V 358.1 L 320 320.1 V 418 H 357.5 V 395.1 H 432.5 V 418 H 470 V 320.1 L 545 358.1 V 379.1 H 619.5 V 97.1 H 489 L 473.8 154.1 L 472 155.9 V 170.05 L 470 170.1 H 318 V 155.9 L 316.2 154.1 L 301 97.1 H 170 V 18.4 H 169.5 C 168.91 10.39 164 3.35 156.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 170.1 L 0 175.5 V 314.5 Z',",
+      "        color: '#CBCBCB',",
+      "      },",
+      "    ],",
+      "    width: 619.5,",
+      "    height: 418,",
+      "    dpi: 20.5,",
+      "    path: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20 320.1 L 58 395.1 V 408.1 C 58.05 413.61 62.49 418 68 418 H 122 C 127.51 418 131.95 413.61 132 408.1 V 395.1 L 170 320.1 V 379.1 H 245 V 358.1 L 320 320.1 V 418 H 357.5 V 395.1 H 432.5 V 418 H 470 V 320.1 L 545 358.1 V 379.1 H 619.5 V 97.1 H 489 L 473.8 154.1 L 472 155.9 V 170.05 L 470 170.1 H 318 V 155.9 L 316.2 154.1 L 301 97.1 H 170 V 18.4 H 169.5 C 168.91 10.39 164 3.35 156.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 170.1 L 0 175.5 V 314.5 Z',",
+      "    margin: {",
+      "      top: 5,",
+      "      bottom: 5,",
+      "      left: 5,",
+      "      right: 5,",
+      "    },",
+      "    blueLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 25 173.5 H 165 V 315.1 H 25 Z M 175 175.1 H 315 V 315.1 H 175 Z M 325 175.1 H 465 V 315.1 H 325 Z M 475 175.1 H 614.5 V 315.1 H 475 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 150 V 26.6 H 160 V 23.4 H 165 V 163.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.05 6.8 34.49 5 H 155.51 C 158.95 6.8 161.62 9.71 163.21 13.4 H 150 V 15 H 40 V 13.4 Z M 175 102.1 H 297.16 L 311.71 156.69 L 313 157.97 V 165.1 H 175 Z M 477 165.1 V 157.97 L 478.29 156.69 L 492.84 102.1 H 614.5 V 165.1 Z M 28.14 325.1 H 161.86 L 128.93 390.1 H 61.07 Z M 190.93 325.1 H 299.07 L 245 352.5 Z M 328.14 325.1 H 462.12 L 429.18 390.1 H 361.07 Z M 490.93 325.1 H 598.57 L 544.75 352.37 Z',",
+      "    },",
+      "    redLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 35 20 H 155 M 20 168.5 H 170 M 170 170.1 H 318 M 472 170.1 H 619.5 M 20 170.1 V 320.1 M 170 170.1 V 320.1 M 320 170.1 V 320.1 M 470 170.1 V 320.1 M 20 320.1 H 619.5',",
+      "    },",
+      "    blackLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 619.5 418 L 619.5 418 M 20.5 18.4 H 35 V 21.6 M 169.5 18.4 H 155 V 21.6 M 170 97.1 V 170.1',",
+      "      strokeWidth: 0.2,",
+      "    },",
+      "  },",
+      "  // only for: Format = 20,0 x 20,0 x 20,0 cm (L x B x H)",
+      "  {",
+      "    name: 'folding box 819.5 x 548 mm',",
+      "    displayName: 'Folding box',",
+      "    imageUrl: '',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    backgroundColor: '#939598',",
+      "    backgroundPath: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 220.1 L 0 225.5 V 414.5 L 20 420.1 Z M 159.5 548 H 80.5 C 74.96 547.98 70.52 543.54 70.5 538 V 520.1 H 169.5 V 538 C 169.48 543.54 165.04 547.98 159.5 548 Z M 819.5 496.6 V 420.1 L 719.75 470.47 L 720 470.6 V 496.6 Z M 570 548 V 520.1 H 569.75 L 620 420.6 V 548 Z M 420 420.1 V 548 H 470 V 520.1 H 470.5 Z M 220 420.1 V 496.6 H 320 V 470.6 Z',",
+      "    backgroundPaths: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 20 H 220 V 218.5 H 20 Z M 20 218.5 H 220 V 420.1 H 20 Z M 220 220.1 H 420 V 420.1 H 220 Z M 420 220.1 H 620 V 420.1 H 420 Z M 620 220.1 H 819.5 V 420.1 H 620 Z',",
+      "        color: '#FFFFFF',",
+      "      },",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 420.1 L 70.5 520.1 V 538 C 70.52 543.54 74.96 547.98 80.5 548 H 159.5 C 165.04 547.98 169.48 543.54 169.5 538 V 520.1 L 220 420.1 V 496.6 H 320 V 470.6 L 420 420.1 V 548 H 470 V 520.1 H 570 V 548 H 620 V 420.1 L 720 470.6 V 496.6 H 819.5 V 122.1 H 645.8 L 623.8 204.1 L 622 205.9 V 220.1 H 418 V 205.9 L 416.2 204.1 L 394.2 122.1 H 220 V 18.4 H 219.5 C 218.91 10.39 214 3.35 206.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 220.1 L 0 225.5 V 414.5 Z',",
+      "        color: '#CBCBCB',",
+      "      },",
+      "    ],",
+      "    width: 819.5,",
+      "    height: 548,",
+      "    dpi: 15.5,",
+      "    path: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20 420.1 L 70.5 520.1 V 538 C 70.52 543.54 74.96 547.98 80.5 548 H 159.5 C 165.04 547.98 169.48 543.54 169.5 538 V 520.1 L 220 420.1 V 496.6 H 320 V 470.6 L 420 420.1 V 548 H 470 V 520.1 H 570 V 548 H 620 V 420.1 L 720 470.6 V 496.6 H 819.5 V 122.1 H 645.8 L 623.8 204.1 L 622 205.9 V 220.1 H 418 V 205.9 L 416.2 204.1 L 394.2 122.1 H 220 V 18.4 H 219.5 C 218.91 10.39 214 3.35 206.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 220.1 L 0 225.5 V 414.5 Z',",
+      "    margin: {",
+      "      top: 5,",
+      "      bottom: 5,",
+      "      left: 5,",
+      "      right: 5,",
+      "    },",
+      "    blueLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 25 223.5 H 215 V 415.1 H 25 Z M 225 225.1 H 415 V 415.1 H 225 Z M 425 225.1 H 615 V 415.1 H 425 Z M 625 225.1 H 814.5 V 415.1 H 625 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 200 V 26.6 H 210 V 23.4 H 215 V 213.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.03 6.8 34.47 5 H 205.53 C 208.97 6.8 211.62 9.71 213.21 13.4 H 200 V 15 H 40 V 13.4 Z M 225 127.1 H 390.36 L 411.72 206.69 L 413 207.97 V 215.1 H 225 Z M 627 215.1 V 207.97 L 628.28 206.69 L 649.64 127.1 H 814.5 V 215.1 Z M 28.13 425.1 H 211.87 L 166.42 515.1 H 73.58 Z M 240.99 425.1 H 399.01 L 320 465 Z M 428.13 425.1 H 612.13 L 566.68 515.1 H 473.58 Z M 640.99 425.1 H 798.51 L 719.75 464.87 Z',",
+      "    },",
+      "    redLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 35 20 H 205 M 20 218.5 H 220 M 220 220.1 H 418 M 622 220.1 H 819.5 M 20 220.1 V 420.1 M 220 220.1 V 420.1 M 420 220.1 V 420.1 M 620 220.1 V 420.1 M 20 420.1 H 819.5',",
+      "    },",
+      "    blackLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 819.5 548 L 819.5 548 M 20.5 18.4 H 35 V 21.6 M 219.5 18.4 H 205 V 21.6 M 220 122.1 V 220.1',",
+      "      strokeWidth: 0.2,",
+      "    },",
+      "  },",
+      "  // only for: Format = 25,0 x 25,0 x 25,0 cm (L x B x H)",
+      "  {",
+      "    name: 'folding box 1019.5 x 678 mm',",
+      "    displayName: 'Folding box',",
+      "    imageUrl: '',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    backgroundColor: '#939598',",
+      "    backgroundPath: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 270.1 L 0 275.5 V 514.5 L 20 520.1 Z M 197 678 H 93 C 87.46 677.98 83.02 673.54 83 668 V 645.1 H 207 V 668 C 206.98 673.54 202.54 677.98 197 678 Z M 1019.5 614.1 V 520.1 L 894.75 582.98 L 895 583.1 V 614.1 Z M 707.5 678 V 645.1 H 707.25 L 770 520.6 V 678 Z M 520 520.1 V 678 H 582.5 V 645.1 H 583 Z M 270 520.1 V 614.1 H 395 V 583.1 Z',",
+      "    backgroundPaths: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 20 H 270 V 268.5 H 20 Z M 20 268.5 H 270 V 520.1 H 20 Z M 270 270.1 H 520 V 520.1 H 270 Z M 520 270.1 H 770 V 520.1 H 520 Z M 770 270.1 H 1019.5 V 520.1 H 770 Z',",
+      "        color: '#FFFFFF',",
+      "      },",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 520.1 L 83 645.1 V 668 C 83.02 673.54 87.46 677.98 93 678 H 197 C 202.54 677.98 206.98 673.54 207 668 V 645.1 L 270 520.1 V 614.1 H 395 V 583.1 L 520 520.1 V 678 H 582.5 V 645.1 H 707.5 V 678 H 770 V 520.1 L 895 583.1 V 614.1 H 1019.5 V 147.1 H 802.5 L 773.8 254.1 L 772 255.9 V 270.1 H 518 V 255.9 L 516.2 254.1 L 487.5 147.1 H 270 V 18.4 H 269.5 C 268.91 10.39 264 3.35 256.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 270.1 L 0 275.5 V 514.5 Z',",
+      "        color: '#CBCBCB',",
+      "      },",
+      "    ],",
+      "    width: 1019.5,",
+      "    height: 678,",
+      "    dpi: 12.46,",
+      "    path: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20 520.1 L 83 645.1 V 668 C 83.02 673.54 87.46 677.98 93 678 H 197 C 202.54 677.98 206.98 673.54 207 668 V 645.1 L 270 520.1 V 614.1 H 395 V 583.1 L 520 520.1 V 678 H 582.5 V 645.1 H 707.5 V 678 H 770 V 520.1 L 895 583.1 V 614.1 H 1019.5 V 147.1 H 802.5 L 773.8 254.1 L 772 255.9 V 270.1 H 518 V 255.9 L 516.2 254.1 L 487.5 147.1 H 270 V 18.4 H 269.5 C 268.91 10.39 264 3.35 256.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 270.1 L 0 275.5 V 514.5 Z',",
+      "    margin: {",
+      "      top: 5,",
+      "      bottom: 5,",
+      "      left: 5,",
+      "      right: 5,",
+      "    },",
+      "    blueLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 25 273.5 H 265 V 515.1 H 25 Z M 275 275.1 H 515 V 515.1 H 275 Z M 525 275.1 H 765 V 515.1 H 525 Z M 775 275.1 H 1014.5 V 515.1 H 775 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 250 V 26.6 H 260 V 23.4 H 265 V 263.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.03 6.8 34.47 5 H 255.53 C 258.97 6.8 261.62 9.71 263.21 13.4 H 250 V 15 H 40 V 13.4 Z M 275 152.1 H 483.66 L 511.72 256.69 L 513 257.97 V 265.1 H 275 Z M 777 265.1 V 257.97 L 778.28 256.69 L 806.33 152.1 H 1014.5 V 265.1 Z M 28.12 525.1 H 261.88 L 203.92 640.1 H 86.08 Z M 291.03 525.1 H 498.97 L 395 577.5 Z M 528.12 525.1 H 762.13 L 704.17 640.1 H 586.08 Z M 791.03 525.1 H 998.47 L 894.75 577.38 Z',",
+      "    },",
+      "    redLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 35 20 H 255 M 20 268.5 H 270 M 270 270.1 H 518 M 772 270.1 H 1019.5 M 20 270.1 V 520.1 M 270 270.1 V 520.1 M 520 270.1 V 520.1 M 770 270.1 V 520.1 M 20 520.1 H 1019.5',",
+      "    },",
+      "    blackLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 1019.5 678 L 1019.5 678 M 20.5 18.4 H 35 V 21.6 M 269.5 18.4 H 255 V 21.6 M 270 147.1 V 270.1',",
+      "      strokeWidth: 0.2,",
+      "    },",
+      "  },",
+      "  // only for: Format = 10,0 x 10,0 x 10,0 cm (L x B x H)",
+      "  {",
+      "    name: 'folding box 419.5 x 288 mm',",
+      "    displayName: 'Folding box',",
+      "    imageUrl: '',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    backgroundColor: '#939598',",
+      "    backgroundPath: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 120.1 L 0 125.5 V 214.5 L 20 220.1 Z M 86.5 288 H 53.5 C 49.07 287.99 45.51 284.43 45.5 280 V 270.1 H 94.5 V 280 C 94.49 284.43 90.93 287.99 86.5 288 Z M 419.5 261.6 V 220.1 L 369.75 245.47 L 370 245.6 V 261.6 Z M 245.5 270.1 H 245 V 288 H 220 V 220.1 Z M 294.75 270.1 H 295 V 288 H 320 V 220.6 Z M 120 220.1 V 261.6 H 170 V 245.6 Z',",
+      "    backgroundPaths: [",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 20 H 120 V 118.5 H 20 Z M 20 118.5 H 120 V 220.1 H 20 Z M 120 120.1 H 220 V 220.1 H 120 Z M 220 120.1 H 320 V 220.1 H 220 Z M 320 120.1 H 419.5 V 220.1 H 320 Z',",
+      "        color: '#FFFFFF',",
+      "      },",
+      "      {",
+      "        path: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 220.1 L 45.5 270.1 V 280 C 45.51 284.43 49.07 287.99 53.5 288 H 86.5 C 90.93 287.99 94.49 284.43 94.5 280 V 270.1 L 120 220.1 V 261.6 H 170 V 245.6 L 220 220.1 V 288 H 245 V 270.1 H 295 V 288 H 320 V 220.1 L 370 245.6 V 261.6 H 419.5 V 72.1 H 332.4 L 323.8 104.1 L 322 105.9 V 120.1 H 218 V 105.9 L 216.2 104.1 L 207.6 72.1 H 120 V 18.4 H 119.5 C 118.91 10.39 114 3.35 106.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 120.1 L 0 125.5 V 214.5 Z',",
+      "        color: '#CBCBCB',",
+      "      },",
+      "    ],",
+      "    width: 419.5,",
+      "    height: 288,",
+      "    dpi: 30.27,",
+      "    path: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20 220.1 L 45.5 270.1 V 280 C 45.51 284.43 49.07 287.99 53.5 288 H 86.5 C 90.93 287.99 94.49 284.43 94.5 280 V 270.1 L 120 220.1 V 261.6 H 170 V 245.6 L 220 220.1 V 288 H 245 V 270.1 H 295 V 288 H 320 V 220.1 L 370 245.6 V 261.6 H 419.5 V 72.1 H 332.4 L 323.8 104.1 L 322 105.9 V 120.1 H 218 V 105.9 L 216.2 104.1 L 207.6 72.1 H 120 V 18.4 H 119.5 C 118.91 10.39 114 3.35 106.7 0 H 33.3 C 26 3.35 21.09 10.39 20.5 18.4 H 20 V 120.1 L 0 125.5 V 214.5 Z',",
+      "    margin: {",
+      "      top: 5,",
+      "      bottom: 5,",
+      "      left: 5,",
+      "      right: 5,",
+      "    },",
+      "    blueLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 25 123.5 H 115 V 215.1 H 25 Z M 125 125.1 H 215 V 215.1 H 125 Z M 225 125.1 H 315 V 215.1 H 225 Z M 325 125.1 H 414.5 V 215.1 H 325 Z M 25 23.4 H 30 V 26.6 H 40 V 25 H 100 V 26.6 H 110 V 23.4 H 115 V 113.5 H 25 Z M 26.79 13.4 C 28.38 9.71 31.05 6.8 34.49 5 H 105.51 C 108.95 6.8 111.62 9.71 113.21 13.4 H 100 V 15 H 40 V 13.4 Z M 125 77.1 H 203.77 L 211.72 106.69 L 213 107.97 V 115.1 H 125 Z M 327 115.1 V 107.97 L 328.28 106.69 L 336.23 77.1 H 414.5 V 115.1 Z M 28.16 225.1 H 111.84 L 91.44 265.1 H 48.56 Z M 140.81 225.1 H 199.19 L 170 239.99 Z M 228.16 225.1 H 312.09 L 291.69 265.1 H 248.56 Z M 340.81 225.1 H 398.69 L 369.75 239.86 Z',",
+      "    },",
+      "    redLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 35 20 H 105 M 20 118.5 H 120 M 120 120.1 H 218 M 322 120.1 H 419.5 M 20 120.1 V 220.1 M 120 120.1 V 220.1 M 220 120.1 V 220.1 M 320 120.1 V 220.1 M 20 220.1 H 419.5',",
+      "    },",
+      "    blackLineArea: {",
+      "      path: 'M 0 0 L 0 0 M 419.5 288 L 419.5 288 M 20.5 18.4 H 35 V 21.6 M 119.5 18.4 H 105 V 21.6 M 120 72.1 V 120.1',",
+      "      strokeWidth: 0.2,",
+      "    },",
+      "  },",
+      "],"
+    ]
+  }
+}

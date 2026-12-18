@@ -1,0 +1,10 @@
+{
+  "description": "Flat signs and large prints: boards, banners, tarps, flags, posters, wall art. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 60,
+  "productCategory": "^(Platten und Schilder|Zubehör für Platten und Schilder|Wandbilder|Wandbuchstaben|Planen und Banner|Werbebanner|Fahnen und Flaggen|Square-Flags|Drop-Flags|Hissflaggen|Zubehör für Fahnen und Flaggen|Plakate|Rahmensysteme)$",
+  "examples": [
+    67,
+    222,
+    66
+  ]
+}

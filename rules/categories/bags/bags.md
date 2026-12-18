@@ -1,0 +1,7 @@
+---
+description: Rules specific to the bags category (added on top of the shared core).
+scope: general
+---
+
+21. If the datasheet draws the product with the printable area on it: set layoutImage true and placement on_image. imageUrl is the image labeled layout: that background is the front face, so the printable area can be placed on it. imageBox is that area on the front face. The thumbnail is the clear front picture of the product (the image labeled front), not this front-face drawing, and no extra thumbnail image is made (rule 28). The background image has no gray fill. Copy the handle count from the datasheet. Add a second handle only when that image itself shows two handles. Do not set layoutImage when the sheet is only a measured rectangle and has no product drawing. A bag is shown upright and straight-on (like the front image), even when the datasheet draws it tilted or lying diagonally: do not copy that tilt. The print spot then sits on the straight bag with rotation 0, e.g. a rectangle below the zipper is a plain axis-aligned box. Give a rotation only when the print spot itself is turned on the upright bag.
+31. Bags: prefer a straight, upright, axis-aligned bag. Keep the bag, the layout image and the print spot straight (rotation 0) unless tilting is really necessary, meaning the print spot itself is visibly turned on the upright bag and a straight box would not cover it. A tilted datasheet drawing, a diagonal zipper or a belt lying slanted is not a reason to tilt. When in doubt, do not tilt.

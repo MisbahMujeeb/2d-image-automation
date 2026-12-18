@@ -1,0 +1,10 @@
+{
+  "description": "Bags, backpacks, gym bags, tote bags, paper bags. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 70,
+  "productCategory": "^(Taschen, Tüten und Beutel|Rucksäcke|Turnbeutel|Baumwolltaschen)$",
+  "examples": [
+    356,
+    1510,
+    789
+  ]
+}

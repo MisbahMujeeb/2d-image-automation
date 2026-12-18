@@ -47,6 +47,18 @@
       font-weight: 600;
     }
 
+    header .engineBar {
+      font-size: 12px;
+      color: #d1d5db;
+      margin-left: auto;
+    }
+
+    header .engineBar select {
+      font-size: 12px;
+      padding: 3px 6px;
+      margin-left: 4px;
+    }
+
     header .pill {
       font-size: 12px;
       padding: 2px 8px;
@@ -491,6 +503,10 @@
       border-radius: 14px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
       padding: 22px 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      overflow-wrap: anywhere;
     }
 
     #runOverlay h3 {
@@ -656,6 +672,18 @@
     <span class="pill" id="pillClaude">Claude CLI …</span>
     <span class="pill" id="pillCodex">Codex …</span>
     <span class="pill" id="pillApi">API …</span>
+    <label class="engineBar" title="Applies to Analyze, Run all and the batch run">Engine
+      <select id="engine">
+        <option value="claude">Claude for step 3 (Codex draws the images)</option>
+        <option value="codex">Codex for all steps</option>
+      </select>
+    </label>
+    <label class="engineBar" style="margin-left:0" title="How the rules for a product are picked. 'Also from the datasheet' adds one Codex call that reads the datasheets and names the product families (cached per datasheet set).">Rules
+      <select id="rulePick">
+        <option value="datasheet">name + options + datasheet (Codex)</option>
+        <option value="name">name + options only</option>
+      </select>
+    </label>
     <span class="muted" style="color:#9ca3af">Standalone tool · nothing is written to dp-backend / FE · constants are
       copy-paste only</span>
   </header>
@@ -682,16 +710,23 @@
             </div>
             <div class="row" style="margin-top:6px; gap:10px">
               <label><input type="checkbox" id="bReview" checked /> Stop after each batch so I can review</label>
-              <label><input type="checkbox" id="bResume" checked /> Skip products already saved OK</label>
+              <label><input type="checkbox" id="bResume" /> Skip products already saved OK</label>
             </div>
             <div class="row" style="margin-top:8px">
+              <label class="muted"><span class="engName">Claude</span> model <select id="batchModel">
+              <option value="">My Claude Code default</option>
+              <option value="claude-opus-5-5">Opus 5.5 (boxes, complex sheets)</option>
+              <option value="claude-sonnet-5-5">Sonnet 5.5 (simple products)</option>
+              <option value="claude-haiku-5-5">Haiku 5.5 (cheapest, least accurate)</option>
+              <option value="claude-fable-5-2">Fable 5.2</option>
+            </select></label>
               <button class="primary" id="btnBatch">▶ Start batch run</button>
               <button id="btnBatchResume" class="hidden">Resume</button>
               <button id="btnBatchSkip" class="hidden">Skip wait</button>
               <button id="btnBatchStop" class="hidden">Stop batch</button>
               <span id="bStatus" class="muted"></span>
             </div>
-            <div class="muted" style="margin-top:6px">One product at a time (never two Claude/Codex calls at once).
+            <div class="muted" style="margin-top:6px">One product at a time (never two Codex calls at once).
               Usage limit → waits and retries the same product. Token expired → pauses until you paste a new JWT and
               press Resume. Other errors → 1 retry, then marked failed and the batch moves on. Keep this tab open; to
               stop the Mac sleeping run <code>caffeinate -dis</code> in a Terminal.</div>
@@ -716,7 +751,7 @@
           </select></label>
         <button class="primary" id="btnLoad">Load</button>
         <button id="btnRunAll"
-          title="Load → first photo → Codex images for ticked sides → upload to S3 → Analyze with Claude"
+          title="Load → first photo → Codex images for ticked sides → upload to S3 → Analyze with Codex"
           style="background:#111827;color:#fff;border-color:#111827">▶ Run all</button>
         <span id="loadStatus" class="muted"></span>
       </div>
@@ -729,7 +764,7 @@
         <div class="row" style="margin-top:8px"><strong>Unique datasheets</strong> <span class="muted"
             id="dsCount"></span>
           <button id="btnDsView" disabled>View all datasheets</button><button id="btnDsTabs" disabled>Open all in
-            tabs</button>
+            tabs</button><button id="btnDsCopy" disabled>Copy all datasheet links</button>
         </div>
         <div id="dsList"></div>
       </div>
@@ -784,17 +819,7 @@
     <!-- 3. Paste generated images → S3 -->
     <section id="secCodex" class="hidden">
       <h2><span class="n">3</span> Paste generated 2D images → uploaded to S3</h2>
-      <div id="simBox"
-        style="margin-bottom:10px; padding:8px; border:1px solid var(--line); border-radius:8px; background:#f8fafc">
-        <div class="row" style="justify-content:space-between">
-          <strong>Reuse images from similar products</strong>
-          <span class="row"><label><input type="checkbox" id="simAuto" checked /> Run all reuses best match ≥ <input
-                type="number" id="simMin" value="60" min="30" max="100" style="width:56px" />%</label><button
-              id="btnSimRefresh">Refresh</button></span>
-        </div>
-        <div id="simStatus" class="muted" style="margin-top:4px">Load a product first.</div>
-        <div id="simList"></div>
-      </div>
+      <div class="muted" style="margin-bottom:8px">If a near-identical product (name match 85%+) already has the same side on S3, that image is reused (badge "reused from S3"). Otherwise paste or generate it.</div>
       <div class="drop" id="drop" tabindex="0" style="padding:34px">
         <div style="font-size:16px"><b>Click here and press ⌘V</b> to paste the Codex image</div>
         <div style="margin-top:4px">or drag &amp; drop, or <label style="color:var(--accent);cursor:pointer">choose
@@ -809,9 +834,16 @@
 
     <!-- 4. Analyze -->
     <section id="secAnalyze" class="hidden">
-      <h2><span class="n">4</span> Claude: printable areas + positions (1 call)</h2>
+      <h2><span class="n">4</span> <span class="engName">Claude</span>: printable areas + positions (1 call)</h2>
       <div class="row">
         <button class="primary" id="btnAnalyze">Analyze with Claude</button>
+          <label class="muted">Model <select id="claudeModel">
+              <option value="">My Claude Code default</option>
+              <option value="claude-opus-5-5">Opus 5.5 (boxes, complex sheets)</option>
+              <option value="claude-sonnet-5-5">Sonnet 5.5 (simple products)</option>
+              <option value="claude-haiku-5-5">Haiku 5.5 (cheapest, least accurate)</option>
+              <option value="claude-fable-5-2">Fable 5.2</option>
+            </select></label>
         <button id="btnStop" class="hidden">Stop</button>
         <span id="anStatus" class="muted"></span>
       </div>
@@ -819,11 +851,7 @@
         <summary class="muted">Notes for Claude (optional)</summary>
         <textarea id="extraNotes" rows="2" placeholder="e.g. only front and back; sleeves not printable"></textarea>
       </details>
-      <div class="row" style="margin-top:6px; gap:10px">
-        <span class="muted">House-style examples: constants of up to 2 similar products (≥ 50 % match) are sent automatically.</span>
-        <label title="Off for testing — otherwise Claude just copies the existing answer."><input type="checkbox" id="useOwnConstant" /> also send this product's own existing constant</label>
-      </div>
-      <div class="muted" style="margin-top:6px">Sent to Claude (your Claude Code login, tools disabled): selected
+      <div class="muted" style="margin-top:6px">This product is analyzed on its own. Existing constants and images from other products are not sent. Sent to Codex (your ChatGPT app login): selected
         datasheet PDFs, your 2D images, product name, <a href="/api/reference" target="_blank">reference file</a>. Not
         sent: JWT, .env, database data.</div>
       <div id="anWarnings" class="warnbox" style="margin-top:8px"></div>
@@ -883,13 +911,13 @@
         </li>
         <li id="roStep2"><span class="ico">2</span>
           <div>
-            <div class="t">2D images (reuse similar or Codex) → S3</div>
+            <div class="t">New 2D images (Codex) → S3</div>
             <div class="d">waiting</div>
           </div><span class="time"></span>
         </li>
         <li id="roStep3"><span class="ico">3</span>
           <div>
-            <div class="t">Claude: printable areas + positions</div>
+            <div class="t"><span class="engName">Claude</span>: printable areas + positions</div>
             <div class="d">waiting</div>
           </div><span class="time"></span>
         </li>
@@ -905,11 +933,13 @@
       <div class="actions">
         <button id="roStop">Stop</button>
         <button id="roClose" class="hidden">Close</button>
+        <button id="roContinue" class="primary hidden">Continue</button>
         <button id="roView" class="primary hidden">View result</button>
       </div>
     </div>
   </div>
 
+  <script src="/flow-rules.js"></script>
   <script>
     (() => {
       'use strict';
@@ -963,6 +993,7 @@
         $('pillClaude').textContent = s.claude ? 'Claude CLI ✓' : 'Claude CLI not found';
         $('pillClaude').className = 'pill ' + (s.claude ? 'ok' : 'bad');
         $('pillApi').textContent = s.apiBase;
+        state.defaultModel = s.defaultModel || '';
         $('pillCodex').textContent = s.codex ? 'Codex ✓' : 'Codex not found';
         $('pillCodex').className = 'pill ' + (s.codex ? 'ok' : 'bad');
       }).catch(() => { });
@@ -1025,14 +1056,15 @@
         localStorage.setItem(TOKEN_KEY, $('token').value.trim());
         localStorage.setItem(PID_KEY, String(pid));
         $('loadStatus').innerHTML = '<span class="spin"></span> Loading…';
-        Object.assign(state, { product: null, catalog: null, datasheets: [], photos: [], selectedPhoto: 0, images: [], analysis: null, entries: [], current: 0, flyerOptions: [], flyerFacts: [], variantCount: 0, similar: null, sentDatasheets: [] });
-        $('simList').innerHTML = ''; $('simStatus').textContent = '';
+        Object.assign(state, { product: null, catalog: null, datasheets: [], photos: [], selectedPhoto: 0, images: [], analysis: null, entries: [], current: 0, flyerOptions: [], flyerFacts: [], variantCount: 0, sentDatasheets: [], layoutImageReady: false });
         $('optList').innerHTML = '—'; $('optNote').textContent = ''; renderGenerated(); $('codexStatus').textContent = ''; $('anStatus').textContent = '';
         $('secResult').classList.add('hidden'); $('anSummary').innerHTML = ''; $('anWarnings').innerHTML = '';
         try {
+          /* Our own product is required. Datasheets come from Flyeralarm: if that part fails, go on without them. */
+          let sheetsError = '';
           const [product, sheets] = await Promise.all([
             nest(`/products/${pid}?region=${region}`),
-            nest(`/ai-image-generation/variant-datasheets?productId=${pid}&region=${region}`),
+            nest(`/ai-image-generation/variant-datasheets?productId=${pid}&region=${region}`).catch((e) => { sheetsError = e.message; return { datasheets: [] }; }),
           ]);
           state.product = product;
           state.datasheets = (sheets.datasheets || []).map((d) => ({
@@ -1043,7 +1075,7 @@
           $('pFlyer').textContent = flyerId ? 'Flyeralarm ID ' + flyerId : 'no flyer_product_id';
           $('productInfo').classList.remove('hidden');
           renderDatasheets();
-          log(`Loaded product ${pid}: ${state.datasheets.length} unique datasheet(s).`);
+          log(`Loaded product ${pid}: ${state.datasheets.length} unique datasheet(s). Product categories: ${productCategoryNames(product).join(' > ') || '(none found in the product API)'}.`);
 
           // catalog lookup
           let pageUrl = product.url && /flyeralarm\.com/i.test(product.url) ? product.url : '';
@@ -1063,6 +1095,13 @@
             }
           } catch (e) { $('catalogNote').textContent = 'Catalog lookup failed: ' + e.message; }
           $('pLink').href = pageUrl || '#'; $('pLink').classList.toggle('hidden', !pageUrl);
+          /* One notice (not an error) when Flyeralarm has nothing for this product: we continue with our own data. */
+          if (!$('flyerNotice')) $('productInfo').insertAdjacentHTML('afterbegin', '<div id="flyerNotice" class="warnbox"></div>');
+          const noFlyer = sheetsError || (!state.catalog && !pageUrl && !state.datasheets.length);
+          $('flyerNotice').textContent = noFlyer
+            ? `Flyeralarm does not have this product${sheetsError ? ' (' + sheetsError + ')' : ''}. Continuing with the data from our own product, without Flyeralarm datasheets.`
+            : '';
+          if (noFlyer) log('Flyeralarm has no data for this product — continuing with our own product data.' + (sheetsError ? ' Reason: ' + sheetsError : ''));
 
           // photos
           const add = (url, src) => { if (url && !state.photos.some((p) => p.url === url)) state.photos.push({ url, src }); };
@@ -1090,7 +1129,6 @@
           } catch (e) { log('Variant attributes failed: ' + e.message); }
           renderOptions(false);
           renderPhotos();
-          await loadSimilar(false);
           $('prompt').value = codexPrompt(product.name); styleNote(); renderSides();
           ['secPhotos', 'secCodex', 'secAnalyze'].forEach((id) => $(id).classList.remove('hidden'));
           $('loadStatus').textContent = `${state.photos.length} photo(s), ${state.datasheets.length} datasheet(s).`;
@@ -1153,7 +1191,7 @@
       ${d.wl ? '<span class="badge warn">WL</span>' : ''}<a href="${esc(d.url)}" target="_blank" rel="noopener" class="muted">${esc(d.url.split('/').pop())} ↗</a></div>`).join('')
           : '<div class="muted">No datasheets found.</div>';
         $('dsList').querySelectorAll('[data-ds]').forEach((cb) => cb.onchange = () => { state.datasheets[cb.dataset.ds].use = cb.checked; });
-        $('btnDsView').disabled = $('btnDsTabs').disabled = !state.datasheets.length;
+        $('btnDsView').disabled = $('btnDsTabs').disabled = $('btnDsCopy').disabled = !state.datasheets.length;
       }
 
       /* View all datasheets: one-at-a-time tabs, or all side by side (PDFs open straight from their URL). */
@@ -1187,6 +1225,12 @@
         });
         log(`Opened ${state.datasheets.length} datasheet tab(s). If only one opened, allow pop-ups for localhost:9097.`);
       }
+      $('btnDsCopy').onclick = async () => {
+        const links = state.datasheets.map((d) => d.url).filter(Boolean);
+        if (!links.length) return;
+        await navigator.clipboard.writeText(links.join('\n'));
+        log(`Copied ${links.length} datasheet link(s).`);
+      };
 
       /* ---------------- 2. photos ---------------- */
       function renderPhotos() {
@@ -1206,50 +1250,80 @@
       }
 
       /* ---------------- 3. codex ---------------- */
-      function imgStyle() {
-        const v = $('imgStyle').value;
-        if (v !== 'auto') return v;
-        // After Analyze we know: no view sits on an image (all flat / custom_size → imageUrl '') = thumbnail.
-        const views = state.analysis?.result?.views || [];
-        if (views.length) return views.some(onImage) ? 'area' : 'thumb';
-        if (/custom/i.test(state.catalog?.type || '')) return 'thumb';
-        const best = (state.similar?.matches || [])[0];
-        if (best && best.score >= 0.6 && best.views.length) return best.views.every((x) => !x.imageUrl && x.thumbnail) ? 'thumb' : 'area';
-        return 'area';
+      /* Category names of a product from GET /products/:id (shape differs between APIs, so read every plausible field). */
+      function productCategoryNames(p) {
+        const out = [];
+        const add = (c) => {
+          if (!c) return;
+          if (typeof c === 'string') { out.push(c); return; }
+          [c.name, c.title, c.slug, c.label, c.type].forEach((v) => { if (typeof v === 'string' && v) out.push(v); });
+          if (c.parent) add(c.parent);
+          if (Array.isArray(c.parents)) c.parents.forEach(add);
+        };
+        if (!p) return out;
+        [p.categories, p.category, p.productCategory, p.productCategories, p.product_category, p.productType, p.product_type, p.type].forEach((v) => (Array.isArray(v) ? v.forEach(add) : add(v)));
+        return [...new Set(out)];
       }
+      function isSticker() { return FlowRules.isSticker(state.product, state.catalog); }
+      function imgStyle() { return FlowRules.imageStyle($('imgStyle').value, state.product, state.catalog); }
       function styleNote() {
         const st = imgStyle();
-        $('imgStyleNote').textContent = $('imgStyle').value === 'auto' ? `→ ${st === 'thumb' ? 'thumbnail (gray)' : 'printable-area image (white)'}` : '';
+        const label = st === 'sticker' ? 'line art, light gray (sticker)' : st === 'thumb' ? 'thumbnail (gray)' : 'line art, white';
+        $('imgStyleNote').textContent = $('imgStyle').value === 'auto' ? `→ ${label}` : '';
       }
-      function codexPrompt(name) {
+      function codexPrompt(name, forceStyle) {
+        const st0 = forceStyle || imgStyle();
         const forName = name ? ` ("${name}")` : '';
         const common = [
           '• No text, labels, or branding.',
           '• Do not use any Flyeralarm text, logo, or branding. If text or letters are mandatory (e.g. the product itself is lettering), use generic, neutral letters instead.',
-          "• Preserve the product's actual shape, proportions, and structure.",
+          '• Show a single object only: one box, one cup, one bottle, or one item — never a pair, stack, set, or group, even if the reference photo shows more than one.',
+          "• Preserve that one object's actual shape, proportions, and structure: copy the outline from the reference photo (neck length, shoulders, body width, closure, handle). Keep the real height : width ratio. If the datasheet names the product size (e.g. height 220 mm, diameter 80 mm), the drawing must have that ratio. Do not stretch it taller or slimmer.",
           '• Keep the background plain white.',
           '• Image dimensions must be exactly 1024 × 1024 pixels.',
+          '• Use clear, clean outlines with minimal details.',
+          '• Show the product straight-on so printable areas can be placed on it.',
         ];
-        if (imgStyle() === 'thumb') {
+        const folding = /schachtel|faltschachtel|folding box|klappdeckel/i.test(name || '');
+        const boxLine = folding
+          ? '• This is a folding box. Draw a three-quarter view of the finished carton so the front, the lid, and one side are all visible. It must have depth. Do not copy a thin side-on bar from the photo. Do not draw the unfolded net or an empty rectangle.'
+          : '';
+        if (st0 === 'thumb' && /tasse|becher|\bmug\b|\bcup\b|kaffee|trink|flasche|bottle|glas\b|gläser|glaeser|thermo|dose\b|dosen|karaffe/i.test(name || '')) {
+          /* Cups, mugs, bottles, glasses, cans: the thumbnail also shows where the print goes (a gray area on the body). */
+          return [
+            `Generate a clean 2D line art image of the provided product reference${forName}.`,
+            '',
+            '• Black outlines with WHITE fills only (no shading, no bright colors, no pattern, no text, no branding).',
+            '• Draw the whole cup / bottle / glass straight-on from the side, upright and centered, with the handle on the right if it has one. Show a single object only.',
+            '• Fill ONE flat LIGHT GRAY rectangle (about #D3D3D3, no outline) on the body. It runs the full width of the body, from its left edge to its right edge where the handle joins (the handle is not covered), and covers the middle of the height, about 60 to 65 percent, leaving a white band above it near the rim and a white band below it near the base. It marks where the printable area is placed. Do not shade anything else.',
+            '• Plain white background. Exactly 1024 × 1024 pixels.',
+          ].join('\n');
+        }
+        if (st0 === 'thumb') {
           return [
             `Generate a clean product THUMBNAIL of the provided product reference${forName}.`,
             '',
             '• Style: soft, neutral studio render in light GRAY tones (about #D9D9D9–#F2F2F2), like a plain white/gray product photo — soft shading and a light shadow for volume.',
             '• No black line-art outlines, no bright colors, no patterns or printed designs on the product.',
-            ...common,
-            '• Show the whole product, centered, at a natural three-quarter or straight-on view.',
-          ].join('\n');
+            ...common.slice(0, 5),
+            boxLine,
+            folding ? '• Show the whole carton, centered, three-quarter view.' : '• Show the whole product, centered, at a natural three-quarter or straight-on view.',
+          ].filter(Boolean).join('\n');
         }
-        return [
+        const fill = FlowRules.lineArtFill(st0);
+        const lines = [
           `Generate a clean 2D line art image of the provided product reference${forName}.`,
           '',
-          '• This is a printable-area image: black outlines with WHITE fills only (no gray shading, no bright colors), so print designs can sit on top of it.',
+          fill,
           ...common,
-          '• Use clear, clean outlines with minimal details.',
-          '• Show the product straight-on so printable areas can be placed on it.',
-        ].join('\n');
+        ];
+        if (folding) {
+          lines.push(boxLine);
+          lines.push('• Do not draw it straight-on from the side.');
+        }
+        return lines.join('\n');
       }
-      $('imgStyle').onchange = () => { $('prompt').value = codexPrompt(state.product?.name || ''); styleNote(); log(`Image style: ${imgStyle() === 'thumb' ? 'thumbnail (gray)' : 'printable-area (white)'} — prompt updated.`); };
+      $('imgStyle').onchange = () => { $('prompt').value = codexPrompt(state.product?.name || ''); styleNote(); const st = imgStyle(); log(`Image style: ${st === 'sticker' ? 'line art, light gray (sticker)' : st === 'thumb' ? 'thumbnail (gray)' : 'line art, white'} — prompt updated.`); };
       $('btnCopyPrompt').onclick = async () => { await navigator.clipboard.writeText($('prompt').value); log('Prompt copied.'); };
       $('btnCopyPhoto').onclick = () => copyPhoto(state.selectedPhoto);
 
@@ -1260,9 +1334,13 @@
          - after Analyze: one image per side of the views that sit ON the image (datasheet printable areas);
            if every view is flat / strip / custom size → only one thumbnail (front);
          - before Analyze: front, + back when the variants have 4/4 (two-sided) print. */
-      const EXTRA_SIDES = ['front', 'back', 'inside', 'left side', 'right side', 'top', 'bottom'];
+      const EXTRA_SIDES = ['front', 'back', 'inside', 'left side', 'right side', 'collar left', 'collar right', 'cuff left', 'cuff right', 'top', 'bottom'];
       function sideOf(v) {
         const t = `${v.displayName || ''} ${v.name || ''}`.toLowerCase();
+        // Zoomed close-up of one cuff (Manschette), like the shirt-cuff example.
+        if (/cuff|manschette/.test(t)) return /\bright\b|rechts/.test(t) ? 'cuff right' : 'cuff left';
+        // Zoomed close-up of ONE collar leaf, like the polo example (left / right of the wearer).
+        if (/collar|kragen/.test(t)) return /\bright\b|rechts/.test(t) ? 'collar right' : 'collar left';
         if (/back|r(ü|ue)ck|hinten/.test(t)) return 'back';
         if (/inside|inner|innen/.test(t)) return 'inside';
         if (/\bleft\b|links/.test(t)) return 'left side';
@@ -1287,7 +1365,9 @@
         }
         return [...out.entries()].map(([side, why]) => ({ side, why }));
       }
-      function hasImageFor(side) { return state.images.some((im) => im.label.split(/[ -]/)[0] === side.split(' ')[0]); }
+      /* Image label for a side: "left side" → left, "collar left" → collar-left, everything else → first word. */
+      function labelOf(side) { return /^(collar|cuff) /.test(side) ? side.replace(' ', '-') : side.split(' ')[0]; }
+      function hasImageFor(side) { const L = labelOf(side); return state.images.some((im) => im.label === L || im.label.startsWith(L + '-')); }
       function missingSides() { return neededSides().map((x) => x.side).filter((sd) => !hasImageFor(sd)); }
       function renderSides() {
         const need = neededSides();
@@ -1305,8 +1385,99 @@
         return [...$('codexSides').querySelectorAll('input:checked')].map((cb) => cb.value);
       }
 
-      async function generateOne(view, photo, n, total) {
-        const label = view.split(' ')[0];
+      /* Flip an image left↔right (PNG data URL, same size). */
+      async function mirrorDataUrl(dataUrl) {
+        const img = await loadImage(dataUrl);
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext('2d'); g.translate(c.width, 0); g.scale(-1, 1); g.drawImage(img, 0, 0);
+        return c.toDataURL('image/png');
+      }
+      /* Line art on a clean white page: near-white greys (paper noise from the image tool) become pure white. */
+      async function cleanWhite(dataUrl) {
+        const img = await loadImage(dataUrl);
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+        for (let i = 0; i < p.length; i += 4) {
+          const v = (p[i] + p[i + 1] + p[i + 2]) / 3;
+          if (v >= 232) { p[i] = p[i + 1] = p[i + 2] = 255; }
+        }
+        g.putImageData(d, 0, 0);
+        return c.toDataURL('image/png');
+      }
+      /* Flat products (no view sits on the image: plain sheets, signs, stamps, labels): the image is only the thumbnail,
+         and a plain line-art rectangle says nothing about the product. Redraw it as a product thumbnail from the product photo. */
+      async function ensureProductThumbnail() {
+        const views = state.analysis?.result?.views || [];
+        /* Cups / bottles with a datasheet layout drawing: the layout image is the background, the front picture is only the thumbnail,
+           so it also gets the gray print-area band (thumbnail style). */
+        const drinkware = /tasse|becher|\bmug\b|\bcup\b|kaffee|trink|flasche|bottle|glas\b|gläser|glaeser|thermo|dose\b|dosen|karaffe/i.test(state.product?.name || '');
+        if (!views.length || views.some((v) => onImage(v) && !(drinkware && v.layoutImage))) return;
+        const photo = state.photos[state.selectedPhoto] || state.photos[0];
+        if (!photo) return;
+        const idx = state.images.findIndex((im) => (im.label === 'front' || im.label.startsWith('front-')) && !im.reused);
+        if (idx < 0 || state.images[idx].style === 'thumb') return;
+        $('anStatus').textContent = 'Flat product: drawing a product thumbnail from the product photo…';
+        log('All views are flat: replacing the line-art image with a product thumbnail made from the product photo.');
+        const before = state.images.length;
+        const ok = await generateOne('front', photo, 1, 1, { prompt: codexPrompt(state.product?.name || '', 'thumb') });
+        if (!ok || state.images.length <= before) return;
+        const made = state.images.pop();
+        made.label = 'front'; made.style = 'thumb';
+        state.images[idx] = made; // same slot: the views keep pointing at it
+        renderGenerated(); saveCheckpoint();
+        await rebuildFromAnalysis();
+      }
+      /* Similar products that already have 2D images on S3 (server: /api/similar). Only a near-identical name is reused. */
+      const REUSE_MIN_SCORE = 0.85;
+      let similarMemo = { key: '', data: null };
+      async function similarMatches() {
+        const pid = Number($('productId').value), region = $('region').value;
+        const key = region + ':' + pid;
+        if (similarMemo.key !== key) {
+          similarMemo = { key, data: null };
+          try {
+            const r = await fetch(`/api/similar?productId=${pid}&region=${region}`, { headers: { 'X-Nest-Token': token() } });
+            if (r.ok) similarMemo.data = await r.json(); else log(`Similar products: ${r.status}, nothing to reuse.`);
+          } catch (e) { log('Similar products: ' + e.message); }
+        }
+        return similarMemo.data?.matches || [];
+      }
+      async function findReusableImage(label) {
+        const want = slug(label);
+        const re = new RegExp(`-wizard-${want}(?:-\\d+)?-(\\d+)\\.(?:png|jpe?g|webp)$`, 'i');
+        for (const m of await similarMatches()) { // best match first
+          if (m.score < REUSE_MIN_SCORE) continue;
+          const urls = (m.s3 || []).map(String).map((u) => ({ u, t: Number((u.match(re) || [])[1]) })).filter((x) => x.t).sort((a, b) => b.t - a.t);
+          if (urls.length) return { id: m.id, name: m.name, score: m.score, url: urls[0].u };
+        }
+        return null;
+      }
+      async function generateOne(view, photo, n, total, opts) {
+        const label = labelOf(view);
+        // Left and right are one drawing flipped: Codex draws both facing the same way, so never ask it twice.
+        const twin = { left: 'right', right: 'left', 'collar-left': 'collar-right', 'collar-right': 'collar-left', 'cuff-left': 'cuff-right', 'cuff-right': 'cuff-left' }[label];
+        const haveOwn = state.images.some((im) => im.label === label || im.label.startsWith(label + '-')); // regenerate on purpose → ask Codex again
+        const twinImg = !opts && !haveOwn && twin && state.images.find((im) => im.label === twin && im.dataUrl);
+        if (twinImg) {
+          log(`"${view}": mirrored from the "${twin}" image (no Codex call).`);
+          await addGenerated(await mirrorDataUrl(twinImg.dataUrl), label); // already cleaned: the twin was
+          const last = state.images[state.images.length - 1]; if (last) last.style = twinImg.style || imgStyle();
+          return true;
+        }
+        // A near-identical product already has this side on S3: reuse it (no Codex call, no upload).
+        if (!opts && !haveOwn) {
+          const hit = await findReusableImage(label);
+          if (hit) {
+            try {
+              log(`"${view}": reused from product #${hit.id} (${hit.name}, match ${Math.round(hit.score * 100)}%) → ${hit.url}`);
+              await addFromUrl(hit.url, label);
+              return true;
+            } catch (e) { log(`Reuse of "${view}" failed (${e.message}), drawing a new one.`); }
+          }
+        }
+        // Other sides: show Codex the front that is already drawn, so back/inside is the same shirt/box.
+        const frontImg = !opts && label !== 'front' ? state.images.find((im) => im.label === 'front' && String(im.dataUrl).startsWith('data:image/')) : null;
         const started = Date.now();
         const prefix = total > 1 ? `${n}/${total} · ` : '';
         codexTick = setInterval(() => { $('codexStatus').innerHTML = `<span class="spin"></span> ${prefix}Codex is drawing the ${esc(view)} view… ${Math.round((Date.now() - started) / 1000)}s`; }, 500);
@@ -1314,17 +1485,18 @@
         try {
           const r = await fetch('/api/codex-image', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ photoUrl: photo.url, prompt: $('prompt').value, view }),
+            body: JSON.stringify({ photoUrl: photo.url, prompt: (opts && opts.prompt) || $('prompt').value, view, datasheetUrl: opts && opts.datasheetUrl, refImages: frontImg ? [frontImg.dataUrl] : [] }),
           });
           const body = await r.json();
           if (!r.ok) throw new Error(body.message || r.statusText);
           if (body.message) log('Codex: ' + body.message);
           const existing = state.images.filter((im) => im.label === label || im.label.startsWith(label + '-')).length;
-          await addGenerated(body.dataUrl, existing ? `${label}-${existing + 1}` : label);
+          await addGenerated(/^(collar|cuff)-/.test(label) ? await cleanWhite(body.dataUrl) : body.dataUrl, existing ? `${label}-${existing + 1}` : label);
           const last = state.images[state.images.length - 1]; if (last) last.style = imgStyle();
           return true;
         } catch (e) {
           log(`Codex "${view}" failed: ${e.message}`);
+          state.codexError = e.message;
           $('codexStatus').textContent = `Failed (${view}): ${e.message}`;
           return false;
         } finally {
@@ -1332,8 +1504,30 @@
         }
       }
 
+      async function addFromUrl(url, label) {
+        const res = await fetch(proxied(url));
+        if (!res.ok) throw new Error(`image ${res.status}`);
+        const blob = await res.blob();
+        const dataUrl = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
+        await addGenerated(dataUrl, label, url);
+      }
+      /* Resume: images of an unfinished Run all are remembered per product until it succeeds. */
+      const resumeKey = () => `wizard-resume-${$('region').value}-${Number($('productId').value)}`;
+      function saveCheckpoint() {
+        const done = state.images.filter((im) => im.uploadedUrl).map((im) => ({ label: im.label, url: im.uploadedUrl }));
+        if (done.length) localStorage.setItem(resumeKey(), JSON.stringify(done));
+      }
+      async function restoreCheckpoint() {
+        let saved = [];
+        try { saved = JSON.parse(localStorage.getItem(resumeKey()) || '[]'); } catch { /* none */ }
+        for (const { url, label } of saved) {
+          if (state.images.some((im) => im.label === label)) continue;
+          try { await addFromUrl(url, label); } catch (e) { log(`Could not reload "${label}": ${e.message}`); }
+        }
+        return state.images.length;
+      }
       async function runCodex(views) {
-        const photo = state.photos[state.selectedPhoto];
+        let photo = state.photos[state.selectedPhoto];
         if (!photo) { $('codexStatus').textContent = 'Select a reference photo first.'; return 0; }
         if (!views.length) { $('codexStatus').textContent = 'Tick at least one side under "All sides".'; return 0; }
         codexCancelled = false;
@@ -1342,12 +1536,24 @@
         let ok = 0;
         for (const [i, view] of views.entries()) {
           if (codexCancelled) break;
-          if (await generateOne(view, photo, i + 1, views.length)) ok += 1;
+          state.codexError = '';
+          let made = await generateOne(view, photo, i + 1, views.length);
+          /* A dead photo link fails before Codex starts: move on to the next photo. */
+          while (!made && !codexCancelled && /^(Download failed|Reference photo)/.test(state.codexError)) {
+            photo.broken = true;
+            const next = state.photos.findIndex((p) => !p.broken);
+            if (next < 0) break;
+            log(`Reference photo could not be used, trying the ${state.photos[next].src} photo.`);
+            state.selectedPhoto = next; renderPhotos(); photo = state.photos[next];
+            state.codexError = '';
+            made = await generateOne(view, photo, i + 1, views.length);
+          }
+          if (made) ok += 1;
         }
         const secs = Math.round((Date.now() - started) / 1000);
         $('codexStatus').textContent = codexCancelled
           ? `Stopped. ${ok} of ${views.length} image(s) made.`
-          : `Done: ${ok} of ${views.length} image(s) in ${secs}s.`;
+          : `Done: ${ok} of ${views.length} image(s) in ${secs}s.${ok < views.length && state.codexError ? ` ${state.codexError}` : ''}`;
         $('btnCodex').disabled = false; $('btnCodexAll').disabled = false; $('btnCodexStop').classList.add('hidden');
         return ok;
       }
@@ -1359,77 +1565,6 @@
       };
       $('btnCodexAll').onclick = () => runCodex(allSides());
       $('btnCodexStop').onclick = () => { codexCancelled = true; fetch('/api/codex-stop', { method: 'POST' }); };
-
-      /* ---------------- similar products (reuse existing 2D images) ---------------- */
-      async function loadSimilar(refresh) {
-        const pid = Number($('productId').value);
-        if (!pid || !token()) return null;
-        $('simStatus').innerHTML = '<span class="spin"></span> Looking for similar products with images (constants + S3)…';
-        try {
-          const r = await fetch(`/api/similar?productId=${pid}&region=${$('region').value}${refresh ? '&refresh=1' : ''}`, { headers: { 'X-Nest-Token': token() } });
-          const body = await r.json();
-          if (!r.ok) throw new Error(body.message || r.statusText);
-          state.similar = body;
-          renderSimilar();
-          log(`Similar: ${body.matches.length} match(es)${body.matches[0] ? `, best #${body.matches[0].id} ${Math.round(body.matches[0].score * 100)}%` : ''}.`);
-          return body;
-        } catch (e) {
-          $('simStatus').textContent = 'Similar lookup failed: ' + e.message;
-          log('Similar lookup failed: ' + e.message);
-          return null;
-        }
-      }
-      // Images of a match, in constant order (front, back…), then other S3 files.
-      function matchImages(m) {
-        const out = []; const seen = new Set();
-        const push = (url, label, from) => { if (url && !seen.has(url)) { seen.add(url); out.push({ url, label, from }); } };
-        m.views.forEach((v, i) => push(v.imageUrl || v.thumbnail, slug(v.displayName || v.name || (i ? 'back' : 'front')).replace(/^print-area-?/, '') || (i ? 'back' : 'front'), 'constant'));
-        if (!out.length) (m.s3 || []).forEach((u, i) => push(u, ['front', 'back', 'left', 'right'][i] || 'image-' + i, 'S3'));
-        return out;
-      }
-      function renderSimilar() {
-        const sim = state.similar; if (!sim) return;
-        const own = sim.own || { views: [], s3: [] };
-        const ownNote = own.views.length ? ` This product already has a constant (${own.views.length} view(s)).` : own.s3.length ? ` This product already has ${own.s3.length} image(s) in S3.` : '';
-        $('simStatus').textContent = (sim.matches.length ? `${sim.matches.length} similar product(s) with images. Click a picture to add one, or "Use these" for all.` : 'No similar product with images found.') + ownNote + (sim.note ? ' ' + sim.note : '');
-        const rows = [];
-        if (own.views.length || own.s3.length) rows.push({ id: sim.target?.id, name: '(this product) ' + (sim.target?.name || ''), score: 1, views: own.views, s3: own.s3, own: true });
-        rows.push(...sim.matches);
-        $('simList').innerHTML = rows.map((m, ri) => {
-          const imgs = matchImages(m);
-          const kind = m.views.length ? (m.views.every((v) => !v.imageUrl && v.thumbnail) ? 'thumbnail' : 'printable-area') : 'S3 only';
-          return `<div class="simrow">
-        <div class="row" style="justify-content:space-between">
-          <span><b>#${m.id}</b> ${esc(m.name)} <span class="badge ${m.score >= 0.6 ? 'ok' : ''}">${Math.round(m.score * 100)}%</span> <span class="muted">${m.views.length} view(s) · ${kind} · ${(m.s3 || []).length} in S3</span></span>
-          <button data-simuse="${ri}" ${imgs.length ? '' : 'disabled'}>Use these (${imgs.length})</button>
-        </div>
-        <div class="thumbs">${imgs.concat((m.s3 || []).filter((u) => !imgs.some((x) => x.url === u)).slice(0, 6).map((u) => ({ url: u, label: 'extra', from: 'S3' })))
-              .map((x) => `<figure data-simimg="${esc(x.url)}" data-simlabel="${esc(x.label === 'extra' ? '' : x.label)}" title="${esc(x.url)}"><img src="${esc(x.url)}" loading="lazy" alt="" /><figcaption>${esc(x.label)} · ${x.from}</figcaption></figure>`).join('')}</div>
-      </div>`;
-        }).join('');
-        $('simList').querySelectorAll('[data-simuse]').forEach((el) => el.onclick = () => reuseMatch(rows[el.dataset.simuse]));
-        $('simList').querySelectorAll('[data-simimg]').forEach((el) => el.onclick = () => reuseImage(el.dataset.simimg, el.dataset.simlabel));
-        styleNote();
-      }
-      async function reuseImage(url, label) {
-        try {
-          const blob = await fetch(proxied(url)).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); });
-          const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-          const lab = label || ['front', 'back', 'left', 'right'][state.images.length] || 'image-' + state.images.length;
-          await addGenerated(dataUrl, lab, url);
-          return true;
-        } catch (e) { log(`Reuse failed (${url}): ${e.message}`); return false; }
-      }
-      async function reuseMatch(m) {
-        let ok = 0;
-        for (const x of matchImages(m)) {
-          if (state.images.some((im) => im.uploadedUrl === x.url)) continue;
-          if (await reuseImage(x.url, x.label)) ok += 1;
-        }
-        log(`Reused ${ok} image(s) from #${m.id}.`);
-        return ok;
-      }
-      $('btnSimRefresh').onclick = () => loadSimilar(true);
 
       const drop = $('drop');
       drop.addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') drop.focus(); });
@@ -1539,13 +1674,12 @@
       /* ---------------- 4. analyze ---------------- */
       let tick = null;
       $('btnAnalyze').onclick = () => analyze();
-      // Fix 3: constants of similar products (≥ 50 % name match, max 2) as house-style examples.
-      // This product's own constant only when ticked (keep off when testing, or Claude just copies it).
-      function referenceIds() {
-        const pid = Number($('productId').value);
-        const ids = (state.similar?.matches || []).filter((m) => m.score >= 0.5 && m.views?.length && m.id !== pid).slice(0, 2).map((m) => m.id);
-        if ($('useOwnConstant')?.checked && state.similar?.own?.views?.length) ids.unshift(pid);
-        return ids;
+      /* Model name shown in step 3: the picked one, else the Claude Code default. */
+      const engineName = () => ($('engine').value === 'codex' ? 'Codex' : 'Claude');
+      function modelLabel() {
+        if ($('engine').value === 'codex') return 'ChatGPT app default';
+        const sel = $('claudeModel');
+        return sel.value ? sel.selectedOptions[0].text.replace(/ \(.*\)$/, '') : `default${state.defaultModel ? `: ${state.defaultModel}` : ''}`;
       }
       async function analyze() {
         if (!state.product) return false;
@@ -1554,28 +1688,55 @@
         state.sentDatasheets = datasheets; // Claude's datasheetIndex refers to this list
         const started = Date.now();
         $('btnAnalyze').disabled = true; $('btnStop').classList.remove('hidden');
-        tick = setInterval(() => { $('anStatus').innerHTML = `<span class="spin"></span> Claude is reading ${datasheets.length} datasheet(s) + ${state.images.length} image(s)… ${Math.round((Date.now() - started) / 1000)}s`; }, 500);
-        log(`Analyze: ${datasheets.length} datasheet(s), ${state.images.length} image(s).`);
+        tick = setInterval(() => { $('anStatus').innerHTML = `<span class="spin"></span> ${engineName()} (${esc(modelLabel())}) is reading ${datasheets.length} datasheet(s) + ${state.images.length} image(s)… ${Math.round((Date.now() - started) / 1000)}s`; }, 500);
+        log(`Analyze: ${datasheets.length} datasheet(s), ${state.images.length} image(s), ${engineName()}${$('engine').value === 'codex' ? '' : ', model: ' + $('claudeModel').selectedOptions[0].text}.`);
         try {
           const r = await fetch('/api/analyze', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              productId: Number($('productId').value), productName: state.product.name || '',
-              flyerType: state.catalog?.type || '', datasheets, extraNotes: $('extraNotes').value.trim(),
+              productId: Number($('productId').value), productName: state.product.name || '', model: $('claudeModel').value, engine: $('engine').value, rulePick: $('rulePick').value,
+              flyerType: state.catalog?.type || '', catalogCategory: state.catalog?.category || '', productCategories: productCategoryNames(state.product), datasheets, extraNotes: $('extraNotes').value.trim(),
               flyerOptions: state.flyerOptions || [], flyerFacts: state.flyerFacts || [],
-              referenceProductIds: referenceIds(),
               images: state.images.map((im) => ({ label: im.label, dataUrl: im.dataUrl, width: im.width, height: im.height })),
             }),
           });
           const body = await r.json();
           if (!r.ok) throw new Error(body.message || r.statusText);
           state.analysis = body;
-          $('anStatus').textContent = `Done in ${Math.round((Date.now() - started) / 1000)}s${body.costUsd ? ` · ≈$${body.costUsd.toFixed(3)} of plan usage` : ''}.`;
-          log(`Claude returned ${body.result.views.length} view(s).`);
+          $('anStatus').textContent = `Done with ${body.model || modelLabel()} in ${Math.round((Date.now() - started) / 1000)}s${body.costUsd ? ` · ≈$${body.costUsd.toFixed(3)} of plan usage` : ''}.`;
+          if (body.rules && body.rules.length) {
+            const fam = body.families || {};
+            const famText = [...(fam.byName || []).map((f) => f + ' (name)'), ...(fam.bySheet || []).filter((f) => !(fam.byName || []).includes(f)).map((f) => f + ' (datasheet)')].join(', ') || 'none';
+            const setText = body.category ? `category "${body.category}"` : 'shared rules (no category matched)';
+            $('anStatus').title = `Rule set: ${setText}, fingerprint ${body.rulesHash}\nFamilies: ${famText}\nRule files used: ${body.rules.join(', ')}`;
+            log(`Rule set: ${setText}, fingerprint ${body.rulesHash}. Families: ${famText}. Files: ${body.rules.join(', ')}.`);
+          }
+          log(`${engineName()} returned ${body.result.views.length} view(s).`);
           renderAnalysis();
-          rebuildFromAnalysis();
+          await rebuildFromAnalysis();
+          await ensureProductThumbnail();
           renderSides();
           $('secResult').classList.remove('hidden');
+          const wantsLayout = (body.result.views || []).some((v) => v.layoutImage);
+          if (wantsLayout && !state.layoutImageReady && state.photos.length) {
+            state.layoutImageReady = true;
+            log('Datasheet draws the print area on the product — drawing that same layout.');
+            const sheet = state.datasheets.find((d) => d.use);
+            const prompt = [
+              'Generate a clean 2D line art image with WHITE fills.',
+              'Draw the face the printable area sits on, seen straight on, so that area can be placed on it. Match the datasheet drawing. Usually that is the front; for a print on a box lid, draw the lid seen straight from above, complete with its front flap and grip tab.',
+              'Draw it UPRIGHT and straight-on, like a front product picture: never tilted, rotated or lying diagonally, even if the datasheet draws it that way.',
+              'Copy the real shape and proportions of the product: use the product drawing on the datasheet (for example "Motivbereich auf Produkt") and the reference photo for the neck, shoulders, body width and closure, and keep the height : width ratio of the stated product size (e.g. height 220 mm, diameter 80 mm). Do not make the product taller or slimmer than that.',
+              'Copy the handle count from the datasheet drawing. One handle in the sheet means one handle. Add a second handle only when that datasheet image itself shows two handles.',
+              'Show a single object only. Never a pair, even if the photo shows two.',
+              'Do not fill any gray box and do not shade the printable area. The print position is added later. Do not write the word layout or any measurements or degree marks.',
+              'No text, labels, or branding. Plain white background. Exactly 1024 × 1024 pixels.',
+            ].join('\n');
+            $('anStatus').textContent = 'Datasheet shows the area on a product drawing — making that background…';
+            const photo = state.photos[state.selectedPhoto] || state.photos[0];
+            const ok = await generateOne('layout', photo, 1, 1, { prompt, datasheetUrl: sheet && sheet.url });
+            if (ok) return analyze();
+          }
           return true;
         } catch (e) {
           $('anStatus').textContent = 'Failed: ' + e.message; log('Analyze failed: ' + e.message);
@@ -1585,6 +1746,25 @@
         }
       }
       $('btnStop').onclick = () => fetch('/api/stop', { method: 'POST' });
+      $('claudeModel').value = localStorage.getItem('wizard-claude-model') || '';
+      $('batchModel').value = $('claudeModel').value;
+      /* Engine: "claude" = Codex draws the images (step 2), Claude reads the datasheets (step 3);
+         "codex" = Codex does both. The two dropdowns (step 3 + batch) are one setting. */
+      function applyEngine() {
+        const codex = $('engine').value === 'codex';
+        document.querySelectorAll('.engName').forEach((el) => { el.textContent = codex ? 'Codex' : 'Claude'; });
+        $('btnAnalyze').textContent = codex ? 'Analyze with Codex' : 'Analyze with Claude';
+        for (const id of ['claudeModel', 'batchModel']) { $(id).disabled = codex; $(id).title = codex ? 'Codex uses the model of your ChatGPT app' : ''; }
+      }
+      $('engine').value = localStorage.getItem('wizard-engine') === 'codex' ? 'codex' : 'claude';
+      $('rulePick').value = localStorage.getItem('wizard-rulepick') === 'name' ? 'name' : 'datasheet';
+      $('rulePick').onchange = () => { localStorage.setItem('wizard-rulepick', $('rulePick').value); log(`Rule pick: ${$('rulePick').value === 'datasheet' ? 'name + options + datasheet (Codex)' : 'name + options only'}.`); };
+      $('engine').onchange = () => { localStorage.setItem('wizard-engine', $('engine').value); applyEngine(); log(`Engine: ${$('engine').value === 'codex' ? 'Codex for all steps' : 'Claude for step 3, Codex for images'}.`); };
+      applyEngine();
+      /* Both dropdowns are one setting. */
+      for (const [from, to] of [['claudeModel', 'batchModel'], ['batchModel', 'claudeModel']]) {
+        $(from).onchange = () => { $(to).value = $(from).value; localStorage.setItem('wizard-claude-model', $(from).value); };
+      }
 
       /* ---------------- run all (with full-page overlay) ---------------- */
       let runAllCancelled = false;
@@ -1598,7 +1778,7 @@
           [1, 2, 3].forEach((i) => { const li = $('roStep' + i); li.className = ''; li.querySelector('.time').textContent = ''; li.querySelector('.ico').textContent = i; });
           $('roStep2').querySelector('.d').textContent = 'waiting'; $('roStep3').querySelector('.d').textContent = 'waiting';
           $('roBar').style.width = '0%';
-          $('roStop').classList.remove('hidden'); $('roClose').classList.add('hidden'); $('roView').classList.add('hidden');
+          $('roStop').classList.remove('hidden'); $('roClose').classList.add('hidden'); $('roView').classList.add('hidden'); $('roContinue').classList.add('hidden');
           $('runOverlay').classList.remove('hidden');
           this.started = Date.now(); this.current = 0;
           clearInterval(this.timer);
@@ -1642,6 +1822,7 @@
           $('roMsg').textContent = msg; $('roMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
           $('roStop').classList.add('hidden'); $('roClose').classList.remove('hidden');
           $('roView').classList.toggle('hidden', !ok);
+          $('roContinue').classList.toggle('hidden', Boolean(ok) || batch.running);
           $('roTotal').textContent = `Total ${this.fmt(Date.now() - this.started)}`;
         },
         thumbs() {
@@ -1650,6 +1831,7 @@
         close() { clearInterval(this.timer); $('runOverlay').classList.add('hidden'); },
       };
       $('roClose').onclick = () => ro.close();
+      $('roContinue').onclick = () => runAll();
       $('roView').onclick = () => { ro.close(); $('secResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
       async function runAll() {
@@ -1665,25 +1847,20 @@
           ro.finish(1, `${state.datasheets.length} datasheet(s), ${state.photos.length} photo(s), ${(state.flyerOptions || []).length} option(s)`);
           if (runAllCancelled) return ro.end('Stopped.', false);
 
-          const best = (state.similar?.matches || [])[0];
-          const minScore = Number($('simMin').value || 60) / 100;
           let made = 0;
-          if ($('simAuto').checked && best && best.score >= minScore && matchImages(best).length) {
-            ro.start(2, `reusing images of #${best.id} ${best.name} (${Math.round(best.score * 100)}% match) — no Codex`);
-            made = await reuseMatch(best);
-            if (!made) return ro.fail(2, 'Could not load the similar product images. Untick "Run all reuses…" in step 3 to use Codex.');
-            ro.finish(2, `${made} image(s) reused from #${best.id} (already on S3)`);
-          } else {
-            if (!state.photos.length) return ro.fail(2, 'No Flyeralarm photo and no similar product — paste the 2D images by hand in step 3, then click Analyze.');
-            const sides = allSides();
-            state.selectedPhoto = 0; renderPhotos();
-            ro.start(2, `${sides.join(', ')} · about 1 min each${best ? ` (best similar #${best.id} only ${Math.round(best.score * 100)}%)` : ''}`);
-            made = await runCodex(sides);
-            if (runAllCancelled) return ro.end(`Stopped after ${made} image(s).`, false);
-            if (!made) return ro.fail(2, 'Codex made no image: ' + $('codexStatus').textContent);
-            const onS3 = state.images.filter((im) => im.uploadedUrl).length;
-            ro.finish(2, `${made} image(s) made · ${onS3} on S3${onS3 < made ? ' — use Retry upload in step 3' : ''}`);
-          }
+          if (!state.photos.length) return ro.fail(2, 'No Flyeralarm photo — paste the 2D images by hand in step 3, then click Analyze.');
+          const sides = allSides();
+          state.selectedPhoto = 0; renderPhotos();
+          ro.start(2, `${sides.join(', ')} · about 1 min each`);
+          const kept = await restoreCheckpoint();
+          const todo = kept ? missingSides().filter((sd) => sides.includes(sd)) : sides;
+          if (kept) log(`Run all: continuing with ${kept} image(s) from the unfinished run.`);
+          made = kept + (todo.length ? await runCodex(todo) : 0);
+          saveCheckpoint();
+          if (runAllCancelled) return ro.end(`Stopped after ${made} image(s).`, false);
+          if (!made) return ro.fail(2, 'Codex made no image: ' + $('codexStatus').textContent);
+          const onS3 = state.images.filter((im) => im.uploadedUrl).length;
+          ro.finish(2, `${made} image(s) made · ${onS3} on S3${onS3 < made ? ' — use Retry upload in step 3' : ''}`);
 
           ro.start(3, `${state.datasheets.filter((d) => d.use).length} datasheet(s) + ${state.images.length} image(s)`);
           if (!(await analyze())) return ro.fail(3, $('anStatus').textContent || 'Analyze failed.');
@@ -1693,13 +1870,15 @@
             $('roStep3').querySelector('.d').textContent = `datasheet needs ${miss.join(', ')} — drawing with Codex, then analyzing again`;
             log(`Run all: datasheet areas need extra side(s): ${miss.join(', ')}.`);
             const extra = await runCodex(miss);
-            made += extra; ro.thumbs();
+            made += extra; ro.thumbs(); saveCheckpoint();
             if (runAllCancelled) return ro.end('Stopped.', false);
             if (extra && !(await analyze())) return ro.fail(3, $('anStatus').textContent || 'Analyze failed.');
           }
           ro.finish(3, `${state.entries.length} view(s) · ${$('anStatus').textContent}`);
+          await saveProductOutput(true, '');
+          localStorage.removeItem(resumeKey());
           ro.end(`Done. ${made} image(s), ${state.entries.length} view(s). Review the constant and preview.`, true);
-          log('Run all: done.');
+          log('Run all: done. Output file updated for this product.');
         } catch (e) {
           ro.fail(ro.current, 'Error: ' + e.message);
         } finally {
@@ -1754,22 +1933,26 @@
         batch.wake?.(); batchMsg('Stopping…');
       };
 
-      async function saveBatchResult(row, ok, msg, attempts) {
+      async function saveProductOutput(ok, msg, extra) {
         const warns = ok ? [...(state.analysis?.serverWarnings || []), ...(state.analysis?.result?.warnings || [])] : [];
         const code = $('code').value;
         if (ok && code.includes(PENDING)) warns.unshift('An image did not upload to S3 (PENDING_UPLOAD in code).');
         const reused = state.images.filter((im) => im.reused).length, fresh = state.images.length - reused;
         const body = {
-          productId: row.pid, productName: state.product?.name || '', ok, code: ok ? code : undefined,
+          productId: Number($('productId').value), productName: state.product?.name || '', ok, code: ok ? code : undefined,
           views: ok ? state.entries.length : undefined, warnings: warns, error: ok ? undefined : msg,
           images: `${fresh ? fresh + ' new' : ''}${fresh && reused ? ' + ' : ''}${reused ? reused + ' reused' : ''}` || '0',
-          durationMs: row.ms, attempts,
+          ...(extra || {}),
         };
+        const r = await fetch('/api/batch-save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.message || r.statusText);
+        if (j.file) $('bFile').textContent = `${j.count ?? ''} saved → ${j.file.split('/').slice(-3).join('/')}`;
+        log(`Output file: product ${body.productId} replaced.`);
+      }
+      async function saveBatchResult(row, ok, msg, attempts) {
         try {
-          const r = await fetch('/api/batch-save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-          const j = await r.json();
-          if (!r.ok) throw new Error(j.message || r.statusText);
-          if (j.file) $('bFile').textContent = `${j.count ?? ''} saved → ${j.file.split('/').slice(-3).join('/')}`;
+          await saveProductOutput(ok, msg, { durationMs: row.ms, attempts });
         } catch (e) { log(`Batch: saving ${row.pid} failed: ${e.message}`); row.note = 'NOT SAVED: ' + e.message; }
       }
 
@@ -1877,7 +2060,7 @@
           const madeThumb = state.images.filter((im) => !im.reused).some((im) => im.style === 'thumb');
           const madeArea = state.images.filter((im) => !im.reused).some((im) => im.style === 'area');
           if (needThumb && madeArea) warns.push('All views are flat / custom size, so the image is only a THUMBNAIL — it should be the gray style. Image style is now auto → thumbnail: click Generate again to redo it in gray.');
-          if (!needThumb && madeThumb) warns.push('A view sits on the image (printable-area image) — it should be white line art, not the gray thumbnail. Image style is now auto → white: click Generate again.');
+          if (!needThumb && madeThumb && !vs.every((v) => !onImage(v) || v.layoutImage)) warns.push('A view sits on the image (printable-area image) — it should be white line art, not the gray thumbnail. Image style is now auto → white: click Generate again.');
         }
         styleNote(); if (state.product) $('prompt').value = codexPrompt(state.product.name);
         $('anWarnings').innerHTML = warns.length ? '<b>Check:</b><ul class="tight">' + warns.map((w) => `<li>${esc(w)}</li>`).join('') + '</ul>' : '';
@@ -1926,20 +2109,50 @@
       // Small narrow areas on objects (pen shaft, powerbank edge, jacket-back text line) stay on the image.
       const STRIP_PRODUCT = /lanyard|schl(ü|ue)sselb(a|ä)nd|b(a|ä|ae)nd(er)?\b|ribbon|tape|gurt|kofferb(a|ä)nd|absperrb(a|ä)nd|satinb(a|ä)nd/i;
       function isStripView(v) {
+        if (FlowRules.isGarmentSpot(v)) return false; // a long sleeve print on a shirt is not a ribbon
         const w = Number(v?.widthMm), h = Number(v?.heightMm);
         if (!(w > 0 && h > 0) || Math.max(w, h) / Math.min(w, h) < STRIP_RATIO) return false;
         return Math.max(w, h) >= 300 || STRIP_PRODUCT.test(state.product?.name || '');
       }
       function onImage(v) { return v?.placement === 'on_image' && !isStripView(v); }
       function viewToEntry(rawView) {
-        const v = { ...rawView, name: plainName(rawView) };
+        const v = { ...rawView, name: plainName(rawView), displayName: FlowRules.shortDisplayName(rawView.displayName) };
         const idx = Number.isInteger(v.imageIndex) && state.images[v.imageIndex] ? v.imageIndex : 0;
         const ref = imageRef(idx);
+        // Layout face drawing: the thumbnail is the clear front picture of the product (rule 28), no extra thumb image.
+        const frontIdx = state.images.findIndex((im) => im.label === 'front' || im.label.startsWith('front-'));
+        const thumbRef = v.layoutImage && frontIdx >= 0 ? imageRef(frontIdx) : ref;
         const guides = { blueLineArea: v.blueLineArea, redLineArea: v.redLineArea, blackLineArea: v.blackLineArea, whiteLineArea: v.whiteLineArea, overlayImage: v.overlayImage };
+        const folding = /schachtel|faltschachtel|folding box|klappdeckel/i.test(`${state.product?.name || ''} ${v.name || ''} ${v.displayName || ''}`);
+        const layers = folding ? FlowRules.foldingLayers(v) : null;
+        const backgroundPaths = layers || v.backgroundPaths;
+        const hasGrayParts = v.backgroundPath || (Array.isArray(backgroundPaths) && backgroundPaths.length);
+        const sheet = hasGrayParts
+          ? { backgroundColor: folding ? '#939598' : (v.backgroundColor || '#939598'), backgroundPath: v.backgroundPath, backgroundPaths }
+          : (!folding && v.sheetFill) ? { backgroundColor: '#FAFAFA', backgroundStrokeColor: v.path ? undefined : '#000000' } : {};
         if (v.placement === 'custom_size') {
-          return clean({ name: v.name, displayName: v.displayName, backgroundColor: '#FAFAFA', backgroundStrokeColor: '#000000', margin: posMargin(v.margin), imageUrl: '', thumbnail: ref });
+          return clean(withShape(v, { name: v.name, displayName: v.displayName, ...sheet, margin: posMargin(v.margin), imageUrl: '', thumbnail: ref, borderRadius: v.borderRadius, path: v.path }));
         }
         const w = Number(v.widthMm), h = Number(v.heightMm);
+        if (FlowRules.isFlagProduct(state.product?.name) && w > 0 && h > 0) {
+          /* Drop-shaped flag: the cloth is the drop outline (v.path, rule 38), and the printable area keeps that path. */
+          const dropPath = FlowRules.isDropFlag(`${state.product?.name || ''} ${v.name || ''}`) && FlowRules.splitFramedPath(v.path) ? v.path : '';
+          const scene = FlowRules.flagScene(w, h, FlowRules.flagPoleSide(v), dropPath);
+          const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(scene.svg);
+          return clean({
+            name: v.name, displayName: v.displayName, imageUrl: svgUrl, thumbnail: ref,
+            left: scene.left, top: scene.top, width: w, height: h, dpi: scene.dpi,
+            rotation: v.rotation || null, path: dropPath || undefined, margin: posMargin(v.margin), ...guides,
+          });
+        }
+        // Datasheet drawing (net, label, sticker, sheet …): the whole drawing is the canvas, lines in drawing mm.
+        if (v.placement !== 'on_image' && v.sheet && Number(v.sheet.widthMm) > 0 && Number(v.sheet.heightMm) > 0 && !isStripView(v)) {
+          const src = (v.sourceDatasheets || []).map((i) => state.sentDatasheets?.[i]?.variantId).filter(Boolean);
+          const variantId = [...new Set(src)].length === 1 ? src[0] : '';
+          const e = FlowRules.sheetEntry(v, { thumbnail: thumbRef, variantId });
+          // Not clean(): it would drop strokeDashArray: [] (solid line), which the sheet style needs.
+          if (e) return Object.fromEntries(Object.entries(e).filter(([, x]) => x !== undefined && x !== null));
+        }
         if (isStripView(v)) {
           // Straight strip, fills ~650 px wide (830 mm → dpi 20, as in 1578), max 500 px tall. Image = thumbnail only.
           return clean({
@@ -1952,29 +2165,66 @@
           const im = state.images[idx]; const iw = im?.width || 1024, ih = im?.height || 1024;
           const b = v.imageBox;
           const bw = b.w * BG_W / iw, bh = b.h * CANVAS_H / ih;
-          const dpi = round2(Math.min(bw * 25.4 / w, bh * 25.4 / h));
-          return clean({
-            name: v.name, displayName: v.displayName, imageUrl: ref, thumbnail: ref,
-            left: Math.round(BG_X + (b.x + b.w / 2) * BG_W / iw), top: Math.round((b.y + b.h / 2) * CANVAS_H / ih),
+          const dpi = round2(FlowRules.textileDpi(FlowRules.boxDpi(w, h, v.rotation, bw, bh), state.product?.name, v));
+          /* Rotated spots: the app rotates around the top-left corner, so left/top is shifted to keep the visible centre on the measured spot. */
+          const anchor = FlowRules.rotatedAnchor(BG_X + (b.x + b.w / 2) * BG_W / iw, (b.y + b.h / 2) * CANVAS_H / ih, Math.round(w * dpi / 25.4), Math.round(h * dpi / 25.4), v.rotation);
+          return clean(withShape(v, {
+            name: v.name, displayName: v.displayName, imageUrl: ref, thumbnail: thumbRef,
+            left: Math.round(anchor.left), top: Math.round(anchor.top),
             width: w, height: h, dpi, rotation: v.rotation || null, rounded: v.rounded || null, borderRadius: v.borderRadius,
-            path: v.path, margin: posMargin(v.margin), ...guides,
-          });
+            path: v.path, margin: posMargin(v.margin), backgroundPaths: FlowRules.zonePaths(v), ...guides,
+          }));
         }
         // flat
         const longest = Math.max(w || 0, h || 0) || 100;
-        return clean({
-          name: v.name, displayName: v.displayName, imageUrl: '', thumbnail: ref,
-          backgroundColor: 'transparent', backgroundStrokeColor: '#000000',
+        return clean(withShape(v, {
+          name: v.name, displayName: v.displayName, imageUrl: '', thumbnail: thumbRef,
+          ...sheet,
+          backgroundColor: sheet.backgroundColor || (v.sheetFill ? '#FAFAFA' : 'transparent'),
+          backgroundStrokeColor: v.path ? undefined : sheet.backgroundStrokeColor,
           width: w || null, height: h || null, dpi: round2(500 * 25.4 / longest),
           rotation: v.rotation || null, rounded: v.rounded || null, borderRadius: v.borderRadius,
           path: v.path, margin: posMargin(v.margin), ...guides,
-        });
+        }));
       }
-      function rebuildFromAnalysis() {
+      function shapeKind(v) { return FlowRules.shapeKind(v); }
+      function withShape(v, entry) { return FlowRules.withShape(v, entry, state.product?.name); }
+      function mergeCustomRoundOval(views) { return FlowRules.mergeCustomRoundOval(views); }
+      async function rebuildFromAnalysis() {
         if (!state.analysis) return;
-        state.entries = state.analysis.result.views.map(viewToEntry);
+        const views = mergeCustomRoundOval(state.analysis.result.views);
+        state.analysis.result.views = views;
+        state.entries = views.map(viewToEntry);
         state.current = Math.min(state.current, Math.max(0, state.entries.length - 1));
         syncCode(); renderTabs(); renderPreview();
+        await uploadFlagBackgrounds();
+      }
+      async function svgToPng(svg, w, h) {
+        const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+        try {
+          const img = await loadImage(url);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          return c.toDataURL('image/png');
+        } finally { URL.revokeObjectURL(url); }
+      }
+      async function uploadFlagBackgrounds() {
+        const urls = [...new Set(state.entries.map((e) => e.imageUrl).filter((u) => String(u).startsWith('data:image/svg')))];
+        for (const [i, url] of urls.entries()) {
+          try {
+            const svg = decodeURIComponent(url.split(',').slice(1).join(','));
+            const png = await svgToPng(svg, 640, 600);
+            const r = await fetch('/api/upload', {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Nest-Token': token() },
+              body: JSON.stringify({ productId: Number($('productId').value), region: $('region').value, label: 'flag-bg-' + i, dataUrl: png }),
+            });
+            const body = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(body.message || r.statusText);
+            state.entries.forEach((e) => { if (e.imageUrl === url) e.imageUrl = body.url; });
+            log(`Flag background ${i + 1} → ${body.url}`);
+          } catch (e) { log('Flag background upload failed: ' + e.message); }
+        }
+        if (urls.length) { syncCode(); renderPreview(); }
       }
 
       /* TS formatting (unquoted keys, single quotes) */
@@ -2108,22 +2358,35 @@
           return;
         }
         const box = areaBox(e);
-        const g = el('g', { transform: e.rotation ? `rotate(${e.rotation} ${box.cx} ${box.cy})` : null }, svg);
-        if (!e.imageUrl && e.backgroundColor) el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: e.backgroundColor === 'transparent' ? '#fff' : e.backgroundColor, stroke: e.backgroundStrokeColor || 'none' }, g);
+        const g = el('g', { transform: e.rotation ? `rotate(${e.rotation} ${box.x} ${box.y})` : null }, svg);
+        if (!e.imageUrl && e.backgroundColor && !e.path) el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: e.backgroundColor === 'transparent' ? '#fff' : e.backgroundColor, stroke: e.backgroundStrokeColor || 'none' }, g);
         const m = e.margin;
         if (m) {
           const s = box.dpi / 25.4;
           el('rect', { x: box.x - (m.left || 0) * s, y: box.y - (m.top || 0) * s, width: box.w + ((m.left || 0) + (m.right || 0)) * s, height: box.h + ((m.top || 0) + (m.bottom || 0)) * s, fill: 'none', stroke: '#f59e0b', 'stroke-dasharray': '2 3' }, g);
+        }
+        // Datasheet-sheet views: gray non-print parts (paths carry the full-drawing frame, so fit to the whole box).
+        if (!e.imageUrl && e.backgroundStrokeColor && e.backgroundStrokeWidth && e.path) el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: e.backgroundColor === 'transparent' ? '#fff' : (e.backgroundColor || '#fff'), stroke: e.backgroundStrokeColor }, g);
+        // Same stacking as the shop editor: first backgroundPaths entry on top, backgroundPath above all of them.
+        const grays = [...(Array.isArray(e.backgroundPaths) ? e.backgroundPaths : [])].reverse();
+        if (e.backgroundPath) grays.push({ path: e.backgroundPath, color: e.backgroundColor });
+        for (const bp of grays) {
+          if (bp?.path && /^M 0 0 L 0 0 M /.test(bp.path)) fitPath(bp.path, box.x, box.y, box.w, box.h, { fill: bp.color || '#E5E5E5', stroke: 'none' }, g);
         }
         const paStyle = { fill: 'rgba(37,99,235,0.10)', stroke: '#1d4ed8', 'stroke-width': 1.5, 'stroke-dasharray': '5 3', class: 'pa', cursor: 'move' };
         if (e.path && /[mzlhvcsqta]/i.test(e.path)) fitPath(e.path, box.x, box.y, box.w, box.h, paStyle, g);
         else if (e.rounded) el('ellipse', { cx: box.cx, cy: box.cy, rx: box.w / 2, ry: box.h / 2, ...paStyle }, g);
         else el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, rx: e.borderRadius ? e.borderRadius * box.dpi / 25.4 : null, ...paStyle }, g);
         drawGuides(e, box, g);
+        const opa = e.overlayPrintableArea;
+        if (opa && opa.width > 0 && opa.height > 0) {
+          const s = box.w / e.width;
+          el('rect', { x: box.x + (opa.left || 0) * s, y: box.y + (opa.top || 0) * s, width: opa.width * s, height: opa.height * s, fill: 'none', stroke: '#0EA5E9', 'stroke-width': 1.5 }, g);
+        }
         const label = el('text', { x: 8, y: 18, 'font-size': 12, fill: '#374151' }, svg);
         label.textContent = `${e.name} · ${e.width}×${e.height} mm · dpi ${e.dpi} · left ${e.left ?? 'auto'} top ${e.top ?? 'auto'} · ${box.w}×${box.h}px`;
         // hit area for drag / wheel
-        const hit = el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: 'transparent', cursor: 'move', transform: e.rotation ? `rotate(${e.rotation} ${box.cx} ${box.cy})` : null }, svg);
+        const hit = el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: 'transparent', cursor: 'move', transform: e.rotation ? `rotate(${e.rotation} ${box.x} ${box.y})` : null }, svg);
         hit.addEventListener('pointerdown', startDrag);
         hit.addEventListener('wheel', (ev) => {
           ev.preventDefault();
@@ -2155,8 +2418,8 @@
             const same = a && b && a.width === b.width && a.height === b.height;
             rows += `<tr><td>${i}</td><td>${esc(a?.name || '—')}<div class="muted">${fmt(a)}</div></td><td>${esc(b?.name || '—')}<div class="muted">${fmt(b)}</div></td><td>${a && b ? (same ? '<span class="badge ok">same size</span>' : '<span class="badge warn">differs</span>') : '<span class="badge">only one side</span>'}</td></tr>`;
           }
-          $('compareBox').innerHTML = `<strong>Compare (reference only)</strong> <span class="muted">Claude: ${state.entries.length} · API: ${api.length}</span>
-        <table style="margin-top:6px"><tr><th>#</th><th>Claude (this wizard)</th><th>API printable-areas-by-product</th><th></th></tr>${rows}</table>`;
+          $('compareBox').innerHTML = `<strong>Compare (reference only)</strong> <span class="muted">Wizard: ${state.entries.length} · API: ${api.length}</span>
+        <table style="margin-top:6px"><tr><th>#</th><th>This wizard</th><th>API printable-areas-by-product</th><th></th></tr>${rows}</table>`;
         } catch (e) { $('compareBox').innerHTML = `<div class="warnbox">Compare failed: ${esc(e.message)}</div>`; }
       };
     })();

@@ -1,9 +1,13 @@
 # Wizard cache and generated batch output
 .cache/
 output/
+evals/
 
 # Dependencies and local junk
 node_modules/
 yarn-error.log
 *.log
 .DS_Store
+
+# Local env
+.env

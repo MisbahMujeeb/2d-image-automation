@@ -1,0 +1,411 @@
+{
+  "productId": 789,
+  "input": {
+    "productId": 789,
+    "productName": "Non Woven Taschen rPET, XXL",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Taschen, Tüten und Beutel",
+    "productCategories": [
+      "Werbeartikel",
+      "Taschen, Tüten und Beutel",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/bed2a21d52a74c81.pdf",
+        "variantId": "346731"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/48b62318a7fccef7.pdf",
+        "variantId": "347274"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Grundfarbe",
+        "values": [
+          "schwarz",
+          "weiß",
+          "hellgrün",
+          "hellblau",
+          "blau",
+          "dunkelblau",
+          "rot",
+          "orange"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Motive",
+        "values": [
+          "nur Vorderseite",
+          "Vorder- und Rückseite gleich",
+          "Vorder- und Rückseite unterschiedlich"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Farbigkeit",
+        "values": [
+          "Vorne 4-farbig Hinten kein druck",
+          "Vorne und Hinten 4-farbig",
+          "Vorne 4-farbig Hinten 4-farbig",
+          "Vorne 1-farbig Hinten kein druck",
+          "Vorne 2-farbig Hinten kein druck",
+          "Vorne 3-farbig Hinten kein druck",
+          "Vorne und Hinten 1-farbig",
+          "Vorne und Hinten 2-farbig",
+          "Vorne und Hinten 3-farbig",
+          "Vorne 1-farbig Hinten 1-farbig",
+          "Vorne 2-farbig Hinten 1-farbig",
+          "Vorne 2-farbig Hinten 2-farbig",
+          "Vorne 3-farbig Hinten 1-farbig",
+          "Vorne 3-farbig Hinten 2-farbig",
+          "Vorne 3-farbig Hinten 3-farbig",
+          "Vorne 4-farbig Hinten 1-farbig",
+          "Vorne 4-farbig Hinten 2-farbig",
+          "Vorne 4-farbig Hinten 3-farbig"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Veredelung",
+        "values": [
+          "Digitaltransferdruck",
+          "Siebdruck"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "45 x 18 x 45 cm",
+      "Digitaldruck (CMYK) oder 1- bis 4-farbiger Siebdruck (Pantone C + Weiß)",
+      "Druckbereich: Digitaldruck 28 x 23 cm, Siebdruck 35 x 35 cm",
+      "Vorderseite bedruckbar",
+      "6 kg Belastbarkeit",
+      "Material: 75 g/m² Non Woven rPET (recycelt)",
+      "verschiedene Grundfarben",
+      "ab 1 Stück erhältlich",
+      "75 g/m² Non Woven rPET (recycelt)"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "layout",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "back",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 789, Non Woven Taschen rPET, XXL, is a Standard product with 350 × 350 mm screen printing and 280 × 230 mm digital printing. The screen-print sheet shows both sides. The digital sheet shows the front, and the product options support a provisional digital back view for CMYK duplex variants.",
+    "areaOptions": [
+      {
+        "option": "Grundfarbe",
+        "changesArea": false,
+        "why": "The base colour leaves the print size, placement and sides unchanged."
+      },
+      {
+        "option": "Motive",
+        "changesArea": true,
+        "why": "The front-only value uses one printed side, while both front-and-back values use two."
+      },
+      {
+        "option": "Farbigkeit",
+        "changesArea": true,
+        "why": "Values with rear printing enable the back view."
+      },
+      {
+        "option": "Veredelung",
+        "changesArea": true,
+        "why": "Digitaltransferdruck uses a 280 × 230 mm area and Siebdruck uses a 350 × 350 mm area."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 346731 has a Siebdruck artwork guide on page 1. Page 2 specifies a 350 × 350 mm print area and Datenformat, shows centred front A and back B placements, and allows different motifs for double-sided printing. It gives no separate bleed or safety distance.",
+        "endFormatMm": {
+          "width": 350,
+          "height": 350
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 347274 has a CMYK Digitaldirektdruck artwork guide on page 1. Page 2 labels 280 × 230 mm as both Datenformat and Endformat and shows one print placement on the bag. It gives no separate bleed or safety distance.",
+        "endFormatMm": {
+          "width": 280,
+          "height": 230
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      }
+    ],
+    "views": [
+      {
+        "name": "front 350 x 350 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "widthMm": 350,
+        "heightMm": 350,
+        "imageBox": {
+          "x": 258,
+          "y": 415,
+          "w": 507,
+          "h": 466
+        },
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Siebdruck"
+            ]
+          }
+        ],
+        "reason": "Sheet 0 shows the square print centred on front A, so the view uses the layout drawing with image 0 as its thumbnail."
+      },
+      {
+        "name": "back 350 x 350 mm",
+        "displayName": "Back",
+        "placement": "on_image",
+        "imageIndex": 2,
+        "widthMm": 350,
+        "heightMm": 350,
+        "imageBox": {
+          "x": 265,
+          "y": 458,
+          "w": 493,
+          "h": 430
+        },
+        "layoutImage": false,
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Siebdruck"
+            ]
+          },
+          {
+            "option": "Motive",
+            "values": [
+              "Vorder- und Rückseite gleich",
+              "Vorder- und Rückseite unterschiedlich"
+            ]
+          },
+          {
+            "option": "Farbigkeit",
+            "values": [
+              "Vorne und Hinten 4-farbig",
+              "Vorne 4-farbig Hinten 4-farbig",
+              "Vorne und Hinten 1-farbig",
+              "Vorne und Hinten 2-farbig",
+              "Vorne und Hinten 3-farbig",
+              "Vorne 1-farbig Hinten 1-farbig",
+              "Vorne 2-farbig Hinten 1-farbig",
+              "Vorne 2-farbig Hinten 2-farbig",
+              "Vorne 3-farbig Hinten 1-farbig",
+              "Vorne 3-farbig Hinten 2-farbig",
+              "Vorne 3-farbig Hinten 3-farbig",
+              "Vorne 4-farbig Hinten 1-farbig",
+              "Vorne 4-farbig Hinten 2-farbig",
+              "Vorne 4-farbig Hinten 3-farbig"
+            ]
+          }
+        ],
+        "reason": "Sheet 0 shows centred back B for double-sided printing and allows different motifs, with image 2 serving as both background and thumbnail."
+      },
+      {
+        "name": "front 280 x 230 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "widthMm": 280,
+        "heightMm": 230,
+        "imageBox": {
+          "x": 309,
+          "y": 504,
+          "w": 406,
+          "h": 306
+        },
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          }
+        ],
+        "reason": "Sheet 1 shows the 280 × 230 mm motif on the bag face, so the view uses the layout drawing with image 0 as its thumbnail."
+      },
+      {
+        "name": "back 280 x 230 mm",
+        "displayName": "Back",
+        "placement": "on_image",
+        "imageIndex": 2,
+        "widthMm": 280,
+        "heightMm": 230,
+        "imageBox": {
+          "x": 315,
+          "y": 541,
+          "w": 394,
+          "h": 283
+        },
+        "layoutImage": false,
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Motive",
+            "values": [
+              "Vorder- und Rückseite gleich",
+              "Vorder- und Rückseite unterschiedlich"
+            ]
+          },
+          {
+            "option": "Farbigkeit",
+            "values": [
+              "Vorne und Hinten 4-farbig",
+              "Vorne 4-farbig Hinten 4-farbig"
+            ]
+          }
+        ],
+        "reason": "The CMYK duplex options imply a back using sheet 1’s 280 × 230 mm size, with image 2 serving as both background and thumbnail."
+      }
+    ],
+    "warnings": [
+      "Confirm that Digitaltransferdruck is available with either listed 4/4 value and that the back uses the same 280 × 230 mm placement as the front. Sheet 1 shows one face, and the product page lists front printing.",
+      "Sheet 1 calls the process Digitaldirektdruck. Its CMYK print area was mapped to Digitaltransferdruck from the supplied option list.",
+      "Both datasheets mark their drawings as out of scale. The pixel boxes use the 450 × 450 mm bag face and the illustrated placement as an approximation. Sheet 0 also says the motif position can vary slightly."
+    ]
+  },
+  "expected": {
+    "category": "bags",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "21. If the datasheet draws the product with the printable area on it: set layoutImage true and placement on_image. imageUrl is the image labeled layout: that background is the front face, so the printable area can be placed on it. imageBox is that area on the front face. The thumbnail is the clear front picture of the product (the image labeled front), not this front-face drawing, and no extra thumbnail image is made (rule 28). The background image has no gray fill. Copy the handle count from the datasheet. Add a second handle only when that image itself shows two handles. Do not set layoutImage when the sheet is only a measured rectangle and has no product drawing. A bag is shown upright and straight-on (like the front image), even when the datasheet draws it tilted or lying diagonally: do not copy that tilt. The print spot then sits on the straight bag with rotation 0, e.g. a rectangle below the zipper is a plain axis-aligned box. Give a rotation only when the print spot itself is turned on the upright bag.",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside.",
+      "31. Bags: prefer a straight, upright, axis-aligned bag. Keep the bag, the layout image and the print spot straight (rotation 0) unless tilting is really necessary, meaning the print spot itself is visibly turned on the upright bag and a straight box would not cover it. A tilted datasheet drawing, a diagonal zipper or a belt lying slanted is not a reason to tilt. When in doubt, do not tilt."
+    ],
+    "constant": [
+      "789: [",
+      "  // only for: Veredelung = Siebdruck",
+      "  {",
+      "    name: 'front 350 x 350 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:layout',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 380,",
+      "    width: 350,",
+      "    height: 350,",
+      "    dpi: 19.82,",
+      "  },",
+      "  // only for: Veredelung = Siebdruck; Motive = Vorder- und Rückseite gleich / Vorder- und Rückseite unterschiedlich; Farbigkeit = Vorne und Hinten 4-farbig / Vorne 4-farbig Hinten 4-farbig / Vorne und Hinten 1-farbig / Vorne und Hinten 2-farbig / Vorne und Hinten 3-farbig / Vorne 1-farbig Hinten 1-farbig / Vorne 2-farbig Hinten 1-farbig / Vorne 2-farbig Hinten 2-farbig / Vorne 3-farbig Hinten 1-farbig / Vorne 3-farbig Hinten 2-farbig / Vorne 3-farbig Hinten 3-farbig / Vorne 4-farbig Hinten 1-farbig / Vorne 4-farbig Hinten 2-farbig / Vorne 4-farbig Hinten 3-farbig",
+      "  {",
+      "    name: 'back 350 x 350 mm',",
+      "    displayName: 'Back',",
+      "    imageUrl: 'PENDING_UPLOAD:back',",
+      "    thumbnail: 'PENDING_UPLOAD:back',",
+      "    left: 400,",
+      "    top: 394,",
+      "    width: 350,",
+      "    height: 350,",
+      "    dpi: 18.28,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck",
+      "  {",
+      "    name: 'front 280 x 230 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:layout',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 385,",
+      "    width: 280,",
+      "    height: 230,",
+      "    dpi: 19.8,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Motive = Vorder- und Rückseite gleich / Vorder- und Rückseite unterschiedlich; Farbigkeit = Vorne und Hinten 4-farbig / Vorne 4-farbig Hinten 4-farbig",
+      "  {",
+      "    name: 'back 280 x 230 mm',",
+      "    displayName: 'Back',",
+      "    imageUrl: 'PENDING_UPLOAD:back',",
+      "    thumbnail: 'PENDING_UPLOAD:back',",
+      "    left: 400,",
+      "    top: 400,",
+      "    width: 280,",
+      "    height: 230,",
+      "    dpi: 18.31,",
+      "  },",
+      "],"
+    ]
+  }
+}

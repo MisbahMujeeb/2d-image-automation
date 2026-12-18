@@ -1,0 +1,457 @@
+{
+  "productId": 1203,
+  "input": {
+    "productId": 1203,
+    "productName": "Beechfield Snapback Caps",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Promotionkleidung",
+    "productCategories": [
+      "Kleidung & Textilien",
+      "Promotionkleidung",
+      "Caps",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/176cd6046e90930c.pdf",
+        "variantId": "419841"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/dd69efa9e0a1d09a.pdf",
+        "variantId": "419844"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/dbd2c285a09fb50f.pdf",
+        "variantId": "419845"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/c69d52fc3bcf255a.pdf",
+        "variantId": "424386"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Grundfarbe",
+        "values": [
+          "schwarz",
+          "navy",
+          "beige",
+          "pastellblau",
+          "pastellgelb",
+          "pastellmint",
+          "pastellpink",
+          "Snapback Rapper schwarz/rot",
+          "Snapback Rapper schwarz/grau",
+          "Snapback Rapper schwarz",
+          "Snapback Rapper schwarz/blau",
+          "Snapback Rapper schwarz/gelb",
+          "Snapback Rapper navy",
+          "Snapback Rapper rot",
+          "Snapback Rapper grau",
+          "Snapback Rapper weiß",
+          "Snapback Rapper grün",
+          "schwarz/grau",
+          "schwarz/schwarz",
+          "navy/beige",
+          "grün/beige",
+          "Vintage Sand",
+          "Vintage Orange",
+          "Vintage Light Denim",
+          "Vintage Red",
+          "Vintage Blau",
+          "Heritage Cord navy",
+          "Heritage Cord olive",
+          "Heritage Cord camel",
+          "Heritage Cord schwarz",
+          "camel",
+          "rosa",
+          "lavendel",
+          "sand",
+          "rot",
+          "olive",
+          "grün",
+          "peach"
+        ],
+        "source": "variants"
+      },
+      {
+        "name": "Platzierung 1",
+        "values": [
+          "3D-Stick vorne",
+          "Stick vorne",
+          "Stick seitlich rechts",
+          "Stick seitlich links",
+          "Stick hinten"
+        ],
+        "source": "variants"
+      },
+      {
+        "name": "Platzierung 2",
+        "values": [
+          "Stick hinten",
+          "Stick seitlich links",
+          "Stick seitlich rechts",
+          "keine weitere Veredelung",
+          "3D-Stick vorne",
+          "Stick vorne"
+        ],
+        "source": "variants"
+      },
+      {
+        "name": "Ausführung",
+        "values": [
+          "Beechfield Dad Caps",
+          "Beechfield Rapper Caps",
+          "Beechfield Snapback Caps",
+          "Low Profil Brushed Cotton Cap",
+          "Low Profil Vintage Cap",
+          "Heritage Cord Caps",
+          "Faux Suede 6 Panel Caps"
+        ],
+        "source": "variants"
+      }
+    ],
+    "flyerFacts": [
+      "Einheitsgröße",
+      "Modelle: Cotton Caps, Dad Caps, Low Profile Vintage Caps, Heritage Cord Cap, Faux Suede Cap, Contrast Peak Low Profile Vintage Cap",
+      "mit stufenlos einstellbarem Metall-Verschluss",
+      "Stick (vorne, hinten, seitlich) oder 3D-Stick (vorne)",
+      "Stickbereich Vorderseite: 10 x 5 cm",
+      "Stickbereich Rückseite: 10 x 3 cm",
+      "Stickbereich seitlich: 5 x 3 cm",
+      "verschiedene Grundfarben",
+      "abgesteppte Belüftungs-Ösen",
+      "ab 1 Stück erhältlich",
+      "100% Baumwolle",
+      "Handwäsche"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "back",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "left",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "right",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 1203, Beechfield Snapback Caps, is a Standard product with four embroidery views. Flat and 3D embroidery share the 100 × 50 mm front area. Flat embroidery also supports a 100 × 30 mm back area and separate 50 × 30 mm areas on the wearer’s left and right sides. Datasheets 0 and 2 specify one or two embroidery areas per order, with one artwork file per area.",
+    "areaOptions": [
+      {
+        "option": "Grundfarbe",
+        "changesArea": false,
+        "why": "Selects the cap colour."
+      },
+      {
+        "option": "Platzierung 1",
+        "changesArea": true,
+        "why": "Selects the first embroidery position and its corresponding artwork size."
+      },
+      {
+        "option": "Platzierung 2",
+        "changesArea": true,
+        "why": "Selects a second embroidery position and its corresponding artwork size, or leaves it unused with 'keine weitere Veredelung'."
+      },
+      {
+        "option": "Ausführung",
+        "changesArea": false,
+        "why": "Selects the cap model. The supplied findings specify the same embroidery dimensions by position across the documented variants."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 419841. Page 2 specifies 100 × 50 mm for front 3D embroidery. Page 4 specifies 100 × 50 mm for flat embroidery on the front, 100 × 30 mm on the back and 50 × 30 mm on either side. The dimensions are labelled maximum artwork size (Datenformat). One or two embroidery areas can be ordered, with one artwork file per area.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 419844. Page 2 specifies a 100 × 50 mm maximum artwork size (Datenformat) for front 3D embroidery and shows a sample front logo.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 2,
+        "summary": "Variant 419845. Page 3 specifies maximum artwork sizes (Datenformat) for flat embroidery of 100 × 50 mm on the front, 100 × 30 mm on the back and 50 × 30 mm on either side. One or two embroidery areas can be ordered, with one artwork file per area.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 3,
+        "summary": "Variant 424386. Page 2 specifies 100 × 50 mm for flat embroidery on the front, 100 × 30 mm on the back and 50 × 30 mm on either side. Page 4 specifies 100 × 50 mm for front 3D embroidery. Both diagrams label A as Datenformat and Endformat for the indicated areas.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      }
+    ],
+    "views": [
+      {
+        "name": "Front 100 x 50 mm",
+        "displayName": "Front",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "imageBox": {
+          "x": 312,
+          "y": 370,
+          "w": 400,
+          "h": 200
+        },
+        "widthMm": 100,
+        "heightMm": 50,
+        "rotation": 0,
+        "margin": null,
+        "layoutImage": false,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "3D-Stick vorne",
+              "Stick vorne"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "3D-Stick vorne",
+              "Stick vorne"
+            ]
+          }
+        ],
+        "reason": "Datasheets 0–3 support the shared front area, centred on the front drawing, which also serves as its thumbnail."
+      },
+      {
+        "name": "Back 100 x 30 mm",
+        "displayName": "Back",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "imageBox": {
+          "x": 312,
+          "y": 390,
+          "w": 400,
+          "h": 120
+        },
+        "widthMm": 100,
+        "heightMm": 30,
+        "rotation": 0,
+        "margin": null,
+        "layoutImage": false,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          2,
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Stick hinten"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Stick hinten"
+            ]
+          }
+        ],
+        "reason": "Datasheets 0, 2 and 3 show a rear embroidery area, placed above the closure opening on the back drawing, which also serves as its thumbnail."
+      },
+      {
+        "name": "Left side 50 x 30 mm",
+        "displayName": "Left side",
+        "placement": "on_image",
+        "imageIndex": 2,
+        "imageBox": {
+          "x": 532,
+          "y": 450,
+          "w": 200,
+          "h": 120
+        },
+        "widthMm": 50,
+        "heightMm": 30,
+        "rotation": 0,
+        "margin": null,
+        "layoutImage": false,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          2,
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Stick seitlich links"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Stick seitlich links"
+            ]
+          }
+        ],
+        "reason": "Datasheets 0, 2 and 3 support embroidery on the wearer’s left side, placed below the eyelet on the left profile drawing, which also serves as its thumbnail."
+      },
+      {
+        "name": "Right side 50 x 30 mm",
+        "displayName": "Right side",
+        "placement": "on_image",
+        "imageIndex": 3,
+        "imageBox": {
+          "x": 292,
+          "y": 450,
+          "w": 200,
+          "h": 120
+        },
+        "widthMm": 50,
+        "heightMm": 30,
+        "rotation": 0,
+        "margin": null,
+        "layoutImage": false,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          2,
+          3
+        ],
+        "optionTags": [
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Stick seitlich rechts"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Stick seitlich rechts"
+            ]
+          }
+        ],
+        "reason": "Datasheets 0, 2 and 3 support embroidery on the wearer’s right side, placed below the eyelet on the right profile drawing, which also serves as its thumbnail."
+      }
+    ],
+    "warnings": [
+      "Datasheets 0–2 describe the dimensions as maximum artwork sizes, and datasheet 3 labels the same areas as both Datenformat and Endformat. The supplied extracts specify neither bleed nor a separate safety distance.",
+      "The image boxes are visual estimates from the attached 1024 × 1024 drawings, with horizontal alignment assumed for all four areas. Confirm placement and rotation against the original embroidery diagrams or a production proof, especially the rear clearance above the closure. The extracted findings describe the datasheet illustrations as schematic.",
+      "The supplied findings contain no model-specific placement or size differences. Confirm placement and clearance if the same drawings are used to preview other cap models under Ausführung."
+    ]
+  },
+  "expected": {
+    "category": "headwear",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "13. Placement options: if an option lists print positions (e.g. Platzierung / Druckposition / Veredelungsbereich: Front, Seite links, Seite rechts, Rückseite, Schirm, Verschluss), make ONE view per position value the datasheet supports — left and right are separate views even when they have the same size. Also make one view per distinct size the datasheets give for a position.",
+      "   - Every cap position (front panel, side left, side right, back, visor/brim, strap, fold-up cuff of a beanie) is placement on_image with an imageBox. Left and right side boxes go on the \"left\" / \"right\" side images. Left/right are the wearer's sides unless the datasheet says otherwise.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "24. Rotated spots (anything the datasheet draws at an angle, e.g. a side panel or a curved visor print): rotation = degrees, clockwise positive, that turn the datasheet width × height rectangle into the drawn spot (0 = width runs left-right on the image, 90 = width runs top-bottom). imageBox = the area the rotated spot covers on the image: its axis-aligned bounding rectangle as drawn, measured on the image. Never give the unrotated box; the code works out the scale from your box.",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside."
+    ],
+    "constant": [
+      "1203: [",
+      "  // only for: Platzierung 1 = 3D-Stick vorne / Stick vorne; Platzierung 2 = 3D-Stick vorne / Stick vorne",
+      "  {",
+      "    name: 'Front 100 x 50 mm',",
+      "    displayName: 'Front',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 275,",
+      "    width: 100,",
+      "    height: 50,",
+      "    dpi: 59.53,",
+      "  },",
+      "  // only for: Platzierung 1 = Stick hinten; Platzierung 2 = Stick hinten",
+      "  {",
+      "    name: 'Back 100 x 30 mm',",
+      "    displayName: 'Back',",
+      "    imageUrl: 'PENDING_UPLOAD:back',",
+      "    thumbnail: 'PENDING_UPLOAD:back',",
+      "    left: 400,",
+      "    top: 264,",
+      "    width: 100,",
+      "    height: 30,",
+      "    dpi: 59.53,",
+      "  },",
+      "  // only for: Platzierung 1 = Stick seitlich links; Platzierung 2 = Stick seitlich links",
+      "  {",
+      "    name: 'Left side 50 x 30 mm',",
+      "    displayName: 'Left side',",
+      "    imageUrl: 'PENDING_UPLOAD:left',",
+      "    thumbnail: 'PENDING_UPLOAD:left',",
+      "    left: 475,",
+      "    top: 299,",
+      "    width: 50,",
+      "    height: 30,",
+      "    dpi: 59.53,",
+      "  },",
+      "  // only for: Platzierung 1 = Stick seitlich rechts; Platzierung 2 = Stick seitlich rechts",
+      "  {",
+      "    name: 'Right side 50 x 30 mm',",
+      "    displayName: 'Right side',",
+      "    imageUrl: 'PENDING_UPLOAD:right',",
+      "    thumbnail: 'PENDING_UPLOAD:right',",
+      "    left: 325,",
+      "    top: 299,",
+      "    width: 50,",
+      "    height: 30,",
+      "    dpi: 59.53,",
+      "  },",
+      "],"
+    ]
+  }
+}

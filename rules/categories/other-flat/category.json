@@ -1,0 +1,10 @@
+{
+  "description": "Other flat products: coasters, notebooks, seat elements, deck chairs, floor mats. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 90,
+  "productCategory": "^(Getränkeuntersetzer|Notizbücher, Notizhefte|Blöcke|Haftnotizen|Sitzelemente und Möbel|Liegestühle|Sitzsäcke|Bodenbeläge|Platzsets)$",
+  "examples": [
+    162,
+    3117,
+    3104
+  ]
+}

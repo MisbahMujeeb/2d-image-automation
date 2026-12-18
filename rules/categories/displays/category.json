@@ -1,0 +1,10 @@
+{
+  "description": "Roll-ups, trade-show walls and counters, pavilions, customer stoppers. Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 50,
+  "productCategory": "^(Werbedisplays|Roll-Ups|Kundenstopper|Messetheken|Messewände|Messestand|Boxen und Aufsteller|Werbesäulen|Prospekthalter|Pavillons)$",
+  "examples": [
+    44,
+    45,
+    47
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "description": "Display products that only carry the generic parent category Werbetechnik (POS displays, wooden boxes, decor). Own rule files on top of the shared core; editing them changes only this category.",
+  "priority": 96,
+  "productCategory": "^Werbetechnik$"
+}

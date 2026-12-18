@@ -1,0 +1,1025 @@
+{
+  "productId": 427,
+  "input": {
+    "productId": 427,
+    "productName": "Slim Fit Hemden Seidensticker",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Promotionkleidung",
+    "productCategories": [
+      "Kleidung & Textilien",
+      "Promotionkleidung",
+      "Hemden",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/8a1a545058da5a4f.pdf",
+        "variantId": "240492"
+      },
+      {
+        "url": "https://www.flyeralarm.com/sheets/de_wl/jh_textil_kombi_hmd-bl_td.pdf",
+        "variantId": "240573"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Grundfarbe",
+        "values": [
+          "weiß",
+          "natur",
+          "schwarz",
+          "hellblau",
+          "anthrazit"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Veredelung",
+        "values": [
+          "Digitaltransferdruck",
+          "Stick"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Platzierung 1",
+        "values": [
+          "Vorderseite linke Brust",
+          "Vorderseite rechte Brust",
+          "Vorderseite unten links",
+          "Vorderseite unten rechts",
+          "Rückseite im Nacken",
+          "Kragen links",
+          "Kragen rechts",
+          "Manschette links",
+          "Manschette rechts",
+          "Rückseite mittig"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Platzierung 2",
+        "values": [
+          "Vorderseite rechte Brust",
+          "Vorderseite unten links",
+          "Vorderseite unten rechts",
+          "Rückseite im Nacken",
+          "Kragen links",
+          "Kragen rechts",
+          "Manschette links",
+          "Manschette rechts",
+          "keine weitere Veredelung",
+          "Vorderseite linke Brust",
+          "Rückseite mittig"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "Seidensticker Schwarze Rose | Tailored",
+      "Kent-Kragen und weitenverstellbare Kombimanschette",
+      "atmungsaktiv",
+      "bügelfrei",
+      "Größen 37 – 46",
+      "erhältlich in 5 Farben",
+      "2 Positionen bedruck- oder bestickbar",
+      "100 % Baumwolle"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "left",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "right",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "back",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "collar-left",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "collar-right",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "cuff-left",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "cuff-right",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "layout",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 427 is a standard Seidensticker slim-fit shirt with up to two decoration positions. The 15 views cover the supported positions, sizes, and cuff orientations for Digitaltransferdruck and Stick. Each position can match either placement slot, subject to the view's Veredelung tag.",
+    "areaOptions": [
+      {
+        "option": "Grundfarbe",
+        "changesArea": false,
+        "why": "Shirt color leaves the decoration positions and dimensions unchanged."
+      },
+      {
+        "option": "Veredelung",
+        "changesArea": true,
+        "why": "The method changes the lower-front and nape dimensions and the illustrated cuff orientation. Digitaltransferdruck also supports the center back."
+      },
+      {
+        "option": "Platzierung 1",
+        "changesArea": true,
+        "why": "This option selects the first decoration position on the shirt."
+      },
+      {
+        "option": "Platzierung 2",
+        "changesArea": true,
+        "why": "This option selects the second decoration position or omits it with keine weitere Veredelung."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 240492, Stick. Page 1 gives embroidery artwork requirements. Page 2 specifies 100 × 100 mm on either chest, 80 × 50 mm on either lower front or at the nape, and 80 × 25 mm on either collar or cuff. Page 3 shows the garment placements, including a vertical cuff motif. The 30 × 30 mm pocket area is conditional on a shirt with a chest pocket.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 240573, Digitaltransferdruck. Page 1 gives transfer artwork requirements. Page 2 specifies 100 × 100 mm on either chest, 100 × 50 mm on either lower front or at the nape, and 250 × 150 mm at the center back. Page 3 shows 80 × 25 mm on either collar or cuff, with the cuff motif running across the band. The 80 × 80 mm pocket area is conditional on a shirt with a chest pocket. The sheet labels each artwork size as both Datenformat and Endformat.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      }
+    ],
+    "views": [
+      {
+        "name": "left chest 100 x 100 mm",
+        "displayName": "Left chest",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 100,
+        "heightMm": 100,
+        "imageBox": {
+          "x": 557,
+          "y": 240,
+          "w": 114,
+          "h": 114
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck",
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Vorderseite linke Brust"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Vorderseite linke Brust"
+            ]
+          }
+        ],
+        "reason": "Both sheets specify the same square on the wearer's left chest, and the front drawing doubles as the thumbnail."
+      },
+      {
+        "name": "right chest 100 x 100 mm",
+        "displayName": "Right chest",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 100,
+        "heightMm": 100,
+        "imageBox": {
+          "x": 353,
+          "y": 240,
+          "w": 114,
+          "h": 114
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck",
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Vorderseite rechte Brust"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Vorderseite rechte Brust"
+            ]
+          }
+        ],
+        "reason": "Both sheets specify the same square on the wearer's right chest, and the front drawing doubles as the thumbnail."
+      },
+      {
+        "name": "lower front left 80 x 50 mm",
+        "displayName": "Lower left",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 80,
+        "heightMm": 50,
+        "imageBox": {
+          "x": 556,
+          "y": 836,
+          "w": 92,
+          "h": 58
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Vorderseite unten links"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Vorderseite unten links"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 places the 80 × 50 mm embroidery area on the wearer's lower-left front, and the front drawing doubles as the thumbnail."
+      },
+      {
+        "name": "lower front left 100 x 50 mm",
+        "displayName": "Lower left",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 100,
+        "heightMm": 50,
+        "imageBox": {
+          "x": 544,
+          "y": 836,
+          "w": 116,
+          "h": 58
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Vorderseite unten links"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Vorderseite unten links"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 places the 100 × 50 mm transfer area on the wearer's lower-left front, and the front drawing doubles as the thumbnail."
+      },
+      {
+        "name": "lower front right 80 x 50 mm",
+        "displayName": "Lower right",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 80,
+        "heightMm": 50,
+        "imageBox": {
+          "x": 376,
+          "y": 836,
+          "w": 92,
+          "h": 58
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Vorderseite unten rechts"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Vorderseite unten rechts"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 places the 80 × 50 mm embroidery area on the wearer's lower-right front, and the front drawing doubles as the thumbnail."
+      },
+      {
+        "name": "lower front right 100 x 50 mm",
+        "displayName": "Lower right",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 100,
+        "heightMm": 50,
+        "imageBox": {
+          "x": 364,
+          "y": 836,
+          "w": 116,
+          "h": 58
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Vorderseite unten rechts"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Vorderseite unten rechts"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 places the 100 × 50 mm transfer area on the wearer's lower-right front, and the front drawing doubles as the thumbnail."
+      },
+      {
+        "name": "back neck 80 x 50 mm",
+        "displayName": "Back neck",
+        "placement": "on_image",
+        "imageIndex": 3,
+        "widthMm": 80,
+        "heightMm": 50,
+        "imageBox": {
+          "x": 466,
+          "y": 115,
+          "w": 92,
+          "h": 58
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Rückseite im Nacken"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Rückseite im Nacken"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 places the 80 × 50 mm embroidery area below the back collar, and the back drawing doubles as the thumbnail."
+      },
+      {
+        "name": "back neck 100 x 50 mm",
+        "displayName": "Back neck",
+        "placement": "on_image",
+        "imageIndex": 3,
+        "widthMm": 100,
+        "heightMm": 50,
+        "imageBox": {
+          "x": 454,
+          "y": 115,
+          "w": 116,
+          "h": 58
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Rückseite im Nacken"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Rückseite im Nacken"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 places the 100 × 50 mm transfer area below the back collar, and the back drawing doubles as the thumbnail."
+      },
+      {
+        "name": "collar left 80 x 25 mm",
+        "displayName": "Collar left",
+        "placement": "on_image",
+        "imageIndex": 4,
+        "widthMm": 80,
+        "heightMm": 25,
+        "imageBox": {
+          "x": 531,
+          "y": 311,
+          "w": 223,
+          "h": 315
+        },
+        "rotation": -63,
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck",
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Kragen links"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Kragen links"
+            ]
+          }
+        ],
+        "reason": "Both sheets specify an 80 × 25 mm strip angled along the collar leaf, and the left collar drawing doubles as the thumbnail."
+      },
+      {
+        "name": "collar right 80 x 25 mm",
+        "displayName": "Collar right",
+        "placement": "on_image",
+        "imageIndex": 5,
+        "widthMm": 80,
+        "heightMm": 25,
+        "imageBox": {
+          "x": 270,
+          "y": 311,
+          "w": 223,
+          "h": 315
+        },
+        "rotation": 63,
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0,
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck",
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Kragen rechts"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Kragen rechts"
+            ]
+          }
+        ],
+        "reason": "Both sheets specify an 80 × 25 mm strip angled along the collar leaf, and the right collar drawing doubles as the thumbnail."
+      },
+      {
+        "name": "cuff left vertical 80 x 25 mm",
+        "displayName": "Cuff left",
+        "placement": "on_image",
+        "imageIndex": 6,
+        "widthMm": 80,
+        "heightMm": 25,
+        "imageBox": {
+          "x": 489,
+          "y": 813,
+          "w": 40,
+          "h": 128
+        },
+        "rotation": 90,
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Manschette links"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Manschette links"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 shows the embroidery strip running vertically below the buttons, and the left cuff drawing doubles as the thumbnail."
+      },
+      {
+        "name": "cuff left horizontal 80 x 25 mm",
+        "displayName": "Cuff left",
+        "placement": "on_image",
+        "imageIndex": 6,
+        "widthMm": 80,
+        "heightMm": 25,
+        "imageBox": {
+          "x": 440,
+          "y": 842,
+          "w": 128,
+          "h": 40
+        },
+        "rotation": 0,
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Manschette links"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Manschette links"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 shows the transfer strip running across the cuff band, and the left cuff drawing doubles as the thumbnail."
+      },
+      {
+        "name": "cuff right vertical 80 x 25 mm",
+        "displayName": "Cuff right",
+        "placement": "on_image",
+        "imageIndex": 7,
+        "widthMm": 80,
+        "heightMm": 25,
+        "imageBox": {
+          "x": 495,
+          "y": 813,
+          "w": 40,
+          "h": 128
+        },
+        "rotation": 90,
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Stick"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Manschette rechts"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Manschette rechts"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 shows the embroidery strip running vertically below the buttons, and the right cuff drawing doubles as the thumbnail."
+      },
+      {
+        "name": "cuff right horizontal 80 x 25 mm",
+        "displayName": "Cuff right",
+        "placement": "on_image",
+        "imageIndex": 7,
+        "widthMm": 80,
+        "heightMm": 25,
+        "imageBox": {
+          "x": 456,
+          "y": 842,
+          "w": 128,
+          "h": 40
+        },
+        "rotation": 0,
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Manschette rechts"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Manschette rechts"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 shows the transfer strip running across the cuff band, and the right cuff drawing doubles as the thumbnail."
+      },
+      {
+        "name": "center back 250 x 150 mm",
+        "displayName": "Center back",
+        "placement": "on_image",
+        "imageIndex": 3,
+        "widthMm": 250,
+        "heightMm": 150,
+        "imageBox": {
+          "x": 362,
+          "y": 203,
+          "w": 300,
+          "h": 180
+        },
+        "margin": null,
+        "sheetFill": false,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Veredelung",
+            "values": [
+              "Digitaltransferdruck"
+            ]
+          },
+          {
+            "option": "Platzierung 1",
+            "values": [
+              "Rückseite mittig"
+            ]
+          },
+          {
+            "option": "Platzierung 2",
+            "values": [
+              "Rückseite mittig"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 shows a 250 × 150 mm transfer area centered across the upper back, and the back drawing doubles as the thumbnail."
+      }
+    ],
+    "warnings": [
+      "Both datasheets use illustrations that are out of scale and provide no registration offsets. The image boxes and collar angles are estimates on the supplied line art. Verify exact placement against a production proof for the selected shirt size.",
+      "The cuff diagrams show different orientations for the same nominal 80 × 25 mm area. The transfer strip was aligned to the horizontal cuff band in the line art, and the embroidery strip was placed vertically. Verify both orientations and button clearance on a production proof.",
+      "The generic sheets include a conditional chest-pocket area. The product drawing has no pocket and neither placement option offers one, so the pocket area is excluded."
+    ]
+  },
+  "expected": {
+    "category": "textile",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "13. Placement options: if an option lists print positions (e.g. Platzierung / Druckposition / Veredelungsbereich: Vorderseite, Rückseite, linke Brust, rechte Brust, Ärmel links, Ärmel rechts, Nacken, Manschette links/rechts, …), make ONE view per position value the datasheet supports — left and right are separate views even when they have the same size. Also make one view per distinct size the datasheets give for a position.",
+      "   - Every garment position (sleeve, collar, chest, back, hood, leg, pocket) is placement on_image with an imageBox. Left and right sleeve boxes go on the \"left\" / \"right\" side images. Left/right are the wearer's sides unless the datasheet says otherwise.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "24. Rotated spots (sleeve lengthwise, collar, anything the datasheet draws at an angle): rotation = degrees, clockwise positive, that turn the datasheet width × height rectangle into the drawn spot (0 = width runs left-right on the image, 90 = width runs top-bottom). imageBox = the area the rotated spot covers on the image: its axis-aligned bounding rectangle as drawn, measured on the image. A strip running down a sleeve is a tall narrow box covering the whole strip, from where it starts to where it ends. Never give the unrotated box; the code works out the scale from your box.",
+      "25. Collar (Collar, Kragen, collar leaf): the 2D images may include zoomed close-ups of one collar leaf, labeled \"collar-left\" and \"collar-right\" (the wearer's left and right collar). Put every left collar view on \"collar-left\" and every right collar view on \"collar-right\" (imageIndex) and give imageBox on that close-up, so the small collar spot is placed on a large collar instead of on the whole garment. Rotation and imageBox follow rule 24. A collar view with no side goes on \"collar-left\". If the needed collar image is missing, use the front image and add a warning that a zoomed collar image is missing.",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "27. Cuff (Manschette, cuff): the 2D images may include zoomed close-ups of one cuff, labeled \"cuff-left\" and \"cuff-right\" (the wearer's left and right sleeve). Put every left cuff view on \"cuff-left\" and every right cuff view on \"cuff-right\" (imageIndex) and give imageBox on that close-up. The cuff print spot is the narrow rectangle on the cuff band, usually below the buttons and clear of the button row and the cuff edge. Rotation follows rule 24 (usually 0). A cuff view with no side goes on \"cuff-left\". If the needed cuff image is missing, use the front image and add a warning that a zoomed cuff image is missing.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside."
+    ],
+    "constant": [
+      "427: [",
+      "  // only for: Platzierung 1 = Vorderseite linke Brust; Platzierung 2 = Vorderseite linke Brust",
+      "  {",
+      "    name: 'left chest 100 x 100 mm',",
+      "    displayName: 'Left chest',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 464,",
+      "    top: 174,",
+      "    width: 100,",
+      "    height: 100,",
+      "    dpi: 17.81,",
+      "  },",
+      "  // only for: Platzierung 1 = Vorderseite rechte Brust; Platzierung 2 = Vorderseite rechte Brust",
+      "  {",
+      "    name: 'right chest 100 x 100 mm',",
+      "    displayName: 'Right chest',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 336,",
+      "    top: 174,",
+      "    width: 100,",
+      "    height: 100,",
+      "    dpi: 17.81,",
+      "  },",
+      "  // only for: Veredelung = Stick; Platzierung 1 = Vorderseite unten links; Platzierung 2 = Vorderseite unten links",
+      "  {",
+      "    name: 'lower front left 80 x 50 mm',",
+      "    displayName: 'Lower left',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 456,",
+      "    top: 507,",
+      "    width: 80,",
+      "    height: 50,",
+      "    dpi: 18.13,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Platzierung 1 = Vorderseite unten links; Platzierung 2 = Vorderseite unten links",
+      "  {",
+      "    name: 'lower front left 100 x 50 mm',",
+      "    displayName: 'Lower left',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 456,",
+      "    top: 507,",
+      "    width: 100,",
+      "    height: 50,",
+      "    dpi: 18.13,",
+      "  },",
+      "  // only for: Veredelung = Stick; Platzierung 1 = Vorderseite unten rechts; Platzierung 2 = Vorderseite unten rechts",
+      "  {",
+      "    name: 'lower front right 80 x 50 mm',",
+      "    displayName: 'Lower right',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 344,",
+      "    top: 507,",
+      "    width: 80,",
+      "    height: 50,",
+      "    dpi: 18.13,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Platzierung 1 = Vorderseite unten rechts; Platzierung 2 = Vorderseite unten rechts",
+      "  {",
+      "    name: 'lower front right 100 x 50 mm',",
+      "    displayName: 'Lower right',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 344,",
+      "    top: 507,",
+      "    width: 100,",
+      "    height: 50,",
+      "    dpi: 18.13,",
+      "  },",
+      "  // only for: Veredelung = Stick; Platzierung 1 = Rückseite im Nacken; Platzierung 2 = Rückseite im Nacken",
+      "  {",
+      "    name: 'back neck 80 x 50 mm',",
+      "    displayName: 'Back neck',",
+      "    imageUrl: 'PENDING_UPLOAD:back',",
+      "    thumbnail: 'PENDING_UPLOAD:back',",
+      "    left: 400,",
+      "    top: 84,",
+      "    width: 80,",
+      "    height: 50,",
+      "    dpi: 18.13,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Platzierung 1 = Rückseite im Nacken; Platzierung 2 = Rückseite im Nacken",
+      "  {",
+      "    name: 'back neck 100 x 50 mm',",
+      "    displayName: 'Back neck',",
+      "    imageUrl: 'PENDING_UPLOAD:back',",
+      "    thumbnail: 'PENDING_UPLOAD:back',",
+      "    left: 400,",
+      "    top: 84,",
+      "    width: 100,",
+      "    height: 50,",
+      "    dpi: 18.13,",
+      "  },",
+      "  // only for: Platzierung 1 = Kragen links; Platzierung 2 = Kragen links",
+      "  {",
+      "    name: 'collar left 80 x 25 mm',",
+      "    displayName: 'Collar left',",
+      "    imageUrl: 'PENDING_UPLOAD:collar-left',",
+      "    thumbnail: 'PENDING_UPLOAD:collar-left',",
+      "    left: 482,",
+      "    top: 275,",
+      "    width: 80,",
+      "    height: 25,",
+      "    dpi: 59.57,",
+      "    rotation: -63,",
+      "  },",
+      "  // only for: Platzierung 1 = Kragen rechts; Platzierung 2 = Kragen rechts",
+      "  {",
+      "    name: 'collar right 80 x 25 mm',",
+      "    displayName: 'Collar right',",
+      "    imageUrl: 'PENDING_UPLOAD:collar-right',",
+      "    thumbnail: 'PENDING_UPLOAD:collar-right',",
+      "    left: 318,",
+      "    top: 275,",
+      "    width: 80,",
+      "    height: 25,",
+      "    dpi: 59.57,",
+      "    rotation: 63,",
+      "  },",
+      "  // only for: Veredelung = Stick; Platzierung 1 = Manschette links; Platzierung 2 = Manschette links",
+      "  {",
+      "    name: 'cuff left vertical 80 x 25 mm',",
+      "    displayName: 'Cuff left',",
+      "    imageUrl: 'PENDING_UPLOAD:cuff-left',",
+      "    thumbnail: 'PENDING_UPLOAD:cuff-left',",
+      "    left: 398,",
+      "    top: 514,",
+      "    width: 80,",
+      "    height: 25,",
+      "    dpi: 25,",
+      "    rotation: 90,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Platzierung 1 = Manschette links; Platzierung 2 = Manschette links",
+      "  {",
+      "    name: 'cuff left horizontal 80 x 25 mm',",
+      "    displayName: 'Cuff left',",
+      "    imageUrl: 'PENDING_UPLOAD:cuff-left',",
+      "    thumbnail: 'PENDING_UPLOAD:cuff-left',",
+      "    left: 395,",
+      "    top: 505,",
+      "    width: 80,",
+      "    height: 25,",
+      "    dpi: 25,",
+      "  },",
+      "  // only for: Veredelung = Stick; Platzierung 1 = Manschette rechts; Platzierung 2 = Manschette rechts",
+      "  {",
+      "    name: 'cuff right vertical 80 x 25 mm',",
+      "    displayName: 'Cuff right',",
+      "    imageUrl: 'PENDING_UPLOAD:cuff-right',",
+      "    thumbnail: 'PENDING_UPLOAD:cuff-right',",
+      "    left: 402,",
+      "    top: 514,",
+      "    width: 80,",
+      "    height: 25,",
+      "    dpi: 25,",
+      "    rotation: 90,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Platzierung 1 = Manschette rechts; Platzierung 2 = Manschette rechts",
+      "  {",
+      "    name: 'cuff right horizontal 80 x 25 mm',",
+      "    displayName: 'Cuff right',",
+      "    imageUrl: 'PENDING_UPLOAD:cuff-right',",
+      "    thumbnail: 'PENDING_UPLOAD:cuff-right',",
+      "    left: 405,",
+      "    top: 505,",
+      "    width: 80,",
+      "    height: 25,",
+      "    dpi: 25,",
+      "  },",
+      "  // only for: Veredelung = Digitaltransferdruck; Platzierung 1 = Rückseite mittig; Platzierung 2 = Rückseite mittig",
+      "  {",
+      "    name: 'center back 250 x 150 mm',",
+      "    displayName: 'Center back',",
+      "    imageUrl: 'PENDING_UPLOAD:back',",
+      "    thumbnail: 'PENDING_UPLOAD:back',",
+      "    left: 400,",
+      "    top: 172,",
+      "    width: 250,",
+      "    height: 150,",
+      "    dpi: 18.75,",
+      "  },",
+      "],"
+    ]
+  }
+}

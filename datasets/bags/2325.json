@@ -1,0 +1,230 @@
+{
+  "productId": 2325,
+  "input": {
+    "productId": 2325,
+    "productName": "Laptop-Rucksäcke 15,6 Zoll Impact AWARE™",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Taschen, Tüten und Beutel",
+    "productCategories": [
+      "Werbeartikel",
+      "Taschen, Tüten und Beutel",
+      "Rucksäcke",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/31ae710dfc4e091b.pdf",
+        "variantId": "587726"
+      },
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/cad1107e51aaba7b.pdf",
+        "variantId": "587727"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Grundfarbe",
+        "values": [
+          "anthrazit/blau",
+          "navy/grau",
+          "schwarz/grün"
+        ],
+        "source": "variants + page"
+      },
+      {
+        "name": "Platzierung",
+        "values": [
+          "unten mittig",
+          "oben mittig"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "Hauptfach mit extra großer Öffnung",
+      "Größe: 45 x 10 x 29,5 cm",
+      "Digitaltransferdruck",
+      "Druckbereiche: Vorderseite oben (15 x 15 cm) oder auf Vorderseite unten (15 x 9 cm)",
+      "gepolsterter Rücken",
+      "zahlreiche Innentaschen und Fächer (2 Taschen mit RFID-Schutz)",
+      "100 % Polyester (recycelt)",
+      "schonender Ressourceneinsatz: 19,6 Liter Wassereinsparung im Vergleich zu ähnlichen Produkten",
+      "für Produktion eines Laptop-Rucksacks werden ca. 33 Plastikflaschen wiederverwendet",
+      "mit AWARE™-Technologie für garantierte Nachhaltigkeit",
+      "2 % des Erlöses jedes verkauften Impact-Produkts werden im Namen und Auftrag des Herstellers an Water.org gespendet",
+      "ab 1 Stück erhältlich",
+      "PET (recycelt)",
+      "Digitaltransferdruck"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "layout",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 2325 is a standard Flyeralarm backpack with one digital transfer print per variant, centered either above or below the front zipper. Both views use layout image 1, which shows the single carry handle, and front image 0 as the thumbnail.",
+    "areaOptions": [
+      {
+        "option": "Grundfarbe",
+        "changesArea": false,
+        "why": "Anthrazit/blau, navy/grau and schwarz/grün share the same print sizes and positions."
+      },
+      {
+        "option": "Platzierung",
+        "changesArea": true,
+        "why": "The option switches between a 150 × 90 mm lower front area and a 150 × 150 mm upper front area."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 587726 specifies a 150 × 90 mm digital transfer print and marks the motif area below the front zipper. The stated dimensions are for the Datenformat.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      },
+      {
+        "datasheetIndex": 1,
+        "summary": "Variant 587727 specifies a 150 × 150 mm digital transfer print and marks the motif area above the front zipper. The stated dimensions are for the Datenformat.",
+        "endFormatMm": null,
+        "bleedMm": null,
+        "safetyMm": null
+      }
+    ],
+    "views": [
+      {
+        "name": "front lower 150 x 90 mm",
+        "displayName": "Lower front",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "widthMm": 150,
+        "heightMm": 90,
+        "imageBox": {
+          "x": 377,
+          "y": 778,
+          "w": 270,
+          "h": 143
+        },
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [
+          {
+            "option": "Platzierung",
+            "values": [
+              "unten mittig"
+            ]
+          }
+        ],
+        "reason": "Datasheet 0 marks the print area on the lower front pocket, which is shown on layout image 1 and represented by front image 0 in the thumbnail."
+      },
+      {
+        "name": "front upper 150 x 150 mm",
+        "displayName": "Upper front",
+        "placement": "on_image",
+        "imageIndex": 1,
+        "widthMm": 150,
+        "heightMm": 150,
+        "imageBox": {
+          "x": 377,
+          "y": 277,
+          "w": 270,
+          "h": 274
+        },
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "sourceDatasheets": [
+          1
+        ],
+        "optionTags": [
+          {
+            "option": "Platzierung",
+            "values": [
+              "oben mittig"
+            ]
+          }
+        ],
+        "reason": "Datasheet 1 marks the print area on the upper front panel, which is shown on layout image 1 and represented by front image 0 in the thumbnail."
+      }
+    ],
+    "warnings": [
+      "Both datasheets label their product illustrations as schematic. The pixel boxes are estimates based on the zipper and panel edges, so check both overlays on layout image 1."
+    ]
+  },
+  "expected": {
+    "category": "bags",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "21. If the datasheet draws the product with the printable area on it: set layoutImage true and placement on_image. imageUrl is the image labeled layout: that background is the front face, so the printable area can be placed on it. imageBox is that area on the front face. The thumbnail is the clear front picture of the product (the image labeled front), not this front-face drawing, and no extra thumbnail image is made (rule 28). The background image has no gray fill. Copy the handle count from the datasheet. Add a second handle only when that image itself shows two handles. Do not set layoutImage when the sheet is only a measured rectangle and has no product drawing. A bag is shown upright and straight-on (like the front image), even when the datasheet draws it tilted or lying diagonally: do not copy that tilt. The print spot then sits on the straight bag with rotation 0, e.g. a rectangle below the zipper is a plain axis-aligned box. Give a rotation only when the print spot itself is turned on the upright bag.",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside.",
+      "31. Bags: prefer a straight, upright, axis-aligned bag. Keep the bag, the layout image and the print spot straight (rotation 0) unless tilting is really necessary, meaning the print spot itself is visibly turned on the upright bag and a straight box would not cover it. A tilted datasheet drawing, a diagonal zipper or a belt lying slanted is not a reason to tilt. When in doubt, do not tilt."
+    ],
+    "constant": [
+      "2325: [",
+      "  // only for: Platzierung = unten mittig",
+      "  {",
+      "    name: 'front lower 150 x 90 mm',",
+      "    displayName: 'Lower front',",
+      "    imageUrl: 'PENDING_UPLOAD:layout',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 498,",
+      "    width: 150,",
+      "    height: 90,",
+      "    dpi: 23.65,",
+      "  },",
+      "  // only for: Platzierung = oben mittig",
+      "  {",
+      "    name: 'front upper 150 x 150 mm',",
+      "    displayName: 'Upper front',",
+      "    imageUrl: 'PENDING_UPLOAD:layout',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 243,",
+      "    width: 150,",
+      "    height: 150,",
+      "    dpi: 27.19,",
+      "  },",
+      "],"
+    ]
+  }
+}

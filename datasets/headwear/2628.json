@@ -1,0 +1,168 @@
+{
+  "productId": 2628,
+  "input": {
+    "productId": 2628,
+    "productName": "Short Beanies",
+    "model": "claude-sonnet-5-5",
+    "engine": "codex",
+    "rulePick": "datasheet",
+    "flyerType": "Standard",
+    "catalogCategory": "Promotionkleidung",
+    "productCategories": [
+      "Kleidung & Textilien",
+      "Promotionkleidung",
+      "Mützen",
+      "standard"
+    ],
+    "datasheets": [
+      {
+        "url": "https://dropprinters-staging.s3.eu-central-1.amazonaws.com/whitelabel/by-datasheet/857e8791ce5dc22f.pdf",
+        "variantId": "620608"
+      }
+    ],
+    "extraNotes": "",
+    "flyerOptions": [
+      {
+        "name": "Grundfarbe",
+        "values": [
+          "Corall",
+          "neonorange"
+        ],
+        "source": "variants + page"
+      }
+    ],
+    "flyerFacts": [
+      "hochwertige Stickveredelung",
+      "Material: 100 % Polyacryl, hypoallergen, dicht gestrickt",
+      "Stick auf Umschlag in bis zu 12 Garnfarben (Pantone C)",
+      "Stickbereich: 8 x 2 cm",
+      "Einheitsgröße: ca. 20 x 16 cm",
+      "kurz geschnitten",
+      "ohrenfreie Länge",
+      "Grundfarben: Coral, Neon Orange",
+      "Handwäsche empfohlen",
+      "ab 1 Stück erhältlich",
+      "100% Polyacryl"
+    ],
+    "images": [
+      {
+        "label": "front",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "cuff-left",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "label": "layout",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "families": [],
+  "answer": {
+    "productSummary": "Product 2628, Short Beanies, has one 80 × 20 mm embroidery area on the front fold-up cuff, shared by both base colours.",
+    "areaOptions": [
+      {
+        "option": "Grundfarbe",
+        "changesArea": false,
+        "why": "Corall and neonorange use the same embroidery size and cuff position."
+      }
+    ],
+    "datasheetFindings": [
+      {
+        "datasheetIndex": 0,
+        "summary": "Variant 620608 shows an 80 × 20 mm rectangle labelled Datenformat / Endformat and marks the motif area on the front cuff of both colour samples. The sheet specifies neither bleed nor a safety distance.",
+        "endFormatMm": {
+          "width": 80,
+          "height": 20
+        },
+        "bleedMm": null,
+        "safetyMm": null
+      }
+    ],
+    "views": [
+      {
+        "name": "front cuff 80 x 20 mm",
+        "displayName": "Front cuff",
+        "placement": "on_image",
+        "imageIndex": 0,
+        "widthMm": 80,
+        "heightMm": 20,
+        "imageBox": {
+          "x": 312,
+          "y": 693,
+          "w": 400,
+          "h": 100
+        },
+        "rotation": 0,
+        "layoutImage": true,
+        "sheetFill": false,
+        "margin": null,
+        "blueLineArea": null,
+        "redLineArea": null,
+        "blackLineArea": null,
+        "whiteLineArea": null,
+        "overlayImage": null,
+        "sourceDatasheets": [
+          0
+        ],
+        "optionTags": [],
+        "reason": "Datasheet 0 shows the motif centred on the front cuff, and the full beanie drawing in image 0 doubles as the thumbnail."
+      }
+    ],
+    "warnings": [
+      "The datasheet illustration is not to scale and gives no cuff offsets, so verify the estimated imageBox against the intended embroidery position."
+    ]
+  },
+  "expected": {
+    "category": "headwear",
+    "rules": [
+      "1. Read every datasheet. Merge them into ONE distinct list of printable areas (\"views\") this product needs. Same area in several sheets = one view. Different sizes or sides = separate views.",
+      "2. For each view pick imageIndex = the 2D image that best shows that side/part.",
+      "3. placement:",
+      "   - \"on_image\": the print spot is a part of an object/textile/3D item. Give imageBox = the spot on the chosen image in its pixel coordinates. Give widthMm/heightMm (print size from the datasheet).",
+      "   - \"flat\": the whole sheet is printable (cards, posters, banners, boards). Give widthMm/heightMm = Endformat. imageBox null.",
+      "   - \"custom_size\": the customer types the size (Flyeralarm type \"custom_sizes\"). widthMm/heightMm/imageBox null; give margin. Round and oval are ONE view on a custom_size product (see rule 16).",
+      "4. margin = bleed (Beschnittzugabe / Beschnitt) in mm exactly as the datasheet states it (difference Datenformat − Endformat, per side). If the datasheet gives bleed, ALWAYS include it; if it gives none, margin null — never invent a margin. Safety distance goes into blueLineArea, never into margin.",
+      "5. Add guide lines (blue/red/black/white/overlayImage) and path only when the datasheet shows them, using the exact forms in the reference.",
+      "   Line colour in the datasheet → key with the SAME colour name: blue lines → blueLineArea, red lines → redLineArea, white lines → whiteLineArea, black lines → blackLineArea. Never move a line into a key of another colour.",
+      "   Green lines: there is NO greenLineArea key — never output one. If green lines mark inner sides/inner edges (e.g. inner panels, inner cut, inside walls) and are needed, draw them in blackLineArea; otherwise leave them out.",
+      "6. Use only numbers you can read in the datasheets. If something is unclear, still give your best view and add a warning that says what to check.",
+      "7. reason: one short sentence per view (which sheet / what you saw).",
+      "8. Flyeralarm options (below): fill areaOptions for every option — changesArea=true only when it changes size, shape, number of printed sides, or WHERE printing goes (e.g. Format, Farbigkeit 4/0 vs 4/4, a style that switches between label-only and full print). Colour, material, hook, binding colour etc. = false. Holes/eyelets/suction cups = false but may add guide lines.",
+      "9. Make one view per distinct printable area that an area-changing option creates, and set optionTags to the option values it applies to (empty = all variants). Example: Farbigkeit 4/0|4/4 → \"front\" tagged both values + \"back\" tagged only 4/4. Do NOT put option values in the view name (use e.g. \"Print Area back\", not \"back (4/4)\"); optionTags carries them.",
+      "10. The constant must list ALL views any variant can have; the backend later picks, per variant, which views apply.",
+      "11. Second side (back / inside / Rückseite / Innenseite): add it ONLY when (a) a datasheet shows or describes that second side (then add one view per side shown — keep the datasheet note like \"only for double-sided print\" in the blueLineArea description), OR (b) the product options/attributes contain two-sided print, e.g. Farbigkeit \"4/4\" next to \"4/0\" (then add a back view with the same size/margin as the front, displayName \"Back\", tagged for the 4/4 value). If neither is true, make ONE side only — never invent a back or inside view.",
+      "13. Placement options: if an option lists print positions (e.g. Platzierung / Druckposition / Veredelungsbereich: Front, Seite links, Seite rechts, Rückseite, Schirm, Verschluss), make ONE view per position value the datasheet supports — left and right are separate views even when they have the same size. Also make one view per distinct size the datasheets give for a position.",
+      "   - Every cap position (front panel, side left, side right, back, visor/brim, strap, fold-up cuff of a beanie) is placement on_image with an imageBox. Left and right side boxes go on the \"left\" / \"right\" side images. Left/right are the wearer's sides unless the datasheet says otherwise.",
+      "14. No duplicate views: never output two views with the same size, margin and spot on the same image. If two option values print the same area (e.g. Stick vs 3D-Stick), make one view and list both values in optionTags.",
+      "15. This product is new. Do not copy another product's constant, image URLs, view list, or sizes. Use only the datasheets and the 2D images attached in this call.",
+      "17. sheetFill: true ONLY when the datasheet shows a filled square, rectangle, or similar closed shape around the main cut path. A plain outline, a flag, a path with no filled shape behind it → sheetFill false. Never set it just because the product is custom size.",
+      "20. A light blue box drawn on the printable area (safe box or a marked rectangle): copy that same box into blueLineArea. Centred inset → { width, height }. A box at a position → { left, top, width, height }. Use the datasheet millimetres. Do not add a blue box that is not on the sheet.",
+      "24. Rotated spots (anything the datasheet draws at an angle, e.g. a side panel or a curved visor print): rotation = degrees, clockwise positive, that turn the datasheet width × height rectangle into the drawn spot (0 = width runs left-right on the image, 90 = width runs top-bottom). imageBox = the area the rotated spot covers on the image: its axis-aligned bounding rectangle as drawn, measured on the image. Never give the unrotated box; the code works out the scale from your box.",
+      "26. displayName: at most 2 words, short and plain (e.g. \"Front\", \"Back\", \"Left chest\", \"Left sleeve\", \"Collar left\", \"Folding box\"). No sizes, option values, brackets or extra detail: name carries those. Views that differ only by size or option may share the same displayName.",
+      "28. Thumbnail: when a view's imageUrl is a clear picture of the real product (a shirt, bag, mug, box or bottle shown as the product, with the print spot on it), no separate thumbnail is needed. The thumbnail is that same image, so do not ask for a thumbnail drawing, and do not set layoutImage only to get one. A separate thumbnail is needed only when the view's image does not show what the product is: imageUrl empty (flat sheets, plain squares and rectangles, stamps, labels, strips, custom size) Even then, a clear front image of the product is enough: use it as the thumbnail, never ask for an extra \"thumb\" drawing. Say which case applies in reason.",
+      "   - For flat views the thumbnail is a picture of the real product made from the product photo (a sign, a stamp, a label shown as that product), never only a plain rectangle outline. The tool draws it after the analysis.",
+      "30. Units and language: every size you output (widthMm, heightMm, margin, line and box distances) is in millimetres. If a datasheet gives cm, multiply by 10 first (10,5 cm = 105 mm); m = 1000 mm; inch = 25.4 mm. Read the unit printed next to each number; if none is shown, assume mm and add a warning. The datasheets are mostly German: a decimal comma is a decimal point (\"10,5\" = 10.5) and a dot in a large number is a thousands separator (\"1.200 mm\" = 1200). Key terms: Endformat = final size, Datenformat = file size including bleed, Beschnitt / Beschnittzugabe = bleed, Sicherheitsabstand = safety distance, Stanzkontur / Schnittkontur = cut line, Falz / Falzlinie = fold, Vorderseite = front, Rückseite = back, Innenseite = inside."
+    ],
+    "constant": [
+      "2628: [",
+      "  {",
+      "    name: 'front cuff 80 x 20 mm',",
+      "    displayName: 'Front cuff',",
+      "    imageUrl: 'PENDING_UPLOAD:front',",
+      "    thumbnail: 'PENDING_UPLOAD:front',",
+      "    left: 400,",
+      "    top: 435,",
+      "    width: 80,",
+      "    height: 20,",
+      "    dpi: 74.41,",
+      "  },",
+      "],"
+    ]
+  }
+}
