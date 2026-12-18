@@ -29,7 +29,6 @@ Open http://localhost:9097
 4. **Analyze with Claude** — one call: datasheets + your 2D images + `reference/constants-reference.md`. Claude returns the views, picks which image each view uses, and marks the print spot on it.
 5. **Constant + preview** — TS code (editable → *Apply code edits*), 800×600 preview using the shop-owner canvas math. Drag to move, scroll to resize.
    - *Compare with API* — side-by-side with `printable-areas-by-product` (reference only).
-   - *Place test order* — placeholder, next phase.
 
 ## Data / safety
 

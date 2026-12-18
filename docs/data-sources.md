@@ -20,6 +20,31 @@ For developers. Shows what the wizard calls, why, and whether the result comes f
 
 Reference photos in step 2 come from four places, in this order: our product `imageUrl` ("catalog image"), our white-label image, images in our description HTML, and the Flyeralarm page.
 
+### Other Nest calls (CLI only)
+
+| Data | Source | Call | Used for |
+|---|---|---|---|
+| Category tree | **Our DB** (Nest) | `GET /categories/main`, `/categories/main/:id/subcategories`, `/categories/subcategories/:id/children` (with `?region=`) | `yarn categories` only: prints every category (level 1 > 2 > 3) for writing rule matches. Needs `NEST_TOKEN` |
+
+### The wizard's own local endpoints (http://localhost:9097)
+
+The browser never calls Nest or Flyeralarm directly. It calls these, and the wizard server forwards the request.
+
+| Endpoint | What it does | Forwards to |
+|---|---|---|
+| `GET /api/status` | Claude / Codex found, API base URL, default model | Nothing (local) |
+| `GET /api/nest?path=` | Read-only proxy to Nest, so the browser avoids CORS. Sends the JWT as `Authorization: Bearer` | Nest |
+| `GET /api/similar` | Similar products that already have 2D images | Nest (products list + S3 list) and the local constants file |
+| `GET /api/catalog` | Flyeralarm catalog row by `flyer_product_id` or name | Flyeralarm catalog API (cached 24 h) |
+| `GET /api/flyeralarm-images` | Photos, options and facts of the product page (only `flyeralarm.com` URLs) | Flyeralarm website |
+| `GET /api/image`, `GET /api/pdf` | Same-origin copy of an image or datasheet PDF (allow-listed hosts only) | Flyeralarm, S3, Cloudinary, Contentful |
+| `POST /api/upload` | Uploads a generated 2D image | Nest `POST /files/product-printable-area` |
+| `POST /api/analyze`, `POST /api/stop` | Step 4 analysis, and stopping it | Claude or Codex CLI |
+| `POST /api/codex-image`, `POST /api/codex-stop` | Draws a 2D image, and stopping it | Codex CLI |
+| `GET /api/reference` | Reference file text (`reference/constants-reference.md`) | Local file |
+| `GET /api/batch-results`, `POST /api/batch-save`, `POST /api/batch-remove` | Read, save and remove batch results | Local `output/` files |
+| `GET /flow-rules.js` | Shared placement rules, served to the page | Local file |
+
 ## 2. Agents (AI)
 
 Both run as **local CLIs** under your own logins. There is no Anthropic or OpenAI API key in the project.
@@ -35,9 +60,17 @@ What leaves the machine: the selected datasheets, your 2D images, the product na
 
 The constant is not written by the agent. The agent returns the boxes in pixels, and the wizard code turns them into `left/top/dpi` (see "Placement → constant" in the README).
 
-## 2b. Non-rectangular shapes (e.g. drop flags)
+## 2b. Shapes, flags and rotated spots (what the wizard code adds on top of the agent)
 
-The agent reads the shape from the datasheet drawing, so curves are approximate. Rule 38 (`rules/categories/signage/signage.md`) tells it to give the view a drop-shaped `path` (final-format outline, mm) plus a `blueLineArea` path (safety line) in the same frame. For exact curves, the paths can be traced from the datasheet PDF vectors by hand and checked in the overlay tool. This is not automated in the wizard.
+- **Non-rectangular shapes (drop flags):** the agent reads the shape from the datasheet drawing, so curves are approximate. Signage rule 38 (`rules/categories/signage/signage.md`) tells it to use the outer Datenformat as the size (e.g. 1105 x 3460 and 930 x 2000 mm), a view-level drop `path` (the Endformat outline, inside that frame) and a `blueLineArea` path (safety line) in the same frame. For exact curves, trace the paths from the datasheet PDF vectors by hand and check them in the overlay tool. This tracing is not automated.
+- **Flag picture:** for flag products the wizard draws the 2D background itself (`flagScene` in `flow-rules.js`). Drop flags get the drop outline as the cloth, a dark pole along the straight edge and a cross foot. Other flags get a rectangle with a pole and boom.
+- **Rotated spots (collar, sleeve, cuff):** the shop-owner app rotates around the top-left corner, with `left`/`top` as the centre of the unrotated box. The wizard shifts `left`/`top` (`rotatedAnchor`) so the spot lands where the agent measured it, and the preview rotates the same way.
+- **Pocket:** textile rule 31 makes a sized pocket area (e.g. Brusttasche 30 x 30 mm) always become a view.
+
+## 2c. Coverage and limits
+
+- **No rules yet for books, calendars and ribbons.** There is no category folder for them under `rules/categories/` (existing: bags, boxes, displays, drinkware, headwear, lanyards, other-flat, pos-displays, print-products, signage, stickers-labels, textile). Products like these fall back to the shared core plus the family rules, or to the nearest category that matches by name (for example calendar sheets under print-products). Results for them are less reliable until a category is added (`yarn new-category`). The hand-made constants for books, calendars and ribbons already exist in `dp-backend` and are only used as examples.
+- **Custom products with seeded datasheets work the same.** The wizard does not care where a datasheet came from. It asks our API (`/ai-image-generation/variant-datasheets`) and uses whatever PDFs it returns. If a custom product's datasheets are already seeded in our DB and returned by that API, it goes through the same steps as a Flyeralarm product. Flyeralarm itself is optional: with no catalog row or product page the wizard continues with our own product data and the seeded datasheets.
 
 ## 3. Config and secrets
 
@@ -58,3 +91,5 @@ The agent reads the shape from the datasheet drawing, so curves are approximate.
 | `output/` | Batch results (`testing-2d-automation-constant.ts`) and report |
 | `evals/<id>/` | Approved baselines and re-runs for `yarn eval` |
 | `datasets/<category>/<id>.json` | Fixed products for `yarn dataset` (committed) |
+
+> **Note:** `yarn eval` (rule regression check, baselines in `evals/<id>/`) is added but not fully tested yet. Treat its results as a hint, not proof.

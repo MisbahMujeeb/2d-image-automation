@@ -787,30 +787,30 @@
           <textarea id="prompt" rows="12" style="margin-top:6px"></textarea>
           <div class="row"
             style="margin-top:6px; padding:8px; border:1px solid var(--line); border-radius:8px; background:#f8fafc">
-            <strong>Generate with Codex</strong>
+            <strong style="width:100%">Generate 2D images with Codex</strong>
             <label
-              title="Thumbnail (gray, soft render) = views with imageUrl '' and only a thumbnail (flat + custom-size products). Printable-area image (white line art) = background the print box sits on.">Image
+              title="Thumbnail (gray, soft render) = views with imageUrl '' and only a thumbnail (flat + custom-size products). Printable-area image (white line art) = background the print box sits on.">Image style
               <select id="imgStyle">
                 <option value="auto">auto</option>
                 <option value="area">printable-area image (white)</option>
                 <option value="thumb">thumbnail (gray)</option>
               </select></label>
             <span id="imgStyleNote" class="muted"></span>
-            <label>View <select id="codexView">
-                <option value="">— none (all needed sides) —</option>
+            <label style="width:100%">What to draw
+              <select id="codexView">
+                <option value="">All ticked sides</option>
               </select></label>
-            <span class="muted">Needed sides =</span>
+            <span class="muted">Ticked sides (untick to skip one):</span>
             <span id="codexSides" class="row" style="gap:6px"></span>
             <div id="sidesNote" class="muted" style="width:100%"></div>
-          </div>
-          <div class="row" style="margin-top:6px">
-            <button class="primary" id="btnCodex">Generate selected</button>
-            <button id="btnCodexAll">Generate all sides</button>
-            <button id="btnCodexStop" class="hidden">Stop</button>
-            <span id="codexStatus" class="muted"></span>
+            <div class="row" style="width:100%; margin-top:2px">
+              <button class="primary" id="btnCodex">Generate</button>
+              <button id="btnCodexStop" class="hidden">Stop</button>
+              <span id="codexStatus" class="muted"></span>
+            </div>
           </div>
           <div class="muted">Uses Codex from your ChatGPT app (your plan's usage, no API key). Sends only the selected
-            photo + this prompt. One image per click (~1–2 min); it lands in step 3 and uploads to S3. Or do it by hand
+            photo + this prompt. Each side takes about 1–2 min; the images land in step 3 and upload to S3. Or do it by hand
             in Codex and paste.</div>
         </div>
       </div>
@@ -866,8 +866,7 @@
           <div class="row" style="justify-content:space-between;margin-bottom:6px">
             <span class="row"><button class="primary" id="btnCopyCode">Copy code</button><button id="btnApplyCode">Apply
                 code edits → preview</button></span>
-            <span class="row"><button id="btnCompare">Compare with API</button><button id="btnOrder" disabled
-                title="Next phase — not implemented yet">Place test order</button></span>
+            <span class="row"><button id="btnCompare">Compare with API</button></span>
           </div>
           <textarea id="code" spellcheck="false"></textarea>
           <div id="codeMsg" class="muted"></div>
@@ -1376,10 +1375,16 @@
         $('codexSides').innerHTML = need.map((x) => `<label title="${esc(x.why)}"><input type="checkbox" value="${esc(x.side)}" checked /> <b>${esc(x.side)}</b></label>`).join('')
           + (extras.length ? `<span class="muted" style="margin-left:6px">extra:</span>` + extras.map((sd) => `<label class="muted"><input type="checkbox" value="${esc(sd)}" /> ${esc(sd)}</label>`).join('') : '');
         const cur = $('codexView').value;
-        $('codexView').innerHTML = `<option value="">— none (all needed sides) —</option>` + [...need.map((x) => x.side), ...extras].map((sd) => `<option ${sd === cur ? 'selected' : ''}>${esc(sd)}</option>`).join('');
+        $('codexView').innerHTML = `<option value="">All ticked sides</option>` + [...need.map((x) => x.side), ...extras].map((sd) => `<option ${sd === cur ? 'selected' : ''}>${esc(sd)}</option>`).join('');
         const miss = state.analysis ? missingSides() : [];
         $('sidesNote').innerHTML = need.map((x) => `<b>${esc(x.side)}</b>: ${esc(x.why)}`).join(' · ')
           + (miss.length ? ` · <span class="badge warn">missing image: ${esc(miss.join(', '))}</span> — Generate, then Analyze again` : '');
+        updateGenLabel();
+      }
+      /* One Generate button: its label says exactly what a click draws. */
+      function updateGenLabel() {
+        const view = $('codexView').value;
+        $('btnCodex').textContent = view ? `Generate ${view} only` : `Generate ${allSides().length} ticked side${allSides().length === 1 ? '' : 's'}`;
       }
       function allSides() {
         return [...$('codexSides').querySelectorAll('input:checked')].map((cb) => cb.value);
@@ -1529,9 +1534,9 @@
       async function runCodex(views) {
         let photo = state.photos[state.selectedPhoto];
         if (!photo) { $('codexStatus').textContent = 'Select a reference photo first.'; return 0; }
-        if (!views.length) { $('codexStatus').textContent = 'Tick at least one side under "All sides".'; return 0; }
+        if (!views.length) { $('codexStatus').textContent = 'Tick at least one side, or pick one side under "What to draw".'; return 0; }
         codexCancelled = false;
-        $('btnCodex').disabled = true; $('btnCodexAll').disabled = true; $('btnCodexStop').classList.remove('hidden');
+        $('btnCodex').disabled = true; $('btnCodexStop').classList.remove('hidden');
         const started = Date.now();
         let ok = 0;
         for (const [i, view] of views.entries()) {
@@ -1554,16 +1559,17 @@
         $('codexStatus').textContent = codexCancelled
           ? `Stopped. ${ok} of ${views.length} image(s) made.`
           : `Done: ${ok} of ${views.length} image(s) in ${secs}s.${ok < views.length && state.codexError ? ` ${state.codexError}` : ''}`;
-        $('btnCodex').disabled = false; $('btnCodexAll').disabled = false; $('btnCodexStop').classList.add('hidden');
+        $('btnCodex').disabled = false; $('btnCodexStop').classList.add('hidden');
         return ok;
       }
 
-      // Selected view → one image. No view selected → all ticked sides.
+      $('codexView').addEventListener('change', updateGenLabel);
+      $('codexSides').addEventListener('change', updateGenLabel);
+      // One side chosen → one image. "All ticked sides" → every ticked side.
       $('btnCodex').onclick = () => {
         const view = $('codexView').value;
         runCodex(view ? [view] : allSides());
       };
-      $('btnCodexAll').onclick = () => runCodex(allSides());
       $('btnCodexStop').onclick = () => { codexCancelled = true; fetch('/api/codex-stop', { method: 'POST' }); };
 
       const drop = $('drop');

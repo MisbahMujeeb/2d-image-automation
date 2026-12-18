@@ -22,8 +22,8 @@ It runs on your machine (`yarn wizard`, http://localhost:9097). It never changes
 
 | Part | Purpose |
 |---|---|
-| `rules/` | The instructions the AI follows: a shared core plus per-category rules (bags, boxes, textile, …). Editing one category doesn't affect the others. Example: signage rule 38 makes drop-shaped flags use the real drop outline for the whole printable area and the blue safety line, not a rectangle. |
-| `yarn eval` | After a rule change, re-runs only the affected approved products and shows what changed. |
+| `rules/` | The instructions the AI follows: a shared core plus per-category rules (bags, boxes, textile, …). Editing one category doesn't affect the others. Examples: signage rule 38 makes drop-shaped flags use the outer Datenformat size and the real drop outline for the whole printable area and the blue safety line; textile rule 31 always adds a sized pocket area. |
+| `yarn eval` | After a rule change, re-runs only the affected approved products and shows what changed. **Note: added but not fully tested yet.** Treat its results as a hint, not proof. |
 | `yarn dataset` | Free check (no AI) on 2 products per category. |
 | `yarn new-category` | Creates a new category from an existing one. |
 
