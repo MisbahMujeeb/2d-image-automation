@@ -88,7 +88,7 @@ The constant is not written by the agent. The agent returns the boxes in pixels,
 | Path | Content |
 |---|---|
 | `.cache/` | Flyeralarm catalog (24 h), product list (6 h) |
-| `output/` | Batch results (`testing-2d-automation-constant.ts`) and report |
+| `output/` | `testing-2d-automation-constant.ts` (all generated constants), `testing-2d-automation.json` (raw result per product), `testing-2d-automation-report.md` (status table), `selected-constants.ts` (hand-picked subset), `.backup-<time>.json` (before a remove). See overview.md for the flow into `dp-backend` |
 | `evals/<id>/` | Approved baselines and re-runs for `yarn eval` |
 | `datasets/<category>/<id>.json` | Fixed products for `yarn dataset` (committed) |
 

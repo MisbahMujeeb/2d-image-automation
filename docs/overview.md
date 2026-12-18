@@ -18,6 +18,20 @@ It runs on your machine (`yarn wizard`, http://localhost:9097). It never changes
 | **5. Constant + preview** | The generated TS constant (editable) and a live preview. Drag to move, scroll to resize. *Compare with API* checks it against the existing constants. |
 | **Top bar** | Pick the engine (Claude or Codex for step 4), the Claude model and how rules are picked. Pills show whether Claude, Codex and the API are reachable. |
 
+## Output files (where the results go)
+
+Every product saved from the wizard (single run or batch) is written to `output/`:
+
+| File | What it is |
+|---|---|
+| `output/testing-2d-automation-constant.ts` | The generated constants of all successful products (`export const testing2dAutomationConstant = { <productId>: [ …views ] }`). This is the file to review and copy from. |
+| `output/testing-2d-automation.json` | Raw result per product: the constant code, number of views, warnings, images (new / reused), time, attempts, or the error. The two files below are rebuilt from it. |
+| `output/testing-2d-automation-report.md` | Status table per product: ok / failed, views, images, time, attempts, warnings or error. |
+| `output/selected-constants.ts` | A subset picked from the constant file (for example the products that were checked and approved). Not written by the wizard code. |
+| `output/testing-2d-automation*.backup-<time>.json` | Backup the wizard makes before it removes products from the batch output. |
+
+How constants reach the backend: the wizard never writes to `dp-backend`. Constants are copy-paste only. In `dp-backend`, `src/ai-image-generation/constants/testing-products.constants.generated.ts` exports `TESTING_PRODUCTS` ("testing only: products under test"). It is spread last into `PRINTABLE_AREA_IMAGES_BY_PRODUCT`, so an entry there wins over the normal constants. Reviewed entries are copied from `output/testing-2d-automation-constant.ts` into that file by hand. A failed retry never overwrites a product that already succeeded.
+
 ## Rules and checks (behind the scenes)
 
 | Part | Purpose |
